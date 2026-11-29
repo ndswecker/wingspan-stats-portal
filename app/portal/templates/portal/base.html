@@ -36,6 +36,9 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'portal:home' %}">Home</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'portal:about' %}">About</a>
+                    </li>
 
                     {% if user.is_authenticated %}
                         {# Player navigation #}

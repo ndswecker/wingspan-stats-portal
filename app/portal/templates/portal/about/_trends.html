@@ -4,4 +4,203 @@
         Explore your previously recorded Wingspan games.
         Content coming soon.
     </p>
+</section>{% load static %}
+
+<section id="score-trends" class="mb-5 pb-4 border-bottom">
+
+    <h2 class="mb-3">Player Score Trends</h2>
+
+    <p class="lead">
+        Discover the story behind your Wingspan scores.
+    </p>
+
+    <p>
+        Every game tells a story, but your complete playing history
+        can reveal much more. Wingspan Stats Portal transforms your
+        recorded games into interactive charts and statistics
+        that help you understand your performance over time.
+    </p>
+
+    <p>
+        Whether you're interested in your average score,
+        how consistently you perform, or how you compare
+        against your friends, the
+        <strong>Trends</strong> page brings that information
+        together in one place.
+    </p>
+
+
+    <!-- Getting Started -->
+    <div class="mt-5">
+
+        <h3 class="h5 mb-3">Explore Your Performance</h3>
+
+        <p>
+            Select <strong>Trends</strong> from the main navigation
+            to begin exploring player statistics.
+        </p>
+
+        <p>
+            Choose a player, select either competitive or solo
+            games, and optionally specify a date range.
+            You can examine an entire playing history or focus
+            on a particular period.
+        </p>
+
+        <p>
+            Want to see how you stack up against someone else?
+            Select a second player to compare your results
+            side by side.
+        </p>
+
+        <div class="alert alert-info mt-4" role="note">
+
+            <strong>Tip:</strong>
+            You can explore statistics for yourself, your friends,
+            and players who have made their profiles public.
+
+        </div>
+
+    </div>
+
+
+    <!-- Statistical Analysis -->
+    <div class="mt-5">
+
+        <h3 class="h5 mb-3">
+            From Simple Averages to Detailed Analysis
+        </h3>
+
+        <p>
+            The Trends page offers several ways to explore
+            your Wingspan performance:
+        </p>
+
+        <ul class="mb-4">
+
+            <li class="mb-2">
+                <strong>Monthly Score Trends:</strong>
+                Follow your average scores over time.
+            </li>
+
+            <li class="mb-2">
+                <strong>Individual Game Scores:</strong>
+                Explore individual scores alongside
+                monthly playing activity.
+            </li>
+
+            <li class="mb-2">
+                <strong>Score Distribution:</strong>
+                Discover how frequently your scores
+                fall within different ranges.
+            </li>
+
+            <li class="mb-2">
+                <strong>Statistical Summary:</strong>
+                Review averages, medians, minimums,
+                maximums, and score percentiles.
+            </li>
+
+            <li class="mb-2">
+                <strong>Monthly Results:</strong>
+                Review a month-by-month breakdown
+                of your scores and games played.
+            </li>
+
+        </ul>
+
+        <p>
+            You don't need to be a statistics expert to benefit.
+            Start with your monthly averages, then explore
+            the more detailed analysis as your collection
+            of recorded games grows.
+        </p>
+
+        <figure class="my-4">
+
+            <img
+                src="{% static 'portal/images/about/trends-overview.webp' %}"
+                class="img-fluid rounded shadow-sm border"
+                alt="Player Score Trends showing monthly average scores and individual game scores"
+                loading="lazy"
+            >
+
+            <figcaption class="text-muted small mt-2">
+                Follow your average scores and individual game
+                results to see how your performance develops.
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+
+    <!-- Player Comparisons -->
+    <div class="mt-5">
+
+        <h3 class="h5 mb-3">
+            Compare Yourself Against Other Players
+        </h3>
+
+        <p>
+            One of the most interesting ways to explore your
+            statistics is by comparing your performance
+            against another player.
+        </p>
+
+        <p>
+            Compare monthly averages, individual scores,
+            and score distributions to discover similarities
+            and differences in your playing styles.
+        </p>
+
+        <p>
+            For competitive games, additional analysis
+            can reveal how frequently each player wins
+            and how decisive those victories tend to be.
+        </p>
+
+        <p>
+            The <strong>Game Score Gap</strong> chart and
+            <strong>Victory Margin Analysis</strong>
+            provide a closer look at your head-to-head
+            competition.
+        </p>
+
+        <figure class="my-4">
+
+            <img
+                src="{% static 'portal/images/about/trends-comparison.webp' %}"
+                class="img-fluid rounded shadow-sm border"
+                alt="Comparison of two Wingspan players showing game score differences and victory margin statistics"
+                loading="lazy"
+            >
+
+            <figcaption class="text-muted small mt-2">
+                Compare competitive results to discover
+                who wins more often and by how much.
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+
+    <!-- Screen Size Recommendation -->
+    <div class="alert alert-secondary mt-5" role="note">
+
+        <h3 class="h6 mb-2">
+            Best Experienced on a Larger Screen
+        </h3>
+
+        <p class="mb-0">
+            The Trends page works on mobile devices,
+            but its detailed charts and statistical tables
+            are easier to explore on a desktop computer
+            or tablet. We recommend using a larger screen
+            to get the most out of the analysis.
+        </p>
+
+    </div>
+
 </section>

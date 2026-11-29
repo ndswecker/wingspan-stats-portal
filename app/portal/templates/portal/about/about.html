@@ -1,17 +1,22 @@
 {% extends "portal/base.html" %}
 {% load static %}
 
-{% block title %}About | Wingspan Stats Portal{% endblock %}
+{% block title %}
+About | Wingspan Stats Portal
+{% endblock %}
 
-{% block main_class %}
-container-fluid px-3 px-xl-5 py-4
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'portal/css/about.css' %}"
+>
 {% endblock %}
 
 {% block content %}
 
 <div class="row">
 
-    <aside class="col-lg-3 mb-4 mb-lg-0">
+    <aside class="col-lg-3 mb-4 mb-lg-0 about-sidebar">
         {% include "portal/about/_sidebar.html" %}
     </aside>
 

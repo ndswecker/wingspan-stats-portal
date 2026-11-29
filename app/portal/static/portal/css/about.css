@@ -1,0 +1,34 @@
+/*
+ * About Page
+ * Sticky sidebar navigation
+ */
+
+/* Keep the About navigation visible while scrolling */
+.about-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    z-index: 1020;
+}
+
+/* Desktop sidebar */
+@media (min-width: 992px) {
+
+    .about-sidebar {
+        top: 1rem;
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+    }
+
+}
+
+/* Mobile sidebar */
+@media (max-width: 991.98px) {
+
+    .about-sidebar {
+        background-color: var(--bs-body-bg);
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+}
