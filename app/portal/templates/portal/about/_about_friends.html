@@ -1,0 +1,159 @@
+{% load static %}
+
+<section id="friends-privacy" class="mb-5 pb-4 border-bottom">
+
+    <h2 class="mb-3">Friends &amp; Privacy</h2>
+
+    <p class="lead">
+        Connect with the people you play Wingspan with.
+    </p>
+
+    <p>
+        Wingspan Stats Portal is designed to help you share
+        your playing history with friends while maintaining
+        control over who can view your statistics.
+    </p>
+
+    <p>
+        By connecting with other players, you can record games
+        together and explore each other's playing statistics,
+        even when your profiles are private.
+    </p>
+
+    <!-- Finding Friends -->
+    <div class="mt-5">
+
+        <h3 class="h5 mb-3">Find Your Friends</h3>
+
+        <p>
+            Every player has a unique handle, such as
+            <strong>@player_handle</strong>.
+        </p>
+
+        <p>
+            You can discover player handles in two ways:
+        </p>
+
+        <ul>
+            <li>
+                <strong>Public Players:</strong>
+                Players who choose to make their profiles public
+                may appear on the Community Top 10 leaderboard
+                on the Home page, where their player names
+                and handles are displayed.
+            </li>
+
+            <li>
+                <strong>Private Players:</strong>
+                Players with private profiles aren't listed
+                on the public leaderboard. To connect with
+                them, simply ask them to share their handle
+                with you directly.
+            </li>
+        </ul>
+
+        <p>
+            Once you know someone's handle, navigate to
+            <strong>Friends</strong> from the main menu,
+            enter their handle in the
+            <strong>Find Player</strong> field, and select
+            <strong>Send Friend Request</strong>.
+        </p>
+
+        <div class="alert alert-info mt-3" role="note">
+
+            <strong>Privacy first:</strong>
+            Players don't need to make their profiles public
+            to receive friend requests. Sharing your handle
+            allows someone to find you without making your
+            playing statistics visible to everyone.
+
+        </div>
+
+        <figure class="my-4">
+
+            <img
+                src="{% static 'portal/images/about/friends.webp' %}"
+                class="img-fluid rounded shadow-sm border"
+                alt="Friends page showing player search, friend requests, and current friends"
+                loading="lazy"
+            >
+
+            <figcaption class="text-muted small mt-2">
+                Find players by their handle and manage your
+                friendships from one page.
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <!-- Friend Requests -->
+    <div class="mt-5">
+
+        <h3 class="h5 mb-3">Accepting Friend Requests</h3>
+
+        <p>
+            Friendships require approval from both players.
+            Sending a request doesn't automatically
+            establish a friendship.
+        </p>
+
+        <p>
+            The <strong>Friends</strong> page organizes
+            requests into two sections:
+        </p>
+
+        <ul>
+            <li>
+                <strong>Incoming Requests:</strong>
+                Review requests from other players.
+                You can accept or decline each request.
+            </li>
+
+            <li>
+                <strong>Sent Requests:</strong>
+                View requests you've sent that are still
+                awaiting a response. You can cancel
+                a pending request at any time.
+            </li>
+        </ul>
+
+        <p>
+            Once a request is accepted, the players
+            become friends and can view each other's
+            statistics according to the site's
+            friendship permissions.
+        </p>
+
+    </div>
+
+    <!-- Managing Friendships -->
+    <div class="mt-5">
+
+        <h3 class="h5 mb-3">Managing Your Friends</h3>
+
+        <p>
+            Your existing friendships appear in the
+            <strong>Your Friends</strong> section,
+            along with each player's name and handle.
+        </p>
+
+        <p>
+            If you no longer want to share your statistics
+            with someone, select
+            <strong>Remove Friend</strong>.
+            You'll be asked to confirm before the
+            friendship is removed.
+        </p>
+
+        <p>
+            Removing a friendship changes the access
+            associated with being friends. It doesn't
+            automatically make either player's
+            profile public or private.
+        </p>
+
+    </div>
+
+</section>
