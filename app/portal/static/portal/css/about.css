@@ -32,3 +32,14 @@
     }
 
 }
+
+/*
+ * About / User Guide Transition
+ */
+
+.about-guide-transition {
+    margin-top: 6rem;
+    margin-bottom: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--bs-border-color);
+}

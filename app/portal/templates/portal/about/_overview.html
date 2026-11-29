@@ -1,126 +1,225 @@
+{% load static %}
+
 <section id="overview" class="mb-5 pb-4 border-bottom">
 
-    <h2 class="mb-3">Welcome to Wingspan Stats Portal</h2>
+    <!-- Introduction -->
+    <div class="mb-5">
 
-    <p class="lead">
-        Every Wingspan game tells a story.
-        Discover what yours are telling you.
-    </p>
+        <h2 class="mb-3">Welcome to Wingspan Stats Portal</h2>
 
-    <p>
-        Wingspan Stats Portal helps you record your games,
-        track your performance, and explore your playing
-        history through statistics and visualizations.
-    </p>
+        <p class="lead">
+            Every Wingspan game tells a story.
+            Discover what yours are telling you.
+        </p>
 
-    <p>
-        Whether you're chasing personal bests, comparing
-        scores with friends, or exploring trends in your
-        performance, the portal helps you get more
-        out of the games you love.
-    </p>
+        <p>
+            Wingspan Stats Portal transforms your playing
+            history into meaningful statistics, visualizations,
+            and friendly competition.
+        </p>
+
+        <p>
+            Record your games, track your improvement,
+            compare results with friends, and celebrate
+            your achievements—all in one place.
+        </p>
+
+    </div>
 
 
-    <!-- Explore Features -->
-    <div class="mt-4">
+    <!-- Your Wingspan History -->
+    <div class="mb-5">
 
-        <h3 class="h5 mb-3">Explore What You Can Do</h3>
+        <h3 class="h4 mb-3">Your Wingspan History</h3>
 
-        <div class="row g-3">
+        <p class="text-muted mb-4">
+            Build a history of your games and discover
+            how your performance changes over time.
+        </p>
 
-            <!-- Recording Games -->
-            <div class="col-12 col-md-6">
+        <div class="row g-4">
 
-                <a
-                    href="#recording-games"
-                    class="card h-100 text-decoration-none text-reset shadow-sm"
-                >
+            <!-- My Games -->
+            <div class="col-12 col-xl-6">
+
+                <div class="card h-100 shadow-sm">
+
                     <div class="card-body">
 
-                        <h4 class="h6 text-primary mb-2">
-                            Record Your Games &rarr;
+                        <h4 class="h5 mb-2">
+                            Every Game, All in One Place
                         </h4>
 
-                        <p class="small text-muted mb-0">
-                            Build a personal history of your
-                            Wingspan games and scores.
+                        <p class="text-muted small mb-3">
+                            Record your Wingspan games and
+                            keep your playing history organized.
                         </p>
 
+                        <figure class="mb-0">
+
+                            <img
+                                src="{% static 'portal/images/about/my-games-about.webp' %}"
+                                class="img-fluid rounded border"
+                                alt="My Games dashboard showing recorded Wingspan games and scores"
+                                loading="lazy"
+                            >
+
+                        </figure>
+
                     </div>
-                </a>
+
+                </div>
 
             </div>
 
-            <!-- Statistics -->
-            <div class="col-12 col-md-6">
 
-                <a
-                    href="#score-trends"
-                    class="card h-100 text-decoration-none text-reset shadow-sm"
-                >
+            <!-- Game History -->
+            <div class="col-12 col-xl-6">
+
+                <div class="card h-100 shadow-sm">
+
                     <div class="card-body">
 
-                        <h4 class="h6 text-primary mb-2">
-                            Explore Your Statistics &rarr;
+                        <h4 class="h5 mb-2">
+                            Watch Your Performance Evolve
                         </h4>
 
-                        <p class="small text-muted mb-0">
-                            Discover scoring trends and
-                            compare performance over time.
+                        <p class="text-muted small mb-3">
+                            Follow your scores and discover
+                            trends throughout your playing history.
                         </p>
 
+                        <figure class="mb-0">
+
+                            <img
+                                src="{% static 'portal/images/about/game-history-about.webp' %}"
+                                class="img-fluid rounded border"
+                                alt="Wingspan score history chart showing player performance over time"
+                                loading="lazy"
+                            >
+
+                        </figure>
+
                     </div>
-                </a>
+
+                </div>
 
             </div>
 
-            <!-- Friends -->
-            <div class="col-12 col-md-6">
+        </div>
 
-                <a
-                    href="#friends-privacy"
-                    class="card h-100 text-decoration-none text-reset shadow-sm"
-                >
+    </div>
+
+
+    <!-- Advanced Statistics -->
+    <div class="mb-5">
+
+        <h3 class="h4 mb-3">Discover Deeper Insights</h3>
+
+        <p class="text-muted mb-4">
+            Go beyond individual scores to explore
+            comparisons, patterns, and detailed statistics.
+        </p>
+
+        <div class="row g-4">
+
+            <!-- Game Score Gap -->
+            <div class="col-12 col-xl-6">
+
+                <div class="card h-100 shadow-sm">
+
                     <div class="card-body">
 
-                        <h4 class="h6 text-primary mb-2">
-                            Connect With Friends &rarr;
+                        <h4 class="h5 mb-2">
+                            Discover Your Competitive Edge
                         </h4>
 
-                        <p class="small text-muted mb-0">
-                            Share your playing experiences
-                            while maintaining control
-                            over your privacy.
+                        <p class="text-muted small mb-3">
+                            Compare results with friends
+                            and discover who really has
+                            the upper hand.
                         </p>
 
+                        <figure class="mb-0">
+
+                            <img
+                                src="{% static 'portal/images/about/game-score-gap.webp' %}"
+                                class="img-fluid rounded border"
+                                alt="Game Score Gap chart comparing competitive Wingspan results between players"
+                                loading="lazy"
+                            >
+
+                        </figure>
+
                     </div>
-                </a>
+
+                </div>
 
             </div>
 
-            <!-- Getting Started -->
-            <div class="col-12 col-md-6">
 
-                <a
-                    href="#getting-started"
-                    class="card h-100 text-decoration-none text-reset shadow-sm"
-                >
+            <!-- Statistical Analysis -->
+            <div class="col-12 col-xl-6">
+
+                <div class="card h-100 shadow-sm">
+
                     <div class="card-body">
 
-                        <h4 class="h6 text-primary mb-2">
-                            Join the Beta &rarr;
+                        <h4 class="h5 mb-2">
+                            Go Beyond the Average
                         </h4>
 
-                        <p class="small text-muted mb-0">
-                            Learn how to join our
-                            invitation-only community
-                            of Wingspan enthusiasts.
+                        <p class="text-muted small mb-3">
+                            Explore score distributions
+                            and detailed statistics to better
+                            understand your performance.
                         </p>
 
+                        <figure class="mb-0">
+
+                            <img
+                                src="{% static 'portal/images/about/score-distro-summary.webp' %}"
+                                class="img-fluid rounded border"
+                                alt="Wingspan score distribution and statistical summary"
+                                loading="lazy"
+                            >
+
+                        </figure>
+
                     </div>
-                </a>
+
+                </div>
 
             </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Beta Invitation -->
+    <div class="card bg-light border-0">
+
+        <div class="card-body text-center py-4 px-3 px-md-5">
+
+            <h3 class="h4 mb-3">
+                Join Our Growing Wingspan Community
+            </h3>
+
+            <p class="mb-4">
+                We're inviting a limited number of active
+                Wingspan players to help test and improve
+                the portal. If you play regularly and enjoy
+                exploring your performance, we'd love
+                to have you join us.
+            </p>
+
+            <a
+                href="#getting-started"
+                class="btn btn-primary"
+            >
+                Learn About Beta Access
+            </a>
 
         </div>
 

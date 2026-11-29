@@ -16,29 +16,50 @@ About | Wingspan Stats Portal
 
 <div class="row">
 
+    <!-- Sidebar Navigation -->
     <aside class="col-lg-3 mb-4 mb-lg-0 about-sidebar">
         {% include "portal/about/_sidebar.html" %}
     </aside>
 
 
+    <!-- Main Content -->
     <div class="col-lg-9">
-        <h1>About Wingspan Stats Portal</h1>
 
-        <p class="lead">
-            Discover what Wingspan Stats Portal can do.
-        </p>
+        <!-- Part 1: About -->
+        <div class="mb-5">
 
-        {% include "portal/about/_overview.html" %}
-        {% include "portal/about/_getting_started.html" %}
-        {% include "portal/about/_recording_games.html" %}
-        {% include "portal/about/_managing_games.html" %}
-        {% include "portal/about/_confirming_results.html" %}
-        {% include "portal/about/_managing_account.html" %}
-        {% include "portal/about/_about_friends.html" %}
-        {% include "portal/about/_trends.html" %}   
+            <h1 class="mb-3">
+                About Wingspan Stats Portal
+            </h1>
+
+            {% include "portal/about/_overview.html" %}
+
+        </div>
+
+
+        <!-- Transition to User Guide -->
+        {% include "portal/about/_guide_header.html" %}
+
+
+        <!-- Part 2: User Guide -->
+        <div>
+
+            {% include "portal/about/_getting_started.html" %}
+            {% include "portal/about/_recording_games.html" %}
+            {% include "portal/about/_managing_games.html" %}
+            {% include "portal/about/_confirming_results.html" %}
+            {% include "portal/about/_managing_account.html" %}
+            {% include "portal/about/_about_friends.html" %}
+            {% include "portal/about/_trends.html" %}
+
+        </div>
 
     </div>
 
 </div>
 
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'portal/js/about/about.js' %}"></script>
 {% endblock %}
