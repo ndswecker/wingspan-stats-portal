@@ -3,6 +3,8 @@ from .event_achievements import (
     TheDodo,
     TheShrike,
     TheImpaledShrew,
+    TheCassowary,
+    Eviscerated,
 )
 
 from .monthly_achievements import (
@@ -18,6 +20,8 @@ EVENT_ACHIEVEMENTS = (
     TheDodo,
     TheShrike,
     TheImpaledShrew,
+    TheCassowary,
+    Eviscerated,
 )
 
 
