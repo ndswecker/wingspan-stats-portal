@@ -70,7 +70,7 @@ class TheShrike(EventAchievement):
 class TheCassowary(EventAchievement):
     code = "the_cassowary"
     name = "The Rampaging Cassowary"
-    description = "Disembowel your opponent in a competitive game by at least 40 points."
+    description = "Disembowel your opponent in a competitive game by at least 40 points. This is your jungle."
 
     @classmethod
     def evaluate(cls, *, game: Game) -> list[GameResult]:
@@ -98,10 +98,11 @@ class TheCassowary(EventAchievement):
             return [winning_result]
 
         return []
+    
 
 class Eviscerated(EventAchievement):
-    code = "eviscerated"
-    name = "Eviscerated"
+    code = "eviscerated_tourist"
+    name = "Eviscerated Tourist"
     description = "Lose by at least 40 points in a competitive game and find yourself eviscerated by the rampaging Cassowary."
 
     @classmethod
