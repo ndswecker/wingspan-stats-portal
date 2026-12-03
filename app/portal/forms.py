@@ -25,6 +25,7 @@ from .models import (
 from .services.game_entry import (
     get_allowed_result_players,
     get_allowed_result_participants,
+    validate_game_result_structure,
 )
 
 from .services.feathered_foe import FeatheredFoeWinnerMethod
@@ -855,31 +856,6 @@ class PlayerGameHistoryFilterForm(forms.Form):
 
         return cleaned_data
 
-def validate_game_result_structure(
-    *,
-    human_player_mode,
-    players,
-    turn_orders,
-):
-    player_count = len(players)
-
-    if (
-        human_player_mode == Game.HumanPlayerMode.SINGLE
-        and player_count != 1
-    ):
-        raise ValidationError("A solo game must have exactly one player.")
-
-    if (
-        human_player_mode == Game.HumanPlayerMode.MULTIPLE
-        and player_count < 2
-    ):
-        raise ValidationError( "A competitive game must have two or more players")
-
-    if len(players) != len(set(players)):
-        raise ValidationError( "Each player may appear only once.")
-
-    if len(turn_orders) != len(set(turn_orders)):
-        raise ValidationError("Each provided turn order must be unique.")
 
 # ---------------------------------------------------------------------------
 # Feathered Foe Forms

@@ -1,4 +1,5 @@
 from django.db import transaction
+from django.core.exceptions import ValidationError
 
 from ..models import NPC, Game, GameResult, Player
 
@@ -21,7 +22,7 @@ def create_game(
     acting_player: Player,
 ):
 
-    _validate_result_players(
+    _validate_result_participants(
         result_forms=result_forms,
         acting_player=acting_player,
     )
@@ -308,23 +309,36 @@ def get_allowed_result_players(
         .order_by("name")
     )
 
-def _validate_result_players(
+
+def _validate_result_participants(
     *,
     result_forms,
     acting_player: Player,
 ) -> None:
     """
-    Validate that all populated results belong to allowed Players.
+    Validate that all populated results reference an
+    eligible human Player or NPC.
 
-    Raises GameEntryError if the acting Player attempts to create or
-    update a result for anyone other than themselves or a current friend.
+    Raises GameEntryError if a participant is invalid
+    or the acting Player is not authorized to enter
+    their result.
     """
-    allowed_players = get_allowed_result_players(
-        acting_player=acting_player,
+
+    allowed_players, allowed_npcs = (
+        get_allowed_result_participants(
+            acting_player=acting_player,
+        )
     )
 
     allowed_player_ids = set(
         allowed_players.values_list(
+            "pk",
+            flat=True,
+        )
+    )
+
+    allowed_npc_ids = set(
+        allowed_npcs.values_list(
             "pk",
             flat=True,
         )
@@ -339,13 +353,27 @@ def _validate_result_players(
         if not result_data.get("is_populated"):
             continue
 
-        result_player = result_data["player"]
+        player = result_data.get("player")
+        npc = result_data.get("npc")
 
-        if result_player.pk not in allowed_player_ids:
+        if (player is None) == (npc is None):
             raise GameEntryError(
-                "You can only create or update game results "
-                "for yourself or your friends."
+                "Each result must reference exactly one "
+                "human or computer player."
             )
+
+        if player is not None:
+            if player.pk not in allowed_player_ids:
+                raise GameEntryError(
+                    "You can only enter game results "
+                    "for yourself or your friends."
+                )
+
+        if npc is not None:
+            if npc.pk not in allowed_npc_ids:
+                raise GameEntryError(
+                    "Invalid computer player selection."
+                )
 
 
 def get_allowed_result_participants(
@@ -359,3 +387,55 @@ def get_allowed_result_participants(
     npcs = NPC.objects.all()
 
     return players, npcs
+
+
+def validate_game_result_structure(
+    *,
+    human_player_mode,
+    players,
+    turn_orders,
+    npcs=(),
+):
+    """
+    Validate the participant composition and turn orders
+    of a Wingspan game.
+
+    Human Players may appear only once per game.
+    NPCs may appear multiple times.
+    """
+
+    human_count = len(players)
+    npc_count = len(npcs)
+    participant_count = human_count + npc_count
+
+    if participant_count > 5:
+        raise ValidationError(
+            "A game may have a maximum of five players, "
+            "including computer players."
+        )
+
+    if (
+        human_player_mode == Game.HumanPlayerMode.SINGLE
+        and human_count != 1
+    ):
+        raise ValidationError(
+            "A solo game must have exactly one human player."
+        )
+
+    if (
+        human_player_mode == Game.HumanPlayerMode.MULTIPLE
+        and human_count < 2
+    ):
+        raise ValidationError(
+            "A competitive game must have two or more human players."
+        )
+
+    if len(players) != len(set(players)):
+        raise ValidationError(
+            "Each human player may appear only once."
+        )
+
+    if len(turn_orders) != len(set(turn_orders)):
+        raise ValidationError(
+            "Each provided turn order must be unique."
+        )
