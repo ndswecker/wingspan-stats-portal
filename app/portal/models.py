@@ -44,7 +44,26 @@ class Player(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class NPC(models.Model):
+    name = models.CharField(
+        max_length=50,
+        unique=True,
+    )
+
+    difficulty = models.CharField(
+        max_length=32,
+        default="unspecified",
+    )
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
     
+
 class Game(models.Model):
     class HumanPlayerMode(models.TextChoices):
         SINGLE = "single_human", "Solo Game"
@@ -78,6 +97,16 @@ class GameResult(models.Model):
         Player,
         on_delete=models.PROTECT,
         related_name="game_results",
+        null=True,
+        blank=True,
+    )
+
+    npc = models.ForeignKey(
+        NPC,
+        on_delete=models.PROTECT,
+        related_name="game_results",
+        null=True,
+        blank=True,
     )
 
     turn_order = models.PositiveSmallIntegerField(
@@ -93,19 +122,56 @@ class GameResult(models.Model):
 
     class Meta:
         ordering = ["game", "-score", "player"]
+
         constraints = [
             models.UniqueConstraint(
                 fields=["game", "player"],
                 name="unique_player_per_game",
             ),
+
             models.UniqueConstraint(
                 fields=["game", "turn_order"],
                 name="unique_turn_order_per_game",
-            )
+            ),
+
+            models.CheckConstraint(
+                condition=(
+                    models.Q(
+                        player__isnull=False,
+                        npc__isnull=True,
+                    )
+                    |
+                    models.Q(
+                        player__isnull=True,
+                        npc__isnull=False,
+                    )
+                ),
+                name="game_result_exactly_one_participant",
+            ),
         ]
 
+    @property
+    def is_human(self):
+        return self.player_id is not None
+
+    @property
+    def is_npc(self):
+        return self.npc_id is not None
+
+    @property
+    def participant(self):
+        if self.is_human:
+            return self.player
+
+        return self.npc
+
     def __str__(self):
-        return f"{self.game} - {self.player} - ({self.score})"
+        return (
+            f"{self.game} - "
+            f"{self.participant} - "
+            f"({self.score})"
+        )
+
 
 class Friendship(models.Model):
     player_a = models.ForeignKey(

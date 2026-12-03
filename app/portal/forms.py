@@ -19,15 +19,48 @@ from .models import (
     GameResult, 
     Player, 
     handle_validator,
+    NPC,
 )
 
-from .services.game_entry import get_allowed_result_players
+from .services.game_entry import (
+    get_allowed_result_players,
+    get_allowed_result_participants,
+)
 
 from .services.feathered_foe import FeatheredFoeWinnerMethod
 
 from .services.player_access import get_viewable_players
 
 User = get_user_model()
+
+def build_participant_choices(
+    *,
+    acting_player,
+):
+    """
+    Build selectable game participant choices from eligible
+    human Players and available NPCs.
+    """
+
+    players, npcs = get_allowed_result_participants(
+        acting_player=acting_player,
+    )
+
+    choices = [
+        ("", "Select a Player"),
+    ]
+
+    choices.extend(
+        (f"player:{player.pk}", player.name)
+        for player in players
+    )
+
+    choices.extend(
+        (f"npc:{npc.pk}", npc.name)
+        for npc in npcs
+    )
+
+    return choices
 
 class GameForm(forms.ModelForm):
     class Meta:
@@ -65,10 +98,10 @@ class GameForm(forms.ModelForm):
     
 
 class GameResultForm(forms.Form):
-    player = forms.ModelChoiceField(
-        queryset=Player.objects.none(),
+    participant = forms.ChoiceField(
+        label="Player",
+        choices=[],
         required=False,
-        empty_label="Select a Player",
         widget=forms.Select(
             attrs={
                 "class": "form-select",
@@ -110,40 +143,43 @@ class GameResultForm(forms.Form):
     ):
         super().__init__(*args, **kwargs)
 
+        self.acting_player = acting_player
+
         if acting_player is None:
-            self.fields["player"].queryset = Player.objects.none()
+            self.fields["participant"].choices = [
+                ("", "Select a Player"),
+            ]
             return
 
-        self.fields["player"].queryset = get_allowed_result_players(
+        self.fields["participant"].choices = build_participant_choices(
             acting_player=acting_player,
         )
 
     def clean(self):
         cleaned_data = super().clean()
 
-        player = cleaned_data.get("player")
+        participant = cleaned_data.get("participant")
         score = cleaned_data.get("score")
         turn_order = cleaned_data.get("turn_order")
-        max_turn_order = 5
-        min_turn_order = 1
+
+        cleaned_data["player"] = None
+        cleaned_data["npc"] = None
 
         row_is_blank = (
-            player is None
+            not participant
             and score is None
             and turn_order is None
         )
 
-         # if the row is blank then the row will not be used, and will be returned as empty. 
-         # Otherwise it will be considered 'populated'
         if row_is_blank:
             cleaned_data["is_populated"] = False
             return cleaned_data
-        
+
         cleaned_data["is_populated"] = True
 
-        if player is None:
+        if not participant:
             self.add_error(
-                "player",
+                "participant",
                 "Select a player for this result.",
             )
 
@@ -152,6 +188,39 @@ class GameResultForm(forms.Form):
                 "score",
                 "Enter a score for this player.",
             )
+
+        if participant:
+            participant_type, participant_id = participant.split(":", 1)
+
+            if participant_type == "player":
+                allowed_players = get_allowed_result_players(
+                    acting_player=self.acting_player,
+                )
+
+                player = allowed_players.filter(
+                    pk=participant_id,
+                ).first()
+
+                if player is None:
+                    self.add_error(
+                        "participant",
+                        "Invalid player selection.",
+                    )
+                else:
+                    cleaned_data["player"] = player
+
+            elif participant_type == "npc":
+                npc = NPC.objects.filter(
+                    pk=participant_id,
+                ).first()
+
+                if npc is None:
+                    self.add_error(
+                        "participant",
+                        "Invalid NPC selection.",
+                    )
+                else:
+                    cleaned_data["npc"] = npc
 
         return cleaned_data
     

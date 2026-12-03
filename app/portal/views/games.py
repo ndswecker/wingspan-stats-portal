@@ -246,7 +246,7 @@ def game_result_rows(request):
         # Shift subsequent rows upward to maintain
         # consecutive Django formset indexes.
         fields = (
-            "player",
+            "participant",
             "score",
             "turn_order",
             "DELETE",

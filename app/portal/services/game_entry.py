@@ -1,6 +1,6 @@
 from django.db import transaction
 
-from ..models import Game, GameResult, Player
+from ..models import NPC, Game, GameResult, Player
 
 from .friendship import get_friends_for_player
 
@@ -346,3 +346,16 @@ def _validate_result_players(
                 "You can only create or update game results "
                 "for yourself or your friends."
             )
+
+
+def get_allowed_result_participants(
+    *,
+    acting_player: Player,
+):
+    players = get_allowed_result_players(
+        acting_player=acting_player,
+    )
+
+    npcs = NPC.objects.all()
+
+    return players, npcs

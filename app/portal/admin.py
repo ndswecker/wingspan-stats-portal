@@ -1,6 +1,9 @@
 from django.contrib import admin
+from django.db.models import Count, Q
+
 from .models import (
     Player, 
+    NPC,
     Game, 
     GameResult,
     FriendRequest,
@@ -12,6 +15,84 @@ from .models import (
 class GameResultInline(admin.TabularInline):
     model = GameResult
     extra = 0
+
+    fields = (
+        "player",
+        "npc",
+        "participant_type",
+        "turn_order",
+        "score",
+        "is_confirmed",
+    )
+
+    readonly_fields = (
+        "participant_type",
+    )
+
+    @admin.display(description="Participant Type")
+    def participant_type(self, obj):
+        if obj.is_human:
+            return "Human"
+
+        if obj.is_npc:
+            return "NPC"
+
+        return "—"
+    
+
+class ConfirmationStatusFilter(admin.SimpleListFilter):
+    title = "Confirmation Status"
+    parameter_name = "confirmation_status"
+
+    def lookups(self, request, model_admin):
+        return (
+            ("confirmed", "Confirmed"),
+            ("pending", "Pending"),
+            ("not_applicable", "Not Applicable"),
+        )
+
+    def queryset(self, request, queryset):
+        if self.value() == "confirmed":
+            return queryset.filter(
+                player__isnull=False,
+                is_confirmed=True,
+            )
+
+        if self.value() == "pending":
+            return queryset.filter(
+                player__isnull=False,
+                is_confirmed=False,
+            )
+
+        if self.value() == "not_applicable":
+            return queryset.filter(
+                npc__isnull=False,
+            )
+
+        return queryset
+
+class ParticipantTypeFilter(admin.SimpleListFilter):
+    title = "Participant Type"
+    parameter_name = "participant_type"
+
+    def lookups(self, request, model_admin):
+        return (
+            ("human", "Human"),
+            ("npc", "NPC"),
+        )
+
+    def queryset(self, request, queryset):
+        if self.value() == "human":
+            return queryset.filter(
+                player__isnull=False,
+            )
+
+        if self.value() == "npc":
+            return queryset.filter(
+                npc__isnull=False,
+            )
+
+        return queryset
 
 @admin.register(Player)
 class PlayerAdmin(admin.ModelAdmin):
@@ -53,29 +134,154 @@ class PlayerAdmin(admin.ModelAdmin):
 
 @admin.register(Game)
 class GameAdmin(admin.ModelAdmin):
-    list_display = ("id", "date_played", "human_player_mode",)
-    list_filter = ("date_played", "human_player_mode")
+    list_display = (
+        "id",
+        "date_played",
+        "human_player_mode",
+        "human_count",
+        "npc_count",
+        "participant_count",
+    )
+
+    list_filter = (
+        "date_played",
+        "human_player_mode",
+    )
+
     date_hierarchy = "date_played"
-    inlines = [GameResultInline]
+
+    inlines = [
+        GameResultInline,
+    ]
+
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request)
+
+        return queryset.annotate(
+            human_result_count=Count(
+                "results",
+                filter=Q(
+                    results__player__isnull=False,
+                ),
+            ),
+            npc_result_count=Count(
+                "results",
+                filter=Q(
+                    results__npc__isnull=False,
+                ),
+            ),
+            total_result_count=Count(
+                "results",
+            ),
+        )
+
+    @admin.display(
+        description="Humans",
+        ordering="human_result_count",
+    )
+    def human_count(self, obj):
+        return obj.human_result_count
+
+    @admin.display(
+        description="NPCs",
+        ordering="npc_result_count",
+    )
+    def npc_count(self, obj):
+        return obj.npc_result_count
+
+    @admin.display(
+        description="Total Participants",
+        ordering="total_result_count",
+    )
+    def participant_count(self, obj):
+        return obj.total_result_count
+    
 
 @admin.register(GameResult)
 class GameResultAdmin(admin.ModelAdmin):
     list_display = (
-        "is_confirmed",
+        "confirmation_status",
         "game__date_played",
         "game__mode",
         "game__id",
-        "player", 
-        "turn_order", 
+        "participant_name",
+        "participant_type",
+        "npc_difficulty",
+        "turn_order",
         "score",
     )
-    list_filter = ("game__date_played", "game__human_player_mode", "player", "is_confirmed")
-    search_fields = ("player__name", "player__user__username", "player__user__email")
+
+    list_filter = (
+        "game__date_played",
+        "game__human_player_mode",
+        ParticipantTypeFilter,
+        "player",
+        "npc",
+        ConfirmationStatusFilter,
+    )
+
+    search_fields = (
+        "player__name",
+        "player__handle",
+        "player__user__username",
+        "player__user__email",
+        "npc__name",
+        "npc__difficulty",
+        "=game__id",
+    )
+
+    list_select_related = (
+        "game",
+        "player",
+        "npc",
+    )
+
     date_hierarchy = "game__date_played"
 
     @admin.display(description="Game Type")
     def game__mode(self, obj):
         return obj.game.get_human_player_mode_display()
+
+    @admin.display(description="Participant")
+    def participant_name(self, obj):
+        participant = obj.participant
+
+        if participant is None:
+            return "—"
+
+        return participant.name
+
+    @admin.display(description="Participant Type")
+    def participant_type(self, obj):
+        if obj.is_human:
+            return "Human"
+
+        if obj.is_npc:
+            return "NPC"
+
+        return "—"
+
+    @admin.display(
+        description="NPC Difficulty",
+        ordering="npc__difficulty",
+        empty_value="—",
+    )
+    def npc_difficulty(self, obj):
+        if obj.is_npc:
+            return obj.npc.difficulty
+
+        return None
+
+    @admin.display(
+        description="Confirmed",
+        boolean=True,
+    )
+    def confirmation_status(self, obj):
+        if obj.is_npc:
+            return None
+
+        return obj.is_confirmed
+    
 
 @admin.register(FriendRequest)
 class FriendRequestAdmin(admin.ModelAdmin):
@@ -196,4 +402,25 @@ class PlayerAchievementAdmin(admin.ModelAdmin):
         "player",
         "achievement",
         "source_result",
+    )
+
+@admin.register(NPC)
+class NPCAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "name",
+        "difficulty",
+    )
+
+    list_filter = (
+        "difficulty",
+    )
+
+    search_fields = (
+        "name",
+        "difficulty",
+    )
+
+    ordering = (
+        "name",
     )

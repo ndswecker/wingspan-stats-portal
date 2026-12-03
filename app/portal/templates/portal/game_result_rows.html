@@ -12,7 +12,7 @@
             <p class="small text-muted mb-0">
                 Enter each player's score.
                 Turn order is optional.
-                Up to five human players may participate.
+                Up to five human and computer players may participate.
             </p>
         </div>
 
@@ -47,14 +47,14 @@
 
                             <label
                                 class="form-label small mb-1"
-                                for="{{ form.player.id_for_label }}"
+                                for="{{ form.participant.id_for_label }}"
                             >
                                 Player
                             </label>
 
-                            {{ form.player }}
+                            {{ form.participant }}
 
-                            {% for error in form.player.errors %}
+                            {% for error in form.participant.errors %}
                                 <div class="invalid-feedback d-block">
                                     {{ error }}
                                 </div>
