@@ -296,19 +296,27 @@ GameResultFormSet = formset_factory(
 )
 
 class GameResultEditForm(forms.ModelForm):
+    participant = forms.ChoiceField(
+        label="Player",
+        choices=[],
+        required=True,
+        widget=forms.Select(
+            attrs={
+                "class": "form-select",
+            }
+        ),
+    )
+
     class Meta:
         model = GameResult
+
         fields = [
-            "player",
+            "participant",
             "score",
-            "turn_order"
+            "turn_order",
         ]
+
         widgets = {
-            "player": forms.Select(
-                attrs={
-                    "class": "form-select",
-                }
-            ),
             "score": forms.NumberInput(
                 attrs={
                     "class": "form-control",
@@ -319,27 +327,111 @@ class GameResultEditForm(forms.ModelForm):
                 attrs={
                     "class": "form-control",
                     "min": 1,
+                    "max": 5,
                     "inputmode": "numeric",
                 }
             ),
         }
 
     def __init__(
-        self, 
-        *args, 
+        self,
+        *args,
         acting_player=None,
         **kwargs
     ):
         super().__init__(*args, **kwargs)
 
-        if acting_player is None:
-            self.fields["player"].queryset = Player.objects.none()
-            return
+        self.acting_player = acting_player
 
-        self.fields["player"].queryset = get_allowed_result_players(
-            acting_player=acting_player,
+        if acting_player is None:
+            self.fields["participant"].choices = [
+                ("", "Select a Player"),
+            ]
+        else:
+            self.fields["participant"].choices = (
+                build_participant_choices(
+                    acting_player=acting_player,
+                )
+            )
+
+        # Initialize the participant selection for
+        # an existing GameResult.
+        if self.instance.pk is not None:
+
+            if self.instance.is_human:
+                self.initial["participant"] = (
+                    f"player:{self.instance.player_id}"
+                )
+
+            elif self.instance.is_npc:
+                self.initial["participant"] = (
+                    f"npc:{self.instance.npc_id}"
+                )
+
+    def clean_turn_order(self):
+        turn_order = self.cleaned_data["turn_order"]
+
+        if turn_order is not None and not 1 <= turn_order <= 5:
+            raise ValidationError(
+                "Turn order must be between 1 and 5."
+            )
+
+        return turn_order
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        participant = cleaned_data.get("participant")
+
+        cleaned_data["player"] = None
+        cleaned_data["npc"] = None
+        cleaned_data["is_populated"] = False
+
+        if not participant:
+            return cleaned_data
+
+        participant_type, participant_id = (
+            participant.split(":", 1)
         )
 
+        if participant_type == "player":
+            allowed_players = get_allowed_result_players(
+                acting_player=self.acting_player,
+            )
+
+            player = allowed_players.filter(
+                pk=participant_id,
+            ).first()
+
+            if player is None:
+                self.add_error(
+                    "participant",
+                    "Invalid player selection.",
+                )
+            else:
+                cleaned_data["player"] = player
+
+        elif participant_type == "npc":
+            npc = NPC.objects.filter(
+                pk=participant_id,
+            ).first()
+
+            if npc is None:
+                self.add_error(
+                    "participant",
+                    "Invalid NPC selection.",
+                )
+            else:
+                cleaned_data["npc"] = npc
+
+        cleaned_data["is_populated"] = (
+            cleaned_data["player"] is not None
+            or cleaned_data["npc"] is not None
+        )
+
+        return cleaned_data
+
+    
 class BaseGameResultEditFormSet(BaseModelFormSet):
     def __init__(
         self,
@@ -363,36 +455,31 @@ class BaseGameResultEditFormSet(BaseModelFormSet):
     def clean(self):
         super().clean()
 
-        # If Django already found errors in one or more individual forms,
-        # stop here. We do not want to perform structural validation on
-        # incomplete or invalid form data
         if any(self.errors):
             return
 
         players = []
+        npcs = []
         turn_orders = []
 
         for form in self.forms:
-            # If an existing result is marked for deletion,
-            # it should not count toward the final structure of the game
-            if form.cleaned_data.get("DELETE"):
+            result_data = form.cleaned_data
+
+            if result_data.get("DELETE"):
                 continue
 
-            existing_result = form.instance.pk is not None
-            new_result_was_entered = form.has_changed()
-
-            # Ignore unused extra blank rows
-            if (
-                not existing_result
-                and not new_result_was_entered
-            ):
+            if not result_data.get("is_populated"):
                 continue
 
-            player = form.cleaned_data.get("player")
-            turn_order = form.cleaned_data.get("turn_order")
+            player = result_data["player"]
+            npc = result_data["npc"]
+            turn_order = result_data["turn_order"]
 
             if player is not None:
                 players.append(player)
+
+            if npc is not None:
+                npcs.append(npc)
 
             if turn_order is not None:
                 turn_orders.append(turn_order)
@@ -400,6 +487,7 @@ class BaseGameResultEditFormSet(BaseModelFormSet):
         validate_game_result_structure(
             human_player_mode=self.human_player_mode,
             players=players,
+            npcs=npcs,
             turn_orders=turn_orders,
         )
 

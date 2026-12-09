@@ -9,6 +9,9 @@ class GameAchievementSnapshot:
     """
     Represents the state of a game relevant
     to achievement reevaluation.
+
+    Only human Players are included because NPCs
+    are not eligible for achievements.
     """
 
     date_played: date
@@ -29,6 +32,7 @@ class GameAchievementSnapshot:
         player_ids = frozenset(
             GameResult.objects.filter(
                 game_id=current_game.pk,
+                player__isnull=False,
             ).values_list(
                 "player_id",
                 flat=True,

@@ -31,9 +31,13 @@ def evaluate_game_achievements(
     qualifying_achievements = {}
 
     for achievement_class in EVENT_ACHIEVEMENTS:
-        qualifying_results = achievement_class.evaluate(
-            game=game,
-        )
+        qualifying_results = [
+            result
+            for result in achievement_class.evaluate(
+                game=game,
+            )
+            if result.is_human
+        ]
 
         qualifying_achievements[achievement_class.code] = (
             qualifying_results

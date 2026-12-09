@@ -11,7 +11,9 @@ class The180Club(EventAchievement):
     def evaluate(cls, *, game: Game) -> list[GameResult]:
         qualifying_results = []
 
-        for result in game.results.all():
+        for result in game.results.filter(
+            player__isnull=False,
+        ):
             if result.score >= 180:
                 qualifying_results.append(result)
 
@@ -27,7 +29,9 @@ class TheDodo(EventAchievement):
     def evaluate(cls, *, game: Game) -> list[GameResult]:
         qualifying_results = []
 
-        for result in game.results.all():
+        for result in game.results.filter(
+            player__isnull=False,
+        ):
             if result.score < 80:
                 qualifying_results.append(result)
 
@@ -46,7 +50,9 @@ class TheShrike(EventAchievement):
             return []
 
         results = sorted(
-            game.results.all(),
+            game.results.filter(
+                player__isnull=False,
+            ),
             key=lambda result: result.score,
             reverse=True,
         )
@@ -79,7 +85,9 @@ class TheCassowary(EventAchievement):
             return []
 
         results = sorted(
-            game.results.all(),
+            game.results.filter(
+                player__isnull=False,
+            ),
             key=lambda result: result.score,
             reverse=True,
         )
@@ -98,7 +106,7 @@ class TheCassowary(EventAchievement):
             return [winning_result]
 
         return []
-    
+
 
 class Eviscerated(EventAchievement):
     code = "eviscerated_tourist"
@@ -111,7 +119,11 @@ class Eviscerated(EventAchievement):
         if game.human_player_mode != Game.HumanPlayerMode.MULTIPLE:
             return []
 
-        results = list(game.results.all())
+        results = list(
+            game.results.filter(
+                player__isnull=False,
+            )
+        )
 
         if len(results) < 2:
             return []
@@ -142,7 +154,11 @@ class TheImpaledShrew(EventAchievement):
         if game.human_player_mode != Game.HumanPlayerMode.MULTIPLE:
             return []
 
-        results = list(game.results.all())
+        results = list(
+            game.results.filter(
+                player__isnull=False,
+            )
+        )
 
         if len(results) < 2:
             return []

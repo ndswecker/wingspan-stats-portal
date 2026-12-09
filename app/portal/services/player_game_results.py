@@ -127,7 +127,7 @@ def select_player_games(
     Select all games in which a player participated.
 
     Includes confirmed and unconfirmed games.
-    Prefetches all game results and their players.
+    Prefetches all game results and their participants.
     Optional date bounds are inclusive.
     """
     if (
@@ -150,7 +150,10 @@ def select_player_games(
     games = (
         Game.objects
         .filter(results__player=player)
-        .prefetch_related("results__player")
+        .prefetch_related(
+            "results__player",
+            "results__npc",
+        )
     )
 
     if game_type != "all":
@@ -211,7 +214,7 @@ def build_my_game_rows(
                 "game_type": game.get_human_player_mode_display(),
                 "my_score": acting_result.score,
                 "players": ", ".join(
-                    result.player.name
+                    result.participant.name
                     for result in results
                 ),
                 "my_confirmed": acting_result.is_confirmed,
@@ -233,15 +236,21 @@ def calculate_player_game_result(
 ) -> PlayerGameResult:
     """
     Calculate the selected player's outcome for one competitive game.
+
+    Competitive outcomes are determined exclusively by human
+    Player scores. NPC results are excluded from evaluation.
     """
+
     if game.human_player_mode != Game.HumanPlayerMode.MULTIPLE:
         raise ValueError(
             "Player game results can only be calculated for competitive games."
         )
 
-    game_results = list(
-        game.results.all()
-    )
+    game_results = [
+        result
+        for result in game.results.all()
+        if result.is_human
+    ]
 
     player_result = None
 

@@ -47,7 +47,7 @@
                         {{ hidden_field }}
                     {% endfor %}
 
-                    {{ form.player.as_hidden }}
+                    {{ form.participant.as_hidden }}
                     {{ form.score.as_hidden }}
                     {{ form.turn_order.as_hidden }}
                     {{ form.DELETE.as_hidden }}
@@ -72,12 +72,12 @@
 
                                 <label
                                     class="form-label small mb-1"
-                                    for="{{ form.player.id_for_label }}"
+                                    for="{{ form.participant.id_for_label }}"
                                 >
                                     Player
                                 </label>
 
-                                {{ form.player }}
+                                {{ form.participant }}
 
                                 {% for error in form.player.errors %}
                                     <div class="invalid-feedback d-block">

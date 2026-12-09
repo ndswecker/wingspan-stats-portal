@@ -101,7 +101,9 @@ def update_game(
     # Capture and lock the existing GameResult records.
     existing_results = {
         result.pk: result
-        for result in GameResult.objects.select_for_update().filter(
+        for result in GameResult.objects.select_for_update(
+            of=("self",)
+        ).filter(
             game=game,
         )
     }
@@ -183,7 +185,7 @@ def update_game(
             continue
 
         # Ignore completely unused extra forms.
-        if not form.has_changed():
+        if not result_data.get("is_populated"):
             continue
 
         forms_to_create.append(form)

@@ -439,6 +439,7 @@ def game_detail(request, pk):
     game = get_object_or_404(
         Game.objects.prefetch_related(
             "results__player",
+            "results__npc",
         ),
         pk=pk,
     )
