@@ -17,7 +17,7 @@ class GameEntryError(Exception):
 @transaction.atomic
 def create_game(
     *,
-    game_data, 
+    game_data,
     result_forms,
     acting_player: Player,
 ):
@@ -42,24 +42,29 @@ def create_game(
             continue
 
         result_player = result_data["player"]
-        is_confirmed = False
-        if result_player == acting_player:
-            is_confirmed = True
+        result_npc = result_data["npc"]
+
+        is_confirmed = (
+            result_npc is not None
+            or result_player == acting_player
+        )
 
         GameResult.objects.create(
             game=game,
             player=result_player,
+            npc=result_npc,
             score=result_data["score"],
             turn_order=result_data["turn_order"],
-            is_confirmed=is_confirmed
+            is_confirmed=is_confirmed,
         )
 
     synchronize_game_achievements(
-        game=game, 
-        previous_state=None
+        game=game,
+        previous_state=None,
     )
 
     return game
+
 
 @transaction.atomic
 def update_game(
@@ -70,19 +75,30 @@ def update_game(
     acting_player: Player,
 ):
     """
-    Update an existing game and its associated results.
+    Update an existing game and its associated participant results.
 
     The caller is responsible for validating the GameForm and
     GameResultEditFormSet before calling this service.
 
-    Confirmation state is determined by who performed each result change.
+    Existing results retain their identity unless their participant
+    assignment changes. Participant reassignments are treated as
+    deleting the original result and creating a replacement.
+
+    Human result confirmation is determined by who performed
+    each result change. NPC results are automatically confirmed.
     """
+
+    # Reload and lock the Game to capture its original database state
+    # before applying any submitted changes.
+    game = Game.objects.select_for_update().get(
+        pk=game.pk,
+    )
 
     previous_state = GameAchievementSnapshot.from_game(
         game=game,
     )
-    
-    # Snapshot the existing GameResult records before making any changes.
+
+    # Capture and lock the existing GameResult records.
     existing_results = {
         result.pk: result
         for result in GameResult.objects.select_for_update().filter(
@@ -104,38 +120,57 @@ def update_game(
     forms_to_create = []
     forms_to_update = []
 
-    # First determine which existing results must be deleted,
-    # which results are being reassigned to another player,
-    # and which rows are ordinary updates.
+    # Determine which results must be deleted, which participants
+    # are being reassigned, and which results require ordinary updates.
     for form in result_forms:
-        delete_requested = form.cleaned_data.get(
+        result_data = form.cleaned_data
+
+        delete_requested = result_data.get(
             "DELETE",
             False,
         )
 
         existing_result_id = form.instance.pk
 
-        # This is an existing GameResult.
-        if existing_result_id:
-            original_result = existing_results[
+        # Process an existing GameResult.
+        if existing_result_id is not None:
+            original_result = existing_results.get(
                 existing_result_id
-            ]
+            )
+
+            if original_result is None:
+                raise GameEntryError(
+                    "The selected result does not belong to this game "
+                    "or no longer exists."
+                )
 
             if delete_requested:
                 original_result.delete()
                 continue
 
-            submitted_player = form.cleaned_data["player"]
+            submitted_player = result_data["player"]
+            submitted_npc = result_data["npc"]
 
-            player_changed = (
+            submitted_player_id = (
                 submitted_player.pk
-                != original_result.player_id
+                if submitted_player is not None
+                else None
             )
 
-            if player_changed:
-                # Changing the player assignment is treated as removing
-                # the old GameResult and creating a new GameResult for
-                # the newly selected player.
+            submitted_npc_id = (
+                submitted_npc.pk
+                if submitted_npc is not None
+                else None
+            )
+
+            participant_changed = (
+                submitted_player_id != original_result.player_id
+                or submitted_npc_id != original_result.npc_id
+            )
+
+            if participant_changed:
+                # Remove the original result and create a replacement
+                # for the newly selected participant.
                 original_result.delete()
                 forms_to_create.append(form)
                 continue
@@ -143,28 +178,28 @@ def update_game(
             forms_to_update.append(form)
             continue
 
-        # This is one of the extra ModelForm rows.
+        # Process a new GameResult form.
         if delete_requested:
             continue
 
-        # Completely unused extra rows should not create GameResults.
+        # Ignore completely unused extra forms.
         if not form.has_changed():
             continue
 
         forms_to_create.append(form)
 
-    # Temporarily clear turn order for surviving existing results.
+    # Temporarily clear turn orders for surviving existing results.
     #
-    # This prevents transient uniqueness violations when two players swap
-    # turn orders. For example, changing 1 -> 2 and 2 -> 1 cannot safely
-    # be performed one row at a time while both old values still exist.
+    # This prevents transient uniqueness violations when participants
+    # exchange turn orders.
     GameResult.objects.filter(
         game=game,
     ).update(
         turn_order=None,
     )
 
-    # Update existing GameResults whose player assignment did not change.
+    # Update existing results whose participant assignment
+    # has not changed.
     for form in forms_to_update:
         original_result = existing_results[
             form.instance.pk
@@ -176,8 +211,7 @@ def update_game(
         submitted_turn_order = result_data["turn_order"]
 
         score_changed = (
-            submitted_score
-            != original_result.score
+            submitted_score != original_result.score
         )
 
         acting_player_owns_result = (
@@ -186,17 +220,17 @@ def update_game(
 
         is_confirmed = original_result.is_confirmed
 
-        if score_changed:
+        if original_result.is_npc:
+            # NPC results are always automatically confirmed.
+            is_confirmed = True
+
+        elif score_changed:
             # An owner changing their own score confirms it.
             # Anyone else changing the score invalidates confirmation.
-            if acting_player_owns_result:
-                is_confirmed = True
-            else:
-                is_confirmed = False
+            is_confirmed = acting_player_owns_result
 
         else:
-            # Later, when confirm_score is added to the edit form,
-            # an owner may explicitly confirm an unchanged score.
+            # Allow the owner to explicitly confirm an unchanged score.
             confirm_score = result_data.get(
                 "confirm_score",
                 False,
@@ -220,38 +254,37 @@ def update_game(
             ]
         )
 
-    # Create genuinely new results as well as player reassignments.
+    # Create new results and replacements for reassigned participants.
     #
-    # A reassignment is deliberately treated as:
-    #
-    # old result deleted
-    # +
-    # new result created
-    #
-    # Therefore the new owner starts unconfirmed unless they are the
-    # player currently performing the edit.
+    # NPC results are automatically confirmed. Human results are
+    # confirmed only when they belong to the acting Player.
     for form in forms_to_create:
         result_data = form.cleaned_data
 
         result_player = result_data["player"]
+        result_npc = result_data["npc"]
 
         is_confirmed = (
-            acting_player.pk == result_player.pk
+            result_npc is not None
+            or result_player == acting_player
         )
 
         GameResult.objects.create(
             game=game,
             player=result_player,
+            npc=result_npc,
             score=result_data["score"],
             turn_order=result_data["turn_order"],
             is_confirmed=is_confirmed,
         )
 
+    # Reconcile achievements affected by the game's modification.
     synchronize_game_achievements(
         game=game,
-        previous_state=previous_state
+        previous_state=previous_state,
     )
 
+    
 @transaction.atomic
 def delete_game(
     *,

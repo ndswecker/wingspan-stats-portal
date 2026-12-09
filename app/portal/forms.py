@@ -254,22 +254,26 @@ class BaseGameResultFormSet(BaseFormSet):
         ):
             return
 
-        populated_forms = []
+        players = []
+        npcs = []
+        turn_orders = []
 
         for form in self.forms:
             if form.cleaned_data.get("DELETE"):
                 continue
 
-            if form.cleaned_data.get("is_populated"):
-                populated_forms.append(form)
+            if not form.cleaned_data.get("is_populated"):
+                continue
 
-        players = []
-        turn_orders = []
-
-        for form in populated_forms:
-            players.append(form.cleaned_data["player"])
-
+            player = form.cleaned_data["player"]
+            npc = form.cleaned_data["npc"]
             turn_order = form.cleaned_data["turn_order"]
+
+            if player is not None:
+                players.append(player)
+
+            if npc is not None:
+                npcs.append(npc)
 
             if turn_order is not None:
                 turn_orders.append(turn_order)
@@ -277,8 +281,10 @@ class BaseGameResultFormSet(BaseFormSet):
         validate_game_result_structure(
             human_player_mode=self.human_player_mode,
             players=players,
+            npcs=npcs,
             turn_orders=turn_orders,
         )
+
 
 GameResultFormSet = formset_factory(
     GameResultForm,
