@@ -176,3 +176,73 @@ class TheImpaledShrew(EventAchievement):
                 qualifying_results.append(result)
 
         return qualifying_results
+
+
+class TheRavenousPeregrine(EventAchievement):
+    code = "the_peregrine"
+    name = "The Ravenous Peregrine"
+    description = "Decapitate your opponent in a competitive game by at least 50 or more points. All coward beneath your shadow."
+
+    @classmethod
+    def evaluate(cls, *, game: Game) -> list[GameResult]:
+
+        if game.human_player_mode != Game.HumanPlayerMode.MULTIPLE:
+            return []
+
+        results = sorted(
+            game.results.filter(
+                player__isnull=False,
+            ),
+            key=lambda result: result.score,
+            reverse=True,
+        )
+
+        if len(results) < 2:
+            return []
+
+        winning_result = results[0]
+        second_place_result = results[1]
+
+        winning_margin = (
+            winning_result.score - second_place_result.score
+        )
+
+        if 50 <= winning_margin:
+            return [winning_result]
+
+        return []
+
+
+class TheDecapitatedDunlin(EventAchievement):
+    code = "the_decapitated_dunlin"
+    name = "The Decapitated Dunlin"
+    description = "Lose by 50 or more points in a competitive game and find yourself decapitated by the ravenous Peregrine. How can you live with yourself?"
+
+    @classmethod
+    def evaluate(cls, *, game: Game) -> list[GameResult]:
+
+        if game.human_player_mode != Game.HumanPlayerMode.MULTIPLE:
+            return []
+
+        results = list(
+            game.results.filter(
+                player__isnull=False,
+            )
+        )
+
+        if len(results) < 2:
+            return []
+
+        winning_score = max(
+            result.score for result in results
+        )
+
+        qualifying_results = []
+
+        for result in results:
+            score_difference = winning_score - result.score
+
+            if 50 <= score_difference:
+                qualifying_results.append(result)
+
+        return qualifying_results

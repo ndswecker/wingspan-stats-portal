@@ -97,8 +97,8 @@ def select_turn_order_games(
     Both players must have recorded turn orders.
     Optional date boundaries are inclusive.
 
-    Game results and associated players are prefetched for
-    downstream processing.
+    NPC results do not affect eligibility. Only the selected
+    human results are prefetched for downstream processing.
     """
     if principal_player.pk == opponent_player.pk:
         raise ValueError("Principal player and opponent must be distinct.")
@@ -113,9 +113,12 @@ def select_turn_order_games(
 
     # 2. Require exactly two recorded human players.
     games = games.annotate(
-        player_count=Count("results"),
+        human_player_count=Count(
+            "results",
+            filter=Q(results__player__isnull=False),
+        ),
     ).filter(
-        player_count=required_player_count,
+        human_player_count=required_player_count,
     )
 
     # 3. Require both selected players to have recorded turn orders.
@@ -140,11 +143,13 @@ def select_turn_order_games(
     if end_date is not None:
         games = games.filter(date_played__lte=end_date)
 
-    # 5. Prefetch results and associated players.
+    # 5. Prefetch only the selected human results.
     games = games.prefetch_related(
         Prefetch(
             "results",
-            queryset=GameResult.objects.select_related("player"),
+            queryset=GameResult.objects.filter(
+                player__in=selected_players,
+            ).select_related("player"),
             to_attr="prefetched_results",
         )
     )

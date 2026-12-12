@@ -94,7 +94,9 @@ def select_feathered_foe_games(
     fully_confirmed_only: bool = False,
 ) -> list[Game]:
     """
-    Select competitive games played exclusively by two players.
+    Select competitive games whose only human players are the selected pair.
+
+    Games may also include NPCs.
 
     Optionally restrict results to fully confirmed games.
     """
@@ -108,16 +110,19 @@ def select_feathered_foe_games(
         fully_confirmed_only=fully_confirmed_only,
     )
 
-    # Feathered Foe requires exactly two human participants.
-    # This excludes shared games containing additional players.
+    # Both selected players participated. Count human results to
+    # exclude games with another human while allowing NPC seats.
     games = (
         games
         .annotate(
-            total_result_count=Count("results"),
+            human_result_count=Count(
+                "results",
+                filter=Q(results__player__isnull=False),
+            ),
         )
         .filter(
             human_player_mode=Game.HumanPlayerMode.MULTIPLE,
-            total_result_count=2,
+            human_result_count=2,
         )
     )
 
@@ -128,7 +133,9 @@ def select_feathered_foe_games(
         .prefetch_related(
             Prefetch(
                 "results",
-                queryset=GameResult.objects.select_related("player"),
+                queryset=GameResult.objects.filter(
+                    player__isnull=False,
+                ).select_related("player"),
                 to_attr="feathered_foe_results",
             )
         )

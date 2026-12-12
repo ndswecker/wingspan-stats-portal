@@ -277,9 +277,6 @@ class GameResultAdmin(admin.ModelAdmin):
         boolean=True,
     )
     def confirmation_status(self, obj):
-        if obj.is_npc:
-            return None
-
         return obj.is_confirmed
     
 

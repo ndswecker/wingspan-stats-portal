@@ -1,210 +1,65 @@
 # Wingspan Portal — Dynamic Game Player Entry
 
-**Status:** Approved for Development  
-**Scope:** Game creation workflow  
-**Target Version:** TBD
+**Status:** Implemented
 
----
+**Scope:** Game creation workflow
 
 ## 1. Objective
 
-Improve the Add Game workflow by replacing the current five permanently displayed player-result slots with a dynamic interface.
+Add Game lets an authenticated user with a linked Player record enter a completed Wingspan game. The page starts with one result row. Users can add or remove rows for human and computer players before saving.
 
-Users should begin with one player entry and add or remove additional players as needed.
+Django forms and formsets handle validation. Server-rendered templates and HTMX handle dynamic rows without custom JavaScript.
 
-The implementation will use Django forms, Django formsets, server-rendered HTML templates, and HTMX. No custom JavaScript is required.
+## 2. Participant Entry
 
-The feature must preserve existing game validation, player permissions, and score-confirmation behavior.
-
-## 2. Functional Requirements
-
-### Player Entry
-
-- The Add Game form initially displays one player-result row.
 - Each row contains Player, Score, and optional Turn Order.
-- An **Add Another Player** button dynamically adds another row.
-- Additional rows include a **Remove** control.
-- A maximum of five human players may be entered.
-- At least one human player is required.
-- Adding or removing rows must preserve previously entered values.
-- Add/Remove operations must not save a game or create database records.
-- The interface must work on desktop and mobile.
+- The Player picker lists the acting player and their friends who are active, along with all NPCs in the catalog. The acting player must also be active to appear in the picker.
+- **Add Another Player** adds a row. **Remove** removes a row when more than one is displayed.
+- A game can have up to five seats, including humans and NPCs.
+- A human can appear once per game. The same NPC can be selected for multiple seats.
 
 ### Game Modes
 
-Preserve the existing distinction between game modes:
+- **Solo Game** requires exactly one human player.
+- **Competitive Game** requires at least two human players.
 
-- **Solo Game:** Exactly one human player.
-- **Competitive Game:** Two or more human players.
+The selected mode must agree with the human count. NPCs count toward the five-seat limit in either mode.
 
-Game mode is determined by the number of human participants, not the total number of participants.
+### Validation and Confirmation
 
-The application may eventually support computer players. The current feature will not implement computer participants, but its design must not prevent their future inclusion.
+Every populated row needs a valid participant and a nonnegative integer score. A score of zero is valid. Turn order is optional. Provided turn orders must be integers from 1 through 5 and unique across all seats. The server validates the game and results before saving.
 
-### Validation
+The acting player's own result and all NPC results are saved as confirmed. Results entered for friends stay pending until each friend confirms their own result.
 
-Preserve existing validation requirements:
+## 3. Request Flow
 
-- Every populated result requires a player and score.
-- Scores must be nonnegative.
-- Players cannot appear more than once in a game.
-- Provided turn orders must be unique and positive.
-- Game mode must agree with the human player count.
-- Only the authenticated player and their eligible friends may be selected.
+1. `GameCreateView` renders the date and mode fields and a `GameResultFormSet` with one empty row.
+2. When a user adds or removes a row, HTMX posts the current form values to `game_result_rows`. Django adjusts the formset management data and reindexes rows after a removal. It returns just the result-row partial, preserving the remaining selections, scores, and turn orders. The date and mode fields stay in place outside the swapped section. These requests leave the database untouched.
+3. On final submission, the view validates `GameForm` and `GameResultFormSet`. Each populated row resolves its typed participant choice (`player:<id>` or `npc:<id>`) to the corresponding model. The formset excludes blank and deleted rows from lineup validation.
+4. On a valid submission, `create_game()` rechecks participant eligibility, saves the game and results atomically, and synchronizes achievements. The view redirects to Edit Game. Invalid submissions redisplay the bound forms and validation errors.
 
-All validation must remain authoritative on the server.
+## 4. Data Model
 
-### Score Confirmation
+A `Game` stores the date and human player mode. Each `GameResult` stores a game reference, score, optional turn order, and confirmation state. Migration `0012` added the `NPC` model and the NPC reference on `GameResult`. A database constraint requires exactly one participant reference per result, either `Player` or `NPC`. Existing human results retain their `Player` references.
 
-Preserve existing confirmation behavior:
+## 5. Files and Responsibilities
 
-- A player entering their own result automatically confirms that result.
-- Results entered for friends remain unconfirmed until confirmed by the appropriate player.
-- Dynamically adding or removing participants must not alter these rules.
-
-## 3. Technical Approach
-
-### Django and HTMX
-
-Use HTMX for partial-page updates while keeping all form construction and processing in Django.
-
-The general interaction will be:
-
-1. User selects **Add Another Player** or **Remove**.
-2. HTMX submits the current form values to a dedicated endpoint.
-3. Django reconstructs the player-result formset with the updated rows.
-4. Django renders an HTML partial containing the updated player-result section.
-5. HTMX replaces the existing section without refreshing the entire page.
-
-The endpoint must preserve submitted values and remain separate from the final game-saving operation.
-
-### Django Formsets
-
-Continue using the existing `GameResultFormSet` architecture.
-
-- Change the initial number of displayed rows from five to one.
-- Retain the five-human-player maximum.
-- Support dynamic row addition and deletion.
-- Maintain valid Django formset management data.
-- Ensure deleted rows are excluded from structural validation and persistence.
-- Preserve user-entered values and display validation errors appropriately.
-
-### HTML Templates
-
-Extract the Player Results section into a reusable partial template.
-
-The partial will support both initial page rendering and HTMX updates.
-
-Use the existing Bootstrap styling conventions and HTMX dependency already included in `base.html`.
-
-No additional frontend framework or custom JavaScript should be introduced.
-
-## 4. Files and Responsibilities
-
-| File | Planned changes |
+| File | Responsibility |
 |---|---|
-| `portal/forms.py` | Adjust result formset configuration and deletion-aware validation |
-| `portal/views/games.py` | Preserve `GameCreateView` and introduce a dedicated HTMX endpoint |
-| `portal/templates/portal/game_create.html` | Integrate dynamic player controls and the reusable partial |
-| New player-results partial | Render formset rows, controls, errors, and management fields |
-| `portal/urls.py` | Register the dedicated HTMX endpoint |
-| `portal/services/game_entry.py` | Review compatibility; avoid changing existing business logic unless necessary |
-| Tests | Cover dynamic interactions, validation, authorization, and game creation |
+| [forms.py](../../app/portal/forms.py) | Participant choices, row validation, and formset validation |
+| [views/games.py](../../app/portal/views/games.py) | Add Game requests, HTMX row updates, and final submission |
+| [game_entry.py](../../app/portal/services/game_entry.py) | Participant eligibility, lineup rules, atomic persistence, and confirmation |
+| [game_create.html](../../app/portal/templates/portal/game_create.html) | Add Game page and form |
+| [game_result_rows.html](../../app/portal/templates/portal/game_result_rows.html) | Result rows, row controls, management fields, and errors |
+| [urls.py](../../app/portal/urls.py) | Add Game and result-row routes |
+| [models.py](../../app/portal/models.py) | Game, result, and participant models and constraints |
 
-## 5. Architectural Constraints
+The separate Edit Game workflow is covered in [Game Management](game-management.md).
 
-### Preserve Existing Models
+## 6. Verification Cases
 
-The current relationship remains:
-
-- One `Game` has multiple `GameResult` records.
-- Each `GameResult` belongs to one `Player`.
-- Human player mode remains a property of `Game`.
-
-No database schema changes or migrations are anticipated.
-
-### Preserve Service Responsibilities
-
-`create_game()` remains responsible for:
-
-- Creating the game and its results atomically.
-- Enforcing allowed-player restrictions.
-- Applying score-confirmation rules.
-
-HTMX endpoints are responsible only for manipulating the form interface.
-
-### Avoid Unnecessary Refactoring
-
-Keep the feature focused on game creation.
-
-The existing Game Edit workflow uses a separate `GameResultEditFormSet`. It should remain functional and unchanged during this initial implementation.
-
-Dynamic player entry for Game Edit may be addressed in a separate feature.
-
-## 6. Potential Implementation Risks
-
-### Formset Management
-
-Django formsets require consistent form indexes and management fields, particularly `TOTAL_FORMS`.
-
-Adding and removing rows must not generate malformed or inconsistent submissions.
-
-### Removing Rows
-
-Deleted rows must not participate in player-count validation, uniqueness checks, or game creation.
-
-The implementation must distinguish between removing an unsaved row and submitting valid participant data.
-
-### HTMX State Preservation
-
-HTMX operations must retain existing player selections, scores, turn orders, game mode, and date.
-
-Partially completed forms should not lose data when another player is added or removed.
-
-### Validation Errors
-
-Invalid submissions must preserve all active rows and entered values.
-
-Row-level and formset-level validation errors must remain visible and understandable.
-
-### Authorization
-
-HTMX endpoints must require authentication and a linked Player.
-
-Player choices must continue to be restricted to the acting player and eligible friends. Client-submitted values must not be trusted as authorization.
-
-### Computer Players
-
-Current formsets represent human player results only.
-
-Future computer-player support may require a separate participant representation or model extension. Avoid embedding assumptions that all future game participants are human.
-
-## 7. Implementation Sequence
-
-1. Update `GameResultFormSet` to support one initial row and dynamic row management.
-2. Create the reusable player-results partial template.
-3. Implement and register the dedicated HTMX endpoint.
-4. Update the Add Game template with Add/Remove controls.
-5. Verify value preservation, row limits, and error handling.
-6. Test game creation, validation, permissions, and confirmation behavior.
-7. Confirm the existing Game Edit workflow remains unaffected.
-8. Deploy after successful testing.
-
-## 8. Acceptance Criteria
-
-The feature is complete when:
-
-- The Add Game page initially displays one player-result row.
-- Users can dynamically add and remove rows without a full-page refresh.
-- Up to five human participants can be entered.
-- Existing form values are preserved during HTMX interactions.
-- Solo and Competitive game rules remain enforced.
-- Invalid submissions show appropriate errors without losing entered data.
-- Games and results are saved correctly.
-- Friendship permissions and score-confirmation behavior remain unchanged.
-- Existing Game Edit functionality continues working.
-- No custom JavaScript or database migration is required.
-
----
-
-**Release principle:** Improve the player-entry experience without changing the underlying game-data architecture, authorization boundaries, or confirmation workflow.
+- Start with one row. Add and remove rows after entering participant selections, scores, and turn orders. The remaining values, date, and game mode should be preserved.
+- Save a solo game with one human and NPCs, and a competitive game with two humans and NPCs. Both should accept up to five total seats.
+- Select the same NPC twice with different scores and turn orders. Both results should be saved and confirmed.
+- Check that a missing score, duplicate human, duplicate turn order, or lineup inconsistent with the selected mode produces a validation error.
+- Verify that a result for an eligible friend is pending and the acting player's own result is confirmed.
