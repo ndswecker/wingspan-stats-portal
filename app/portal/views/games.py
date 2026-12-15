@@ -9,6 +9,7 @@ from django.views.decorators.http import require_POST
 from django.http import HttpResponseBadRequest
 
 from ..models import Game, GameResult
+from ..score_categories import SCORE_CATEGORIES
 
 from ..forms import (
     GameForm,
@@ -17,6 +18,10 @@ from ..forms import (
     MyGamesFilterForm,
 )
 
+from ..services.game_score_breakdown_chart import (
+    build_game_score_breakdown_chart,
+    build_game_score_rows,
+)
 from ..services.game_entry import (
     create_game,
     update_game,
@@ -250,6 +255,7 @@ def game_result_rows(request):
             "score",
             "turn_order",
             "DELETE",
+            *(category.field_name for category in SCORE_CATEGORIES.values()),
         )
 
         for index in range(
@@ -296,6 +302,7 @@ def game_result_rows(request):
         "portal/game_result_rows.html",
         {
             "result_formset": result_formset,
+            "row_refresh": True,
         },
     )
 
@@ -425,6 +432,7 @@ def game_edit_result_rows(request, pk):
         {
             "game": game,
             "result_formset": result_formset,
+            "row_refresh": True,
             "active_form_count": count_active_result_forms(
                 result_formset
             ),
@@ -455,9 +463,26 @@ def game_detail(request, pk):
         game,
     )
 
+    score_rows = build_game_score_rows(game.results.all())
+    score_breakdown_chart_html = None
+    if score_rows:
+        figure = build_game_score_breakdown_chart(score_rows)
+        score_breakdown_chart_html = figure.to_html(
+            full_html=False,
+            include_plotlyjs="cdn",
+            config={
+                "responsive": True,
+                "displayModeBar": False,
+                "scrollZoom": False,
+                "doubleClick": False,
+            },
+        )
+
     context = {
         "game": game,
         "user_can_manage_game": user_can_manage_game,
+        "score_rows": score_rows,
+        "score_breakdown_chart_html": score_breakdown_chart_html,
     }
 
     return render(

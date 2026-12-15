@@ -19,14 +19,16 @@
         <div class="card-body">
 
             <!-- Formset Management Errors -->
-            {% for error in result_formset.management_form.non_field_errors %}
-                <div class="alert alert-danger" role="alert">
-                    {{ error }}
-                </div>
-            {% endfor %}
+            {% if not row_refresh %}
+                {% for error in result_formset.management_form.non_field_errors %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+            {% endif %}
 
             <!-- Formset Validation Errors -->
-            {% if result_formset.non_form_errors %}
+            {% if not row_refresh and result_formset.non_form_errors %}
                 <div class="alert alert-danger" role="alert">
                     {% for error in result_formset.non_form_errors %}
                         <div>{{ error }}</div>
@@ -38,7 +40,7 @@
             <!-- Player Result Rows -->
             {% for form in result_formset %}
 
-                <div class="border-bottom pb-3 mb-3">
+                <div class="border-bottom pb-3 mb-3" data-scorecard-row>
 
                     <div class="row g-2 align-items-start">
 
@@ -54,11 +56,11 @@
 
                             {{ form.participant }}
 
-                            {% for error in form.participant.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ error }}
-                                </div>
-                            {% endfor %}
+                            {% if not row_refresh %}
+                                {% for error in form.participant.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
 
                         </div>
 
@@ -74,11 +76,11 @@
 
                             {{ form.score }}
 
-                            {% for error in form.score.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ error }}
-                                </div>
-                            {% endfor %}
+                            {% if not row_refresh %}
+                                {% for error in form.score.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
 
                         </div>
 
@@ -94,15 +96,17 @@
 
                             {{ form.turn_order }}
 
-                            {% for error in form.turn_order.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ error }}
-                                </div>
-                            {% endfor %}
+                            {% if not row_refresh %}
+                                {% for error in form.turn_order.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
 
                         </div>
 
                     </div>
+
+                    {% include "portal/includes/scorecard.html" with live_score_mismatch=True %}
 
                     <!-- Remove Player -->
                     {{ form.DELETE.as_hidden }}
@@ -133,12 +137,13 @@
                     {% endif %}
 
                     <!-- Row-Level Errors -->
-                    {% if form.non_field_errors %}
-                        <div class="alert alert-danger mt-2 mb-0" role="alert">
-                            {% for error in form.non_field_errors %}
-                                <div>{{ error }}</div>
-                            {% endfor %}
-                        </div>
+                    {% if not row_refresh %}
+                        {% for error in form.non_field_errors.as_data %}
+                            <div class="alert alert-danger mt-2 mb-0" role="alert"
+                                 {% if error.code == "score_breakdown_mismatch" %}data-scorecard-mismatch{% endif %}>
+                                {{ error.message }}
+                            </div>
+                        {% endfor %}
                     {% endif %}
 
                 </div>

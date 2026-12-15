@@ -24,7 +24,15 @@ When entering or editing a game, the user records an overall score for each part
 
 When a breakdown is complete, show its calculated total. If an existing manually entered total differs, explain the discrepancy and let the user correct the entries before saving; do not silently overwrite a conflicting total. A saved complete breakdown and its total must agree.
 
-Users can add, correct, or remove a breakdown while creating a result or editing a historical result. Game Detail shows saved category points, including zeros, and indicates when a breakdown was not recorded. Existing game view and manage permissions govern access to breakdowns.
+Users can add, correct, or remove a breakdown while creating a result or editing a historical result. Existing game view and manage permissions govern access to breakdowns.
+
+### Game Detail chart
+
+Game Detail shows a horizontal Plotly chart whenever a game has results. Each participant has a bar on the same points scale, in the same order as the Results table. The overall score appears at the end of each bar.
+
+- An itemized result stacks its category points in registry order. Each category has a consistent color across participants and games, defined in `app/portal/services/chart_style.py`.
+- A total-only result uses one neutral bar labeled **Overall score only**. The chart still appears when every result is total-only.
+- A recorded zero takes up no width in the chart. The Results table lets users expand saved breakdowns to see all seven values, including zeros. It labels unitemized results **Overall score only**.
 
 ### Scorecard dialog
 
@@ -123,7 +131,7 @@ Optional entry creates a self-selected sample. Future research views should desc
 5. The category sum must equal the overall score on both create and edit. A mismatch identifies the participant and shows both totals so the user can correct the entry.
 6. Every scorecard shows all seven categories, including Cached Food and Nectar. A complete breakdown for a game without Nectar scoring records Nectar as `0`.
 7. On Add Game and Edit Game, a user can clear all category values and save the result with its overall score and all seven category fields set to `NULL`.
-8. Game Detail displays the saved category points, including zeros, or indicates that a breakdown was not recorded.
+8. Game Detail shows one horizontal bar per participant, with an overall score label. Itemized bars use the consistent category palette and total-only bars use a single neutral color. Games with a mix of result types and games with only totals both show the chart. The Results table displays saved category points, including zeros, or labels the result **Overall score only**.
 9. Breakdown access follows existing result permissions, and result deletion leaves no orphaned data.
 10. The stored data can be queried by participant, game date, category, and outcome while distinguishing total-only results from recorded zeros.
 11. Each category registry key resolves to its designated nullable integer field on `GameResult`.
@@ -136,4 +144,4 @@ Optional entry creates a self-selected sample. Future research views should desc
 
 Plan a backward-compatible migration that adds the seven nullable fields to `GameResult` and leaves historical category values empty. Review game creation, editing, and other result write paths so that changing a total on an itemized result cannot create a contradiction or silently erase detail.
 
-Verification should cover total-only compatibility, complete and incomplete input, sum mismatches, zeros for unused categories, mixed-detail participants, edits and removal, participant reassignment, confirmation, permissions, and deletion behavior. Detailed chart design and advanced research reporting can be specified separately after reliable capture is available.
+Verification should cover total-only compatibility, complete and incomplete input, sum mismatches, zeros for unused categories, mixed-detail participants, edits and removal, participant reassignment, confirmation, permissions, and deletion behavior. Verify the Game Detail chart with itemized, mixed, and total-only results, and check that recorded zeros remain visible in the Results table. Advanced research reporting can be specified separately.

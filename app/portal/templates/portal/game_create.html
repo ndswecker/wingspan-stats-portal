@@ -1,5 +1,6 @@
 
 {% extends "portal/base.html" %}
+{% load static %}
 
 {% block title %}Add Game{% endblock %}
 
@@ -16,7 +17,7 @@
             </p>
         </div>
 
-        <form method="post" novalidate>
+        <form method="post" novalidate data-scorecard-form="add">
             {% csrf_token %}
 
             <!-- Game Information -->
@@ -95,4 +96,8 @@
     </div>
 </div>
 
+{% endblock %}
+
+{% block extra_js %}
+    <script type="module" src="{% static 'portal/js/scorecard.js' %}"></script>
 {% endblock %}

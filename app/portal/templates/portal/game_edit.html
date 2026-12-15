@@ -1,5 +1,6 @@
 
 {% extends "portal/base.html" %}
+{% load static %}
 
 {% block title %}
 Edit Game {{ game.id }} | Wingspan Stats Portal
@@ -12,7 +13,7 @@ Edit Game {{ game.id }} | Wingspan Stats Portal
 </h1>
 
 <!-- Game Edit Form -->
-<form method="post">
+<form method="post" data-scorecard-form>
     {% csrf_token %}
 
     <!-- Game Details -->
@@ -202,4 +203,8 @@ Edit Game {{ game.id }} | Wingspan Stats Portal
     </div>
 </div>
 
+{% endblock %}
+
+{% block extra_js %}
+    <script type="module" src="{% static 'portal/js/scorecard.js' %}"></script>
 {% endblock %}

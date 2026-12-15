@@ -2,6 +2,7 @@ from django.db import transaction
 from django.core.exceptions import ValidationError
 
 from ..models import NPC, Game, GameResult, Player
+from ..score_categories import SCORE_CATEGORIES
 
 from .friendship import get_friends_for_player
 
@@ -13,6 +14,14 @@ from .achievements.orchestrator import (
 
 class GameEntryError(Exception):
     """Raised when a game entry operation violates a business rule."""
+
+
+def _get_category_scores(result_data):
+    return {
+        category.field_name: result_data.get(category.field_name)
+        for category in SCORE_CATEGORIES.values()
+    }
+
 
 @transaction.atomic
 def create_game(
@@ -56,6 +65,7 @@ def create_game(
             score=result_data["score"],
             turn_order=result_data["turn_order"],
             is_confirmed=is_confirmed,
+            **_get_category_scores(result_data),
         )
 
     synchronize_game_achievements(
@@ -247,12 +257,16 @@ def update_game(
         original_result.score = submitted_score
         original_result.turn_order = submitted_turn_order
         original_result.is_confirmed = is_confirmed
+        category_scores = _get_category_scores(result_data)
+        for field_name, points in category_scores.items():
+            setattr(original_result, field_name, points)
 
         original_result.save(
             update_fields=[
                 "score",
                 "turn_order",
                 "is_confirmed",
+                *category_scores,
             ]
         )
 
@@ -278,6 +292,7 @@ def update_game(
             score=result_data["score"],
             turn_order=result_data["turn_order"],
             is_confirmed=is_confirmed,
+            **_get_category_scores(result_data),
         )
 
     # Reconcile achievements affected by the game's modification.

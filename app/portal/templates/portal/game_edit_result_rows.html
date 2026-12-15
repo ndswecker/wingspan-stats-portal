@@ -55,7 +55,7 @@
                 {% else %}
 
                     <!-- Active Player Row -->
-                    <div class="border-bottom pb-3 mb-3">
+                    <div class="border-bottom pb-3 mb-3" data-scorecard-row>
 
                         <!-- Preserve existing GameResult ID -->
                         {% for hidden_field in form.hidden_fields %}
@@ -79,7 +79,7 @@
 
                                 {{ form.participant }}
 
-                                {% for error in form.player.errors %}
+                                {% for error in form.participant.errors %}
                                     <div class="invalid-feedback d-block">
                                         {{ error }}
                                     </div>
@@ -129,6 +129,8 @@
 
                         </div>
 
+                        {% include "portal/includes/scorecard.html" %}
+
                         <!-- Remove Player -->
                         {% if active_form_count > 1 %}
 
@@ -156,11 +158,13 @@
                         {% endif %}
 
                         <!-- Row-Level Errors -->
-                        {% for error in form.non_field_errors %}
-                            <div class="alert alert-danger mt-2 mb-0" role="alert">
-                                {{ error }}
-                            </div>
-                        {% endfor %}
+                        {% if not row_refresh %}
+                            {% for error in form.non_field_errors %}
+                                <div class="alert alert-danger mt-2 mb-0" role="alert">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
 
                     </div>
 

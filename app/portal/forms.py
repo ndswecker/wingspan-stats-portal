@@ -21,6 +21,7 @@ from .models import (
     handle_validator,
     NPC,
 )
+from .score_categories import SCORE_CATEGORIES
 
 from .services.game_entry import (
     get_allowed_result_players,
@@ -98,7 +99,60 @@ class GameForm(forms.ModelForm):
         return date_played
     
 
-class GameResultForm(forms.Form):
+class ScoreBreakdownFormMixin:
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for category in SCORE_CATEGORIES.values():
+            self.fields[category.field_name] = forms.IntegerField(
+                label=category.label,
+                required=False,
+                min_value=0,
+                max_value=32767,
+                widget=forms.TextInput(
+                    attrs={
+                        "class": "form-control",
+                        "inputmode": "numeric",
+                        "data-score-category": "",
+                    },
+                ),
+            )
+
+    @property
+    def score_breakdown_fields(self):
+        return tuple(
+            self[category.field_name] for category in SCORE_CATEGORIES.values()
+        )
+
+    @property
+    def has_score_breakdown_errors(self):
+        return any(field.errors for field in self.score_breakdown_fields)
+
+    def clean_score_breakdown(self, cleaned_data):
+        fields = self.score_breakdown_fields
+        has_entry = any(field.data not in field.field.empty_values for field in fields)
+        if not has_entry:
+            return False
+
+        for field in fields:
+            if field.name in cleaned_data and cleaned_data[field.name] is None:
+                self.add_error(field.name, "Enter points for this category, including zero.")
+
+        score = cleaned_data.get("score")
+        if score is not None and not self.has_score_breakdown_errors:
+            category_total = sum(cleaned_data[field.name] for field in fields)
+            if category_total != score:
+                self.add_error(
+                    None,
+                    ValidationError(
+                        f"The breakdown adds up to {category_total}. The overall score is {score}.",
+                        code="score_breakdown_mismatch",
+                    ),
+                )
+
+        return True
+
+
+class GameResultForm(ScoreBreakdownFormMixin, forms.Form):
     participant = forms.ChoiceField(
         label="Player",
         choices=[],
@@ -162,6 +216,7 @@ class GameResultForm(forms.Form):
         participant = cleaned_data.get("participant")
         score = cleaned_data.get("score")
         turn_order = cleaned_data.get("turn_order")
+        has_breakdown = self.clean_score_breakdown(cleaned_data)
 
         cleaned_data["player"] = None
         cleaned_data["npc"] = None
@@ -170,6 +225,7 @@ class GameResultForm(forms.Form):
             not participant
             and score is None
             and turn_order is None
+            and not has_breakdown
         )
 
         if row_is_blank:
@@ -295,7 +351,7 @@ GameResultFormSet = formset_factory(
     can_delete=True,
 )
 
-class GameResultEditForm(forms.ModelForm):
+class GameResultEditForm(ScoreBreakdownFormMixin, forms.ModelForm):
     participant = forms.ChoiceField(
         label="Player",
         choices=[],
@@ -307,6 +363,11 @@ class GameResultEditForm(forms.ModelForm):
         ),
     )
 
+    scorecard_participant = forms.CharField(
+        required=False,
+        widget=forms.HiddenInput(attrs={"data-scorecard-participant": ""}),
+    )
+
     class Meta:
         model = GameResult
 
@@ -314,6 +375,7 @@ class GameResultEditForm(forms.ModelForm):
             "participant",
             "score",
             "turn_order",
+            "scorecard_participant",
         ]
 
         widgets = {
@@ -368,6 +430,11 @@ class GameResultEditForm(forms.ModelForm):
                     f"npc:{self.instance.npc_id}"
                 )
 
+            # The shared scorecard fields are validated together and saved by update_game.
+            for field in self.score_breakdown_fields:
+                self.initial[field.name] = getattr(self.instance, field.name)
+            self.initial["scorecard_participant"] = self.initial.get("participant")
+
     def clean_turn_order(self):
         turn_order = self.cleaned_data["turn_order"]
 
@@ -389,6 +456,29 @@ class GameResultEditForm(forms.ModelForm):
 
         if not participant:
             return cleaned_data
+
+        has_breakdown = self.clean_score_breakdown(cleaned_data)
+        if has_breakdown and cleaned_data.get("scorecard_participant") != participant:
+            self.add_error(
+                None,
+                "The selected participant changed. Remove the breakdown and enter it again for this participant.",
+            )
+
+        if (
+            participant == self.initial.get("participant")
+            and any(
+                self.initial.get(field.name) is not None
+                for field in self.score_breakdown_fields
+            )
+            and any(
+                field.html_name not in self.data
+                for field in self.score_breakdown_fields
+            )
+        ):
+            self.add_error(
+                None,
+                "The saved breakdown fields are missing from this submission. Reload the page and try again.",
+            )
 
         participant_type, participant_id = (
             participant.split(":", 1)

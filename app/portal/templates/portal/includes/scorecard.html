@@ -1,0 +1,71 @@
+<div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+    <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        data-bs-toggle="modal"
+        data-bs-target="#{{ form.prefix }}-scorecard"
+    >
+        Score breakdown
+    </button>
+    <span class="small text-muted" data-scorecard-summary></span>
+    {% if not row_refresh and form.has_score_breakdown_errors %}
+        <span class="small text-danger" role="alert" data-scorecard-field-warning>
+            Check the score breakdown for this participant.
+        </span>
+    {% endif %}
+</div>
+
+<div
+    class="modal fade"
+    id="{{ form.prefix }}-scorecard"
+    tabindex="-1"
+    aria-labelledby="{{ form.prefix }}-scorecard-title"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="{{ form.prefix }}-scorecard-title" data-scorecard-title>
+                    Score breakdown
+                </h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="small text-muted">Enter all seven categories, using 0 for categories that contributed no points.</p>
+                <div class="row g-3">
+                    {% for field in form.score_breakdown_fields %}
+                        <div class="col-6">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {% if not row_refresh and field.errors %}
+                                <div data-scorecard-field-errors>
+                                    {% for error in field.errors %}
+                                        <div class="invalid-feedback d-block">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="mt-3" aria-live="polite">
+                    <div>Category sum <strong data-scorecard-sum>0</strong></div>
+                    <div>Overall score <strong data-scorecard-overall></strong></div>
+                </div>
+                {% if not row_refresh %}
+                    {% for error in form.non_field_errors.as_data %}
+                        <div class="text-danger mt-2"
+                             {% if live_score_mismatch and error.code == "score_breakdown_mismatch" %}data-scorecard-mismatch{% endif %}>
+                            {% for message in error.messages %}{{ message }}{% endfor %}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary me-auto" data-scorecard-clear>
+                    Remove breakdown
+                </button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Done</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -72,6 +72,18 @@ Game {{ game.id }} | Wingspan Stats Portal
 </div>
 
 
+{% if score_breakdown_chart_html %}
+    <section class="card mb-4" aria-labelledby="game-score-breakdown-heading">
+        <div class="card-header">
+            <h2 class="h4 mb-0" id="game-score-breakdown-heading">Score breakdown</h2>
+        </div>
+        <div class="card-body">
+            {{ score_breakdown_chart_html|safe }}
+        </div>
+    </section>
+{% endif %}
+
+
 <h2 class="h4 mb-3">
     Results
 </h2>
@@ -109,7 +121,8 @@ Game {{ game.id }} | Wingspan Stats Portal
 
             <tbody>
 
-                {% for result in game.results.all %}
+                {% for row in score_rows %}
+                    {% with result=row.result %}
 
                     <tr>
 
@@ -117,8 +130,21 @@ Game {{ game.id }} | Wingspan Stats Portal
                             {{ result.participant.name }}
                         </td>
 
-                        <td class="fw-bold">
-                            {{ result.score }}
+                        <td>
+                            <strong>{{ result.score }}</strong>
+                            {% if row.category_points %}
+                                <details class="small">
+                                    <summary>Score breakdown</summary>
+                                    <dl class="mb-0">
+                                        {% for category, points in row.category_points.items %}
+                                            <dt>{{ category.label }}</dt>
+                                            <dd>{{ points }}</dd>
+                                        {% endfor %}
+                                    </dl>
+                                </details>
+                            {% else %}
+                                <div class="small text-muted">Overall score only</div>
+                            {% endif %}
                         </td>
 
                         <td>
@@ -184,6 +210,7 @@ Game {{ game.id }} | Wingspan Stats Portal
                         </td>
 
                     </tr>
+                    {% endwith %}
 
                 {% empty %}
 
