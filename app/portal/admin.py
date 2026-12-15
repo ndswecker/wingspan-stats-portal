@@ -11,6 +11,7 @@ from .models import (
     Achievement,
     PlayerAchievement,
 )
+from .score_categories import SCORE_CATEGORIES
 
 class GameResultInline(admin.TabularInline):
     model = GameResult
@@ -70,6 +71,31 @@ class ConfirmationStatusFilter(admin.SimpleListFilter):
             )
 
         return queryset
+
+class ScoreBreakdownFilter(admin.SimpleListFilter):
+    title = "Score breakdown"
+    parameter_name = "score_breakdown"
+
+    def lookups(self, request, model_admin):
+        return (
+            ("itemized", "Itemized"),
+            ("none", "None"),
+        )
+
+    def queryset(self, request, queryset):
+        all_fields_blank = {
+            f"{category.field_name}__isnull": True
+            for category in SCORE_CATEGORIES.values()
+        }
+
+        if self.value() == "itemized":
+            return queryset.exclude(**all_fields_blank)
+
+        if self.value() == "none":
+            return queryset.filter(**all_fields_blank)
+
+        return queryset
+
 
 class ParticipantTypeFilter(admin.SimpleListFilter):
     title = "Participant Type"
@@ -199,6 +225,27 @@ class GameAdmin(admin.ModelAdmin):
 
 @admin.register(GameResult)
 class GameResultAdmin(admin.ModelAdmin):
+    score_breakdown_fields = tuple(
+        category.field_name for category in SCORE_CATEGORIES.values()
+    )
+
+    fieldsets = (
+        (
+            None,
+            {
+                "fields": (
+                    "game",
+                    "player",
+                    "npc",
+                    "turn_order",
+                    "score",
+                    "is_confirmed",
+                ),
+            },
+        ),
+        ("Score breakdown", {"fields": score_breakdown_fields}),
+    )
+
     list_display = (
         "confirmation_status",
         "game__date_played",
@@ -209,6 +256,7 @@ class GameResultAdmin(admin.ModelAdmin):
         "npc_difficulty",
         "turn_order",
         "score",
+        "score_breakdown_status",
     )
 
     list_filter = (
@@ -218,6 +266,7 @@ class GameResultAdmin(admin.ModelAdmin):
         "player",
         "npc",
         ConfirmationStatusFilter,
+        ScoreBreakdownFilter,
     )
 
     search_fields = (
@@ -237,6 +286,15 @@ class GameResultAdmin(admin.ModelAdmin):
     )
 
     date_hierarchy = "game__date_played"
+
+    @admin.display(description="Score breakdown")
+    def score_breakdown_status(self, obj):
+        if any(
+            getattr(obj, field_name) is not None
+            for field_name in self.score_breakdown_fields
+        ):
+            return "Itemized"
+        return "None"
 
     @admin.display(description="Game Type")
     def game__mode(self, obj):
