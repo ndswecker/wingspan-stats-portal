@@ -41,12 +41,18 @@ def build_game_score_breakdown_chart(rows: list[GameScoreRow]) -> go.Figure:
 
     if any(row.category_points for row in rows):
         for key, category in SCORE_CATEGORIES.items():
+            points = [row.category_points.get(category) for row in rows]
             figure.add_bar(
-                x=[row.category_points.get(category) for row in rows],
+                x=points,
                 y=result_ids,
                 orientation="h",
                 name=category.label,
                 marker_color=SCORE_CATEGORY_COLORS[key],
+                text=[str(value) if value else "" for value in points],
+                textposition="inside",
+                insidetextanchor="middle",
+                insidetextfont={"color": "#212529", "size": 12},
+                textangle=0,
                 customdata=participant_names,
                 hovertemplate=f"%{{customdata}}<br>{category.label}: %{{x}} points<extra></extra>",
             )
@@ -76,6 +82,8 @@ def build_game_score_breakdown_chart(rows: list[GameScoreRow]) -> go.Figure:
     apply_common_chart_layout(figure=figure)
     figure.update_layout(
         barmode="stack",
+        uniformtext_minsize=12,
+        uniformtext_mode="hide",
         bargap=0.35,
         height=max(340, 65 * len(rows) + 150),
         margin={"l": 12, "r": 32, "t": 12, "b": 36},

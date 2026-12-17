@@ -151,7 +151,7 @@ class GameCreateView(LoginRequiredMixin, View):
                 f"Game {game.id} was added successfully.",
             )
 
-            return redirect("portal:game-edit", pk=game.pk)
+            return redirect("portal:game-detail", pk=game.pk)
 
         context = {
             "game_form": game_form,
