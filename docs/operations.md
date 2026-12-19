@@ -97,6 +97,18 @@ Create migration files during development only.
 docker compose   -f docker-compose.yml   -f docker-compose.dev.yml   exec django   python manage.py makemigrations
 ```
 
+Apply pending migrations to the development database.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml exec django python manage.py migrate
+```
+
+Check the `portal` app's migration status in development. An `[X]` marks an applied migration.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml exec django python manage.py showmigrations portal
+```
+
 Commit generated migration files to Git.
 
 Production applies pending migrations automatically when Django starts.
