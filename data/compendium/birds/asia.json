@@ -1,0 +1,2885 @@
+[
+    {
+        "code": "asian-emerald-dove",
+        "common_name": "Asian Emerald Dove",
+        "scientific_name": "Chalcophaps indica",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Lay 2 [egg] on each other bird in this column.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 2,
+        "victory_points": 6,
+        "wingspan_cm": 44,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This is the state bird of the Indian state of Tamil Nadu.",
+        "food_cost": 3,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1,
+                "fruit": 2
+            }
+        ]
+    },
+    {
+        "code": "asian-koel",
+        "common_name": "Asian Koel",
+        "scientific_name": "Eudynamys scolopaceus",
+        "card_set": "asia",
+        "power_color": "pink",
+        "power_text": "When another player takes the “lay eggs” action, this bird lays 1 [egg] on another bird with a [platform] nest. You may go 3 over its egg limit while using this power.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": null,
+        "egg_capacity": 0,
+        "victory_points": 4,
+        "wingspan_cm": 62,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Male koels may distract a bird from its nest so their partner can lay eggs there.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "azure-tit",
+        "common_name": "Azure Tit",
+        "scientific_name": "Cyanistes cyanus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Gain 1 [invertebrate], [seed], or [fruit] from the supply.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 4,
+        "victory_points": 2,
+        "wingspan_cm": 22,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This species will hybridize with the Eurasian Blue Tit where their ranges overlap.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "baya-weaver",
+        "common_name": "Baya Weaver",
+        "scientific_name": "Ploceus philippinus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Tuck up to 3 [card] from your hand behind this bird. If you tuck at least 1 [card], lay 1 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 3,
+        "victory_points": 3,
+        "wingspan_cm": 27,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "These gregarious birds may weave up to 60 nests in a single tree.",
+        "food_cost": 3,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 2
+            }
+        ]
+    },
+    {
+        "code": "bearded-reedling",
+        "common_name": "Bearded Reedling",
+        "scientific_name": "Panurus biarmicus",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "For each other bird in this column with an egg on it, lay 1 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 6,
+        "victory_points": 2,
+        "wingspan_cm": 17,
+        "beak_left": false,
+        "beak_right": false,
+        "flavor_text": "These birds have up to 4 broods per year, and sometimes breed the same year they were born.",
+        "food_cost": 2,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "black-drongo",
+        "common_name": "Black Drongo",
+        "scientific_name": "Dicrurus macrocercus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Discard any number of [card] from the tray then refill it. If at least one of the discarded birds is a [grassland] bird, lay 1 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 3,
+        "victory_points": 3,
+        "wingspan_cm": 27,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "These birds are aggressive towards others in their territory, dive-bombing even much larger birds.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "black-stork",
+        "common_name": "Black Stork",
+        "scientific_name": "Ciconia nigra",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "Lay 1 [egg] on each of the birds immediately to the left and right of this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 2,
+        "victory_points": 3,
+        "wingspan_cm": 155,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This shy species builds its large nests primarily in old-growth forests with very large trees.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "wetland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "fish": 1,
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "black-naped-oriole",
+        "common_name": "Black-Naped Oriole",
+        "scientific_name": "Oriolus chinensis",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "If you used all 4 actions this round, gain 1 [wild] from the supply, lay 1 [egg] on any bird, and draw 1 [card] from the deck.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 50,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Due to geographic variation, the Black-naped oriole has over a dozen subspecies.",
+        "food_cost": 3,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "drawing_cards",
+            "laying_eggs",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 2
+            }
+        ]
+    },
+    {
+        "code": "blue-rock-thrush",
+        "common_name": "Blue Rock-Thrush",
+        "scientific_name": "Monticola solitarius",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "If this bird has no birds to the right of it, you may move it (only the card) to the player mat of the player on your left (you choose its habitat). If you do, draw 3 [card].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 4,
+        "victory_points": 0,
+        "wingspan_cm": 35,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This bird was initially considered a thrush, but is actually more closely related to flycatchers.",
+        "food_cost": 1,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards",
+            "moving_birds"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "seed": 1
+            },
+            {
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "brahminy-kite",
+        "common_name": "Brahminy Kite",
+        "scientific_name": "Haliastur indus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Choose any 3 [die]. Roll them up to 3 times. Each time, if you roll at least 1 [fish] or [rodent], cache 1 here. If not, stop and return all food cached here this turn.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 2,
+        "victory_points": 6,
+        "wingspan_cm": 125,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This bird is revered as the representation of Garuda, carrier of the god Vishnu.",
+        "food_cost": 3,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fish": 1,
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "brambling",
+        "common_name": "Brambling",
+        "scientific_name": "Fringilla montifringilla",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "Draw 2 [card] from the deck and add them to your hand. Then, tuck up to 2 [card] from your hand behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 4,
+        "victory_points": 2,
+        "wingspan_cm": 26,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Bramblings form large flocks in the winter, when they especially like the seeds of beech trees.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "tucking",
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "brown-shrike",
+        "common_name": "Brown Shrike",
+        "scientific_name": "Lanius cristatus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "All players may cache 1 [invertebrate] from their personal supply on a bird in their [grassland].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 3,
+        "victory_points": 6,
+        "wingspan_cm": 24,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "The name Lanius means “butcher,” and was given because shrikes store their prey by hanging it.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "common-green-magpie",
+        "common_name": "Common Green Magpie",
+        "scientific_name": "Cissa chinensis",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Gain 1 [invertebrate] or [rodent] from the birdfeeder, if there is one. You may cache it on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 3,
+        "victory_points": 5,
+        "wingspan_cm": 62,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Despite its Latin name, this bird is generally found in the Himalayas and southeast Asia -- not China.",
+        "food_cost": 3,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "caching",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2,
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "common-iora",
+        "common_name": "Common Iora",
+        "scientific_name": "Aegithina tiphia",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Lay 1 [egg] on another bird in this column.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 2,
+        "victory_points": 1,
+        "wingspan_cm": 21,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Male ioras display by fluffing up their feathers and parachuting through the air like a ball.",
+        "food_cost": 1,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            }
+        ]
+    },
+    {
+        "code": "common-myna",
+        "common_name": "Common Myna",
+        "scientific_name": "Acridotheres tristis",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Copy the “When Activated” (brown) power of a bird in the [grassland] of the player on your left.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 4,
+        "victory_points": 1,
+        "wingspan_cm": 35,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Mynas are skilled mimics and can imitate human speech.",
+        "food_cost": 1,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "repeating_powers"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "common-sandpiper",
+        "common_name": "Common Sandpiper",
+        "scientific_name": "Actitis hypoleucos",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Draw 1 [card] for each bird in your [wetland] with an [egg] on it. Keep 1 and discard the rest.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 2,
+        "victory_points": 2,
+        "wingspan_cm": 40,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Common sandpipers often forage alone, but can be found roosting in large groups.",
+        "food_cost": 1,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "fish": 1
+            }
+        ]
+    },
+    {
+        "code": "common-tailorbird",
+        "common_name": "Common Tailorbird",
+        "scientific_name": "Orthotomus sutorius",
+        "card_set": "asia",
+        "power_color": "yellow",
+        "power_text": "Find a contiguous group of birds in your preserve that all have the same nest type. Lay 1 [egg] on each of them. [star] nests count as any nest type.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 2,
+        "victory_points": 2,
+        "wingspan_cm": 13,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "To support and camouflage their nests, tailorbirds stitch leaves together with plant fibers.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "common-teal",
+        "common_name": "Common Teal",
+        "scientific_name": "Anas crecca",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "For every 3 [egg] in your [wetland], draw 1 [card] from the deck. You may tuck up to 2 [card] from your hand behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 4,
+        "victory_points": 0,
+        "wingspan_cm": 61,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This small migratory duck has a range that covers much of the northern hemisphere.",
+        "food_cost": 1,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "coppersmith-barbet",
+        "common_name": "Coppersmith Barbet",
+        "scientific_name": "Psilopogon haemacephalus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Gain 1 [invertebrate] or [fruit] from the birdfeeder, if there is one.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 3,
+        "victory_points": 4,
+        "wingspan_cm": 23,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This bird’s call is a repetitive metallic “tuk” that sounds like a copper sheet being beaten.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "crested-ibis",
+        "common_name": "Crested Ibis",
+        "scientific_name": "Nipponia nippon",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Draw 2 new bonus cards and keep 1. Other players may discard any 2 resources ([wild], [egg], or [card]) to do the same.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": true,
+        "nest_type": "platform",
+        "egg_capacity": 2,
+        "victory_points": 7,
+        "wingspan_cm": 140,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "There were only 10 wild crested ibises in the 1980s, but breeding programs are reintroducing them.",
+        "food_cost": 3,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_bonus_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fish": 2
+            }
+        ]
+    },
+    {
+        "code": "crested-lark",
+        "common_name": "Crested Lark",
+        "scientific_name": "Galerida cristata",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Discard 1 [seed]. If you do, lay 1 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 4,
+        "victory_points": 5,
+        "wingspan_cm": 34,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This lark raises its crest when it sings, in territorial disputes, and in courtship displays.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "desert-finch",
+        "common_name": "Desert Finch",
+        "scientific_name": "Rhodospiza obsoleta",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Lay 1 [egg] on this bird for each other bird in your [grassland].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 4,
+        "victory_points": 6,
+        "wingspan_cm": 26,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "These finches are not restricted to deserts—they also frequent towns and agricultural areas.",
+        "food_cost": 3,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "seed": 3
+            }
+        ]
+    },
+    {
+        "code": "desert-wheatear",
+        "common_name": "Desert Wheatear",
+        "scientific_name": "Oenanthe deserti",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "For each bird in your [grassland] with an [egg] on it, roll any 1 [die]. Choose 1 type of food you rolled, and gain 1 of that food from the supply.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 2,
+        "victory_points": 2,
+        "wingspan_cm": 27,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "The desert wheatears that breed in the arid areas of Central Asia overwinter in northeast Africa.",
+        "food_cost": 1,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "eurasian-coot",
+        "common_name": "Eurasian Coot",
+        "scientific_name": "Fulica atra",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Tuck up to 3 [card] from your hand behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 4,
+        "victory_points": 4,
+        "wingspan_cm": 75,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Coots have lobed toes -- not webbed feet -- that help them swim through water and walk on mud.",
+        "food_cost": 1,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "eurasian-eagle-owl",
+        "common_name": "Eurasian Eagle-Owl",
+        "scientific_name": "Bubo bubo",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Up to 3 times, draw 1 [card] from the deck. When you stop, if the birds’ total wingspan is less than 110 cm, tuck them behind this bird. If not, discard them.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 2,
+        "victory_points": 4,
+        "wingspan_cm": 174,
+        "beak_left": false,
+        "beak_right": false,
+        "flavor_text": "These owls prey on rodents, rabbits, and pigeons, and have been seen taking even larger animals.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "tucking"
+        ],
+        "payable_costs": [
+            {
+                "rodent": 2
+            }
+        ]
+    },
+    {
+        "code": "eurasian-hoopoe",
+        "common_name": "Eurasian Hoopoe",
+        "scientific_name": "Upupa epops",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Steal 1 [invertebrate] from each of your neighbors. Each neighbor from whom a [invertebrate] was stolen may gain 1 [wild] from the supply.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 5,
+        "victory_points": 7,
+        "wingspan_cm": 46,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Hoopoes use their long bills to extract insect larvae from the ground or surface litter.",
+        "food_cost": 3,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2,
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "eurasian-kestrel",
+        "common_name": "Eurasian Kestrel",
+        "scientific_name": "Falco tinnunculus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Roll any 3 [die]. If you roll at least 1 [rodent], cache 1 [rodent] on this bird.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 3,
+        "victory_points": 3,
+        "wingspan_cm": 68,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "While looking for mice and similar prey, kestrels hover by flying into the wind or by using ridge lift.",
+        "food_cost": 1,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "eurasian-marsh-harrier",
+        "common_name": "Eurasian Marsh-Harrier",
+        "scientific_name": "Circus aeruginosus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Up to 3 times, draw 1 [card] from the deck. When you stop, if the birds’ total wingspan is less than 110 cm, tuck them behind this bird. If not, discard them.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 3,
+        "victory_points": 2,
+        "wingspan_cm": 130,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Harriers perform “sky dances” in which they show off for mates by swooping, tumbling, and diving.",
+        "food_cost": 1,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking"
+        ],
+        "payable_costs": [
+            {
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "eurasian-treecreeper",
+        "common_name": "Eurasian Treecreeper",
+        "scientific_name": "Certhia familiaris",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "For every 3 [egg] in your [forest], gain 1 [invertebrate] or [seed] from the supply. You may cache up to 2 of them on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 3,
+        "victory_points": 0,
+        "wingspan_cm": 20,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Treecreepers forage by hopping up tree trunks, then fluttering down to the base of the next tree.",
+        "food_cost": 1,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "caching",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "fire-fronted-serin",
+        "common_name": "Fire-Fronted Serin",
+        "scientific_name": "Serinus pusillus",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "Lay 1 [egg] on this bird for each bird to its left in this row.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 4,
+        "victory_points": 1,
+        "wingspan_cm": 21,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "In courtship, the males of this species raise up the red feathers on their head to show them off.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "forest-owlet",
+        "common_name": "Forest Owlet",
+        "scientific_name": "Athene blewitti",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Choose any 2 [die]. Roll them up to 3 times. Each time, if you roll at least 1 [invertebrate] or [rodent], cache 1 here. If not, stop and return all food cached here this turn.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 2,
+        "victory_points": 4,
+        "wingspan_cm": 56,
+        "beak_left": false,
+        "beak_right": false,
+        "flavor_text": "In 1997, a team saw this species in India -- 113 years after the last reported sighting.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "golden-pheasant",
+        "common_name": "Golden Pheasant",
+        "scientific_name": "Chrysolophus pictus",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "All players lay 2 [egg]. You lay 2 additional [egg].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 4,
+        "victory_points": 5,
+        "wingspan_cm": 70,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "The mythological phoenix is sometimes depicted as a golden pheasant.",
+        "food_cost": 3,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "wild": 3
+            }
+        ]
+    },
+    {
+        "code": "graceful-prinia",
+        "common_name": "Graceful Prinia",
+        "scientific_name": "Prinia gracilis",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Discard 1 [egg]. If you do, gain 1 [invertebrate] from the supply.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 13,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "The prinia’s nest is an oval pouch woven out of grass, with a side entrance near the top.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2
+            }
+        ]
+    },
+    {
+        "code": "grandala",
+        "common_name": "Grandala",
+        "scientific_name": "Grandala coelicolor",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "If you laid an [egg] on this bird this turn, tuck 1 [card] from the deck behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 36,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This bird breeds above the tree line in the Himalayas.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "tucking"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "gray-wagtail",
+        "common_name": "Gray Wagtail",
+        "scientific_name": "Motacilla cinerea",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "If you used all 4 types of action this round, gain 2 [wild] from the supply.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 4,
+        "victory_points": 3,
+        "wingspan_cm": 26,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Wagtails constantly move their tails up and down as they forage in the rocky areas in rivers.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2
+            }
+        ]
+    },
+    {
+        "code": "great-cormorant",
+        "common_name": "Great Cormorant",
+        "scientific_name": "Phalacrocorax carbo",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "You may move 1 [fish] from this bird to your supply. Then, roll any 2 [die]. If any are [fish], cache 1 [fish] on this bird from the supply.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 2,
+        "victory_points": 6,
+        "wingspan_cm": 145,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "People in China and Japan have used cormorants to fish for over 2000 years.",
+        "food_cost": 2,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "caching",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "fish": 2
+            }
+        ]
+    },
+    {
+        "code": "great-hornbill",
+        "common_name": "Great Hornbill",
+        "scientific_name": "Buceros bicornis",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "All players may tuck a [card] from their hand under a bird in their [forest] and/or cache 1 [fruit] from their supply on a bird in their [forest].",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 2,
+        "victory_points": 9,
+        "wingspan_cm": 160,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "These birds gather at fruiting trees and can roost in flocks of up to 200 outside breeding season.",
+        "food_cost": 3,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "tucking",
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 2
+            }
+        ]
+    },
+    {
+        "code": "great-indian-bustard",
+        "common_name": "Great Indian Bustard",
+        "scientific_name": "Ardeotis nigriceps",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Score 1 of your bonus cards now by caching 1 [seed] from the supply on this bird for each point. Also score it normally at game end.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": true,
+        "nest_type": "ground",
+        "egg_capacity": 1,
+        "victory_points": 6,
+        "wingspan_cm": 230,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Ths critically endangered bird can weigh as much as 18kg, making it the heaviest flying bird.",
+        "food_cost": 3,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "caching",
+            "modifying_scoring"
+        ],
+        "payable_costs": [
+            {
+                "seed": 2,
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "great-spotted-woodpecker",
+        "common_name": "Great Spotted Woodpecker",
+        "scientific_name": "Dendrocopos major",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Gain 1 [invertebrate] or [seed] from the birdfeeder, if there is one.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 3,
+        "victory_points": 6,
+        "wingspan_cm": 41,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Woodpeckers can make up to 12,000 pecks a day, at around 20 pecks a second.",
+        "food_cost": 3,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "greater-adjutant",
+        "common_name": "Greater Adjutant",
+        "scientific_name": "Leptoptilos dubius",
+        "card_set": "asia",
+        "power_color": "yellow",
+        "power_text": "Copy one bonus card of the player on your left, as if it were your own (score it based on your own birds).",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": true,
+        "nest_type": "platform",
+        "egg_capacity": 2,
+        "victory_points": 4,
+        "wingspan_cm": 261,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Widespread wetland loss led this bird to go from being one of the most common storks to the rarest.",
+        "food_cost": 3,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "modifying_scoring"
+        ],
+        "payable_costs": [
+            {
+                "fish": 1,
+                "wild": 2
+            }
+        ]
+    },
+    {
+        "code": "green-bee-eater",
+        "common_name": "Green Bee-Eater",
+        "scientific_name": "Merops orientalis",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "If there is at least 1 bird on the tray that has [invertebrate] in its food cost, tuck 1 of them behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 3,
+        "victory_points": 4,
+        "wingspan_cm": 29,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "These insectivores often roost in large groups.",
+        "food_cost": 3,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 3
+            }
+        ]
+    },
+    {
+        "code": "green-pheasant",
+        "common_name": "Green Pheasant",
+        "scientific_name": "Phasianus colchicus versicolor",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "All players lay 1 [egg].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 5,
+        "victory_points": 7,
+        "wingspan_cm": 80,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This bird was designated the national bird of Japan in 1947.",
+        "food_cost": 3,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "himalayan-monal",
+        "common_name": "Himalayan Monal",
+        "scientific_name": "Lophophorus impejanus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "All players gain 1 [seed] from the supply. You also lay 1 [egg].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 33,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This is the national bird of Nepal and the state bird of Uttarakhand, India.",
+        "food_cost": 3,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "house-crow",
+        "common_name": "House Crow",
+        "scientific_name": "Corvus splendens",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "You may cache 1 [wild] from your supply on each bird in this row.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 3,
+        "victory_points": 3,
+        "wingspan_cm": 81,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "These food-caching birds can pass a test indicating they recognize themselves in a mirror.",
+        "food_cost": 1,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "ibisbill",
+        "common_name": "Ibisbill",
+        "scientific_name": "Ibidorhyncha struthersii",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "All players draw 1 [card] from the deck and gain 1 [invertebrate] from the supply. You draw 1 additional [card] from the deck.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 2,
+        "victory_points": 8,
+        "wingspan_cm": 74,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "The ibisbill is most closely related to the oystercatchers, avocets, and stilts -- not ibises.",
+        "food_cost": 3,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2,
+                "fish": 1
+            }
+        ]
+    },
+    {
+        "code": "indian-peafowl",
+        "common_name": "Indian Peafowl",
+        "scientific_name": "Pavo cristatus",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "All players draw 2 [card] from the deck. You draw 1 additional [card].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 3,
+        "victory_points": 7,
+        "wingspan_cm": 145,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This bird was designated the national bird of India in 1963.",
+        "food_cost": 3,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1,
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "indian-vulture",
+        "common_name": "Indian Vulture",
+        "scientific_name": "Gyps indicus",
+        "card_set": "asia",
+        "power_color": "yellow",
+        "power_text": "Copy one bonus card of the player on your right, as if it were your own (score it based on your own birds).",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": true,
+        "nest_type": "platform",
+        "egg_capacity": 1,
+        "victory_points": 0,
+        "wingspan_cm": 227,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "India banned use of diclofenac in cattle in 2008 after it caused the death of millions of vultures.",
+        "food_cost": 0,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "modifying_scoring"
+        ],
+        "payable_costs": [
+            {}
+        ]
+    },
+    {
+        "code": "large-billed-crow",
+        "common_name": "Large-Billed Crow",
+        "scientific_name": "Corvus macrorhynchos",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Cache 1 [wild] from your supply on any bird. If you do, you may tuck 1 [card] from your hand behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 2,
+        "victory_points": 6,
+        "wingspan_cm": 115,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "These gregarious crows will take advantage of almost any food source, living or dead.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1,
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "little-egret",
+        "common_name": "Little Egret",
+        "scientific_name": "Egretta garzetta",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Draw 1 [card] from the deck and add it to your hand. All other players draw 1 [card] from the deck and keep it if it can live in [wetland].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 3,
+        "victory_points": 2,
+        "wingspan_cm": 95,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This egret spread its range in the 20th century, including establishing a population in Barbados.",
+        "food_cost": 1,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "fish": 1
+            },
+            {
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "little-grebe",
+        "common_name": "Little Grebe",
+        "scientific_name": "Tachybaptus ruficollis",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "For each bird in this column with an [egg] on it, draw 1 [card]. Keep 1 and discard the rest.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 5,
+        "victory_points": 4,
+        "wingspan_cm": 42,
+        "beak_left": true,
+        "beak_right": true,
+        "flavor_text": "Grebes are quick divers -- their scientific name comes from takhus, “fast,” and bapto, “to sink.”",
+        "food_cost": 3,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2,
+                "fish": 1
+            }
+        ]
+    },
+    {
+        "code": "little-ringed-plover",
+        "common_name": "Little Ringed Plover",
+        "scientific_name": "Charadrius dubius",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Discard 1 [card] from your hand. If you do, lay 1 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 3,
+        "victory_points": 4,
+        "wingspan_cm": 45,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "When they nest in hot open areas, these birds soak their feathers in water to cool off their chicks.",
+        "food_cost": 1,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            }
+        ]
+    },
+    {
+        "code": "mandarin-duck",
+        "common_name": "Mandarin Duck",
+        "scientific_name": "Aix galericulata",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "Draw 5 [card] from the deck. Add 1 to your hand, tuck 1 behind this bird, give 1 to another player, and discard the rest.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 5,
+        "victory_points": 3,
+        "wingspan_cm": 71,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "A Chinese saying describes loving couples as “Two mandarin ducks playing in water.”",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "olive-backed-sunbird",
+        "common_name": "Olive-Backed Sunbird",
+        "scientific_name": "Cinnyris jugularis",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Each player may roll any 1 [die] and gain that food from the supply.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 2,
+        "victory_points": 3,
+        "wingspan_cm": 16,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Sunbirds feed largely on nectar, but they will also take insects, especially when feeding young.",
+        "food_cost": 1,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "oriental-bay-owl",
+        "common_name": "Oriental Bay-Owl",
+        "scientific_name": "Phodilus badius",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "Activate the “When Activated” (brown) powers of all of your other [predator].",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 71,
+        "beak_left": false,
+        "beak_right": false,
+        "flavor_text": "The feathers on an owl’s face collects sound waves and direct them toward the owl’s ears.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "repeating_powers"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "oriental-magpie-robin",
+        "common_name": "Oriental Magpie-Robin",
+        "scientific_name": "Copsychus saularis",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "For every 3 [egg] in your [grassland], gain 1 [invertebrate] or [seed] from the supply. You may cache up to 2 of them on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 4,
+        "victory_points": 0,
+        "wingspan_cm": 33,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This songbird is the national bird of Bangladesh, where it is widespread.",
+        "food_cost": 1,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "caching",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "philippine-eagle",
+        "common_name": "Philippine Eagle",
+        "scientific_name": "Pithecophaga jefferyi",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "Roll all 5 [die]. You may reroll any number of [die], up to 2 times. If at least 3 [rodent] are showing when you stop, draw 2 bonus cards and keep 1. Reset the birdfeeder.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": true,
+        "nest_type": "platform",
+        "egg_capacity": 1,
+        "victory_points": 6,
+        "wingspan_cm": 193,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Once the “monkey-eating” eagle, this endangered raptor is more likely to eat flying lemurs and civets.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "drawing_bonus_cards"
+        ],
+        "payable_costs": [
+            {
+                "rodent": 2
+            }
+        ]
+    },
+    {
+        "code": "plumbeous-redstart",
+        "common_name": "Plumbeous Redstart",
+        "scientific_name": "Phoenicurus fuliginosus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Draw 1 [card] from the deck and add it to your hand. All other players draw 1 [card] from the deck and add it to their hand if the bird has a [invertebrate] or [seed] in its food cost.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 2,
+        "victory_points": 4,
+        "wingspan_cm": 21,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This bird’s plumbeous gray color is good camouflage for the rocky streambeds where it forages.",
+        "food_cost": 1,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "purple-heron",
+        "common_name": "Purple Heron",
+        "scientific_name": "Ardea purpurea",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Choose any 2 [die]. Roll them up to 3 times. Each time, if you roll at least 1 [invertebrate] or [fish], cache 1 here. If not, stop and return all food cached here this turn.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 2,
+        "victory_points": 2,
+        "wingspan_cm": 135,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This patient predator is most active at dawn and dusk, waiting motionless before stabbing its prey.",
+        "food_cost": 1,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "fish": 1
+            },
+            {
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "red-avadavat",
+        "common_name": "Red Avadavat",
+        "scientific_name": "Amandava amandava",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Give 1 [card] from your hand to another player. If you do, draw 2 [card].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 3,
+        "victory_points": 2,
+        "wingspan_cm": 13,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "In courtship display, male avadavats hold a feather or stem in their bill and slowly bow.",
+        "food_cost": 1,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "red-junglefowl",
+        "common_name": "Red Junglefowl",
+        "scientific_name": "Gallus gallus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Count the [egg] on all of your birds. If the total is fewer than 6 [egg], lay 1 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 6,
+        "victory_points": 2,
+        "wingspan_cm": 75,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Chickens were domesticated from this species of junglefowl about 8,000 years ago.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "red-crowned-crane",
+        "common_name": "Red-Crowned Crane",
+        "scientific_name": "Grus japonensis",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Score 1 of your bonus cards now by caching 1 [wild] from the supply on this bird for each point. Discard that bonus card and draw 1 new one.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": true,
+        "nest_type": "ground",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 235,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This endangered crane is associated in different cultures with longevity, purity, and peace.",
+        "food_cost": 3,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "caching",
+            "drawing_bonus_cards",
+            "modifying_scoring"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1,
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "red-vented-bulbul",
+        "common_name": "Red-Vented Bulbul",
+        "scientific_name": "Pycnonotus cafer",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "If you have at least 1 [fruit] in your supply, lay 1 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 3,
+        "victory_points": 6,
+        "wingspan_cm": 28,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This bird lays pink eggs with maroon spots.",
+        "food_cost": 3,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 2
+            }
+        ]
+    },
+    {
+        "code": "red-wattled-lapwing",
+        "common_name": "Red-Wattled Lapwing",
+        "scientific_name": "Vanellus indicus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Discard any number of [card] from the tray, then refill it. If at least 1 of the discarded birds is a [predator], lay 1 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 3,
+        "victory_points": 4,
+        "wingspan_cm": 81,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Lapwings aggressively defend their nests, diving at potential predators while calling loudly.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2
+            }
+        ]
+    },
+    {
+        "code": "rhinoceros-auklet",
+        "common_name": "Rhinoceros Auklet",
+        "scientific_name": "Cerorhinca monocerata",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Roll any 2 [die]. If you roll at least 1 [fish], cache 1 [fish] from the supply on this bird. All players may discard 1 [card] from their hand to gain 1 [fish] from the supply.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 1,
+        "victory_points": 5,
+        "wingspan_cm": 62,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "For breeding season, these flock-hunting birds grow a horn-like structure above their beaks.",
+        "food_cost": 1,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "caching",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "fish": 1
+            }
+        ]
+    },
+    {
+        "code": "rock-pigeon",
+        "common_name": "Rock Pigeon",
+        "scientific_name": "Columba livia",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "All players lay 1 [egg]. You lay 1 additional [egg].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 4,
+        "victory_points": 0,
+        "wingspan_cm": 64,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "These birds were domesticated before 3000 BC as message carriers and for food.",
+        "food_cost": 1,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "rook",
+        "common_name": "Rook",
+        "scientific_name": "Corvus frugilegus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Cache 1 [wild] from your supply on this bird or tuck 1 [card] from your hand behind this bird. If you do either, tuck 1 [card] from the deck behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 3,
+        "victory_points": 1,
+        "wingspan_cm": 90,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "The word rookery comes from these birds, who nest in large colonies.",
+        "food_cost": 1,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "tucking",
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "rose-ringed-parakeet",
+        "common_name": "Rose-Ringed Parakeet",
+        "scientific_name": "Psittacula krameri",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Copy a “When Played” (white) ability on 1 of your neighbors’ birds.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 2,
+        "victory_points": 2,
+        "wingspan_cm": 45,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "These birds have the ability to mimic human speech and are popular pets.",
+        "food_cost": 1,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "repeating_powers"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1
+            },
+            {
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "rosy-starling",
+        "common_name": "Rosy Starling",
+        "scientific_name": "Pastor roseus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Tuck up to 3 [card] from your hand behind this bird. If you tuck at least 1 [card], gain 1 [invertebrate] from the supply.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 3,
+        "victory_points": 4,
+        "wingspan_cm": 35,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Farmers in China have reduced pesticide use by encouraging these birds to nest near their fields.",
+        "food_cost": 3,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "ruddy-shelduck",
+        "common_name": "Ruddy Shelduck",
+        "scientific_name": "Tadorna ferruginea",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "Draw 5 [card] from the deck. Add 1 to your hand, tuck 1 behind this bird, and discard the rest.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 4,
+        "victory_points": 3,
+        "wingspan_cm": 123,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Some say the Buddha used the way these ducks call for their mates as a symbol of attachment.",
+        "food_cost": 3,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "seed": 2,
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "sarus-crane",
+        "common_name": "Sarus Crane",
+        "scientific_name": "Antigone antigone",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Each player may discard 1 [egg] to draw 1 [card] from the deck.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 2,
+        "victory_points": 7,
+        "wingspan_cm": 250,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "These wetland birds have adapted to human settings like irrigation ditches and rice fields.",
+        "food_cost": 3,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "wild": 3
+            }
+        ]
+    },
+    {
+        "code": "satyr-tragopan",
+        "common_name": "Satyr Tragopan",
+        "scientific_name": "Tragopan satyra",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Give 1 [card] from your hand to another player. If you do, lay 2 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 26,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "During display, males of this species inflate their colorful lappets and display blue “horns.”",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "scaly-breasted-munia",
+        "common_name": "Scaly-Breasted Munia",
+        "scientific_name": "Lonchura punctulata",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Gain 1 [seed] from the supply or tuck 1 [card] from the deck behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 3,
+        "victory_points": 2,
+        "wingspan_cm": 22,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "These social finches gain time to forage by sharing the work of looking out for predators.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "small-minivet",
+        "common_name": "Small Minivet",
+        "scientific_name": "Pericrocotus cinnamomeus",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Play 1 additional bird in your [forest]. You may ignore 1 [invertebrate] or 1 [egg] in its cost.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 2,
+        "victory_points": 3,
+        "wingspan_cm": 28,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Minivets often join mixed-species flocks in the forest canopy, where they forage for insects.",
+        "food_cost": 1,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "playing_birds"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            }
+        ]
+    },
+    {
+        "code": "smew",
+        "common_name": "Smew",
+        "scientific_name": "Mergellus albellus",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Draw 4 [card]. Tuck 2 [card] behind this bird and add the other 2 [card] to your hand.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 4,
+        "victory_points": 4,
+        "wingspan_cm": 62,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This small duck breeds in freshwater lakes in the subarctic taiga.",
+        "food_cost": 3,
+        "habitats": [
+            "forest",
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1,
+                "fish": 1
+            }
+        ]
+    },
+    {
+        "code": "spoon-billed-sandpiper",
+        "common_name": "Spoon-Billed Sandpiper",
+        "scientific_name": "Calidris pygmea",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Draw 2 new bonus cards and keep 1. Other players may discard any 2 resources ([wild], [egg], or [card]) to do the same.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": true,
+        "nest_type": "ground",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 35,
+        "beak_left": false,
+        "beak_right": false,
+        "flavor_text": "In 2020, there were thought to be fewer than 200 breeding pairs of this critically endangered bird.",
+        "food_cost": 2,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_bonus_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "spotted-dove",
+        "common_name": "Spotted Dove",
+        "scientific_name": "Streptopelia chinensis",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "If this bird has no birds to the right of it, you may move it (only the card) to the player mat of the player on your right (you choose its habitat). If you do, draw 3 [card].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 3,
+        "victory_points": 0,
+        "wingspan_cm": 45,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This bird is native to southern Asia, but has been introduced in North America and Oceania.",
+        "food_cost": 1,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards",
+            "moving_birds"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "sri-lanka-blue-magpie",
+        "common_name": "Sri Lanka Blue-Magpie",
+        "scientific_name": "Urocissa ornata",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "You may cache 1 [wild] from your supply on each of your other birds.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 2,
+        "victory_points": 9,
+        "wingspan_cm": 74,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This intelligent corvid rubs caterpillars on branches to remove their hairs before eating them.",
+        "food_cost": 3,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 1,
+                "rodent": 1
+            }
+        ]
+    },
+    {
+        "code": "sri-lanka-frogmouth",
+        "common_name": "Sri Lanka Frogmouth",
+        "scientific_name": "Batrachostomus moniliger",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Roll any 1 [die]. If you roll a [invertebrate], cache 1 [invertebrate] from the supply on this bird. All players may discard 1 [card] from their hand to gain 1 [invertebrate] from the supply.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 1,
+        "victory_points": 4,
+        "wingspan_cm": 36,
+        "beak_left": false,
+        "beak_right": false,
+        "flavor_text": "Like owls, frogmouths hunt at night—but they catch prey with their beaks, not their feet.",
+        "food_cost": 1,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "caching",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            }
+        ]
+    },
+    {
+        "code": "stork-billed-kingfisher",
+        "common_name": "Stork-Billed Kingfisher",
+        "scientific_name": "Pelargopsis capensis",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Choose any 1 [die]. Roll it once for each of your [wetland] birds. If you roll at least 1 [fish], gain 1 from the supply. You may cache it on this bird.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 2,
+        "victory_points": 6,
+        "wingspan_cm": 56,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Kingfishers use their strong bills to dig burrows in river banks, dead trees, or termite nests.",
+        "food_cost": 2,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "caching",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "fish": 2
+            }
+        ]
+    },
+    {
+        "code": "trumpeter-finch",
+        "common_name": "Trumpeter Finch",
+        "scientific_name": "Bucanetes githagineus",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Play 1 additional bird in your [grassland]. You may ignore 1 [seed] or 1 [egg] in its cost.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 4,
+        "victory_points": 3,
+        "wingspan_cm": 24,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This bird’s call is said to sound like a toy trumpet.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "playing_birds"
+        ],
+        "payable_costs": [
+            {
+                "seed": 2
+            }
+        ]
+    },
+    {
+        "code": "twite",
+        "common_name": "Twite",
+        "scientific_name": "Linaria flavirostris",
+        "card_set": "asia",
+        "power_color": "teal",
+        "power_text": "Draw 2 [card] from the deck and add them to your hand. Then, tuck any 2 [card] from your hand behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 4,
+        "victory_points": 2,
+        "wingspan_cm": 23,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Outside of breeding season, twites will gather in large numbers, often with other finches.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "tucking",
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "seed": 2
+            }
+        ]
+    },
+    {
+        "code": "verditer-flycatcher",
+        "common_name": "Verditer Flycatcher",
+        "scientific_name": "Eumyias thalassinus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "If you have gained a [invertebrate] from the birdfeeder on this turn, gain 1 [fruit] from the supply.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 26,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "The color verditer is an intense blue made by adding chalk or whiting to a copper nitrate solution.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "violet-cuckoo",
+        "common_name": "Violet Cuckoo",
+        "scientific_name": "Chrysococcyx xanthorhynchus",
+        "card_set": "asia",
+        "power_color": "pink",
+        "power_text": "When another player takes the “lay eggs” action, lay 1 [egg] on another bird with wingspan less than 30 cm. You may go 2 over its egg limit while using this power.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": null,
+        "egg_capacity": 0,
+        "victory_points": 5,
+        "wingspan_cm": 27,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This cuckoo often lays its eggs in the nest of small sunbirds and spiderhunters.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "white-browed-tit-warbler",
+        "common_name": "White-Browed Tit-Warbler",
+        "scientific_name": "Leptopoecile sophiae",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "For each bird in your [forest] with an egg on it, roll any 1 [die]. Choose 1 type of food you rolled and gain 1 of that food from the supply.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 3,
+        "victory_points": 2,
+        "wingspan_cm": 13,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "These birds spend a lot of time in juniper thickets -- making their colorful plumage hard to see.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "white-crested-laughingthrush",
+        "common_name": "White-Crested Laughingthrush",
+        "scientific_name": "Garrulax leucolophus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Tuck 1 [card] from your hand behind this bird. If you do, gain 1 [invertebrate], [seed], or [fruit] from the birdfeeder.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 4,
+        "victory_points": 6,
+        "wingspan_cm": 35,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "These social birds can make loud outbursts that sound something like laughter.",
+        "food_cost": 3,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "tucking",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "white-headed-duck",
+        "common_name": "White-Headed Duck",
+        "scientific_name": "Oxyura leucocephala",
+        "card_set": "asia",
+        "power_color": "white",
+        "power_text": "Draw 3 new bonus cards and keep 1.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": true,
+        "nest_type": "ground",
+        "egg_capacity": 3,
+        "victory_points": 4,
+        "wingspan_cm": 66,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Droughts and agriculture have dried up the lakes that were this endangered bird’s breeding habitat.",
+        "food_cost": 2,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_bonus_cards"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1,
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "white-throated-kingfisher",
+        "common_name": "White-Throated Kingfisher",
+        "scientific_name": "Halcyon smyrnensis",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Choose any 1 [die]. Roll it up to 3 times. Each time, if you roll a [invertebrate], [fish], or [rodent], cache 1 here. If not, stop and return all food cached here this turn.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 3,
+        "victory_points": 3,
+        "wingspan_cm": 42,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This species hunts not only fish but also invertebrates, snakes, and other small animals.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "fish": 1,
+                "wild": 1
+            }
+        ]
+    },
+    {
+        "code": "willow-tit",
+        "common_name": "Willow Tit",
+        "scientific_name": "Poecile montanus",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Cache 1 [invertebrate], [seed], or [fruit] from the birdfeeder on this bird, if there is one.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 3,
+        "victory_points": 2,
+        "wingspan_cm": 20,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "These birds have been recorded storing up to 200 food items in a day.",
+        "food_cost": 1,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "seed": 1
+            },
+            {
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "yellow-bittern",
+        "common_name": "Yellow Bittern",
+        "scientific_name": "Ixobrychus sinensis",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "Draw the [card] in the middle slot of the bird tray.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 4,
+        "victory_points": 0,
+        "wingspan_cm": 49,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Bitterns’ long, thin stripes are camouflage for living among reeds.",
+        "food_cost": 1,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "fish": 1
+            }
+        ]
+    },
+    {
+        "code": "zebra-dove",
+        "common_name": "Zebra Dove",
+        "scientific_name": "Geopelia striata",
+        "card_set": "asia",
+        "power_color": "brown",
+        "power_text": "All players may discard 1 [seed] from their supply to lay 1 [egg].",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 4,
+        "victory_points": 4,
+        "wingspan_cm": 25,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This bird is well camouflaged for feeding on open ground.",
+        "food_cost": 1,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1
+            }
+        ]
+    }
+]

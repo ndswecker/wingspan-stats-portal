@@ -1,0 +1,77 @@
+[
+    {
+        "code": "tucking",
+        "name": "Tucking",
+        "description": "Tuck bird cards behind birds."
+    },
+    {
+        "code": "caching",
+        "name": "Caching",
+        "description": "Cache resources on birds."
+    },
+    {
+        "code": "drawing_cards",
+        "name": "Drawing Cards",
+        "description": "Obtain bird cards."
+    },
+    {
+        "code": "laying_eggs",
+        "name": "Laying Eggs",
+        "description": "Place new eggs on birds."
+    },
+    {
+        "code": "gaining_food",
+        "name": "Gaining Food",
+        "description": "Obtain food resources."
+    },
+    {
+        "code": "drawing_bonus_cards",
+        "name": "Drawing Bonus Cards",
+        "description": "Obtain bonus cards."
+    },
+    {
+        "code": "playing_birds",
+        "name": "Playing Birds",
+        "description": "Play additional birds."
+    },
+    {
+        "code": "moving_birds",
+        "name": "Moving Birds",
+        "description": "Relocate birds between habitats or player mats."
+    },
+    {
+        "code": "moving_eggs",
+        "name": "Moving Eggs",
+        "description": "Redistribute existing eggs."
+    },
+    {
+        "code": "repeating_powers",
+        "name": "Repeating Powers",
+        "description": "Repeat, copy, or activate another bird's power."
+    },
+    {
+        "code": "modifying_scoring",
+        "name": "Modifying Scoring",
+        "description": "Modify scoring or goal contributions."
+    },
+    {
+        "code": "alternative_payment",
+        "name": "Alternative Payment",
+        "description": "Enable alternative payment methods for playing a bird."
+    },
+    {
+        "code": "hummingbird_interaction",
+        "name": "Hummingbird Interaction",
+        "description": "Attract, return, or manipulate hummingbirds."
+    },
+    {
+        "code": "additional_actions",
+        "name": "Additional Actions",
+        "description": "Perform additional habitat actions."
+    },
+    {
+        "code": "special_placement",
+        "name": "Special Placement",
+        "description": "Occupy two spaces on the player mat."
+    }
+]

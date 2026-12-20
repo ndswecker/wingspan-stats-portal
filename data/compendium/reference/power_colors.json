@@ -1,0 +1,32 @@
+[
+    {
+        "code": "white",
+        "name": "White",
+        "activation_timing": "When Played",
+        "description": "Resolve the power, if any, when playing the bird."
+    },
+    {
+        "code": "brown",
+        "name": "Brown",
+        "activation_timing": "When Activated",
+        "description": "Activate the power when taking the habitat action."
+    },
+    {
+        "code": "pink",
+        "name": "Pink",
+        "activation_timing": "Once Between Turns",
+        "description": "Activate at most once between your turns when another player meets the stated condition."
+    },
+    {
+        "code": "teal",
+        "name": "Teal",
+        "activation_timing": "Round End",
+        "description": "Resolve the power at the end of each round."
+    },
+    {
+        "code": "yellow",
+        "name": "Yellow",
+        "activation_timing": "Game End",
+        "description": "Resolve the power at the end of the game."
+    }
+]

@@ -1,3 +1,4 @@
+from django.core.validators import RegexValidator
 from django.db import models
 
 from .card_sets import CardSet
@@ -25,6 +26,17 @@ class BirdCard(models.Model):
         CardSet,
         on_delete=models.PROTECT,
         related_name="bird_cards",
+    )
+    code = models.SlugField(
+        max_length=150,
+        unique=True,
+        validators=[
+            RegexValidator(
+                regex=r"^[a-z0-9]+(-[a-z0-9]+)*\Z",
+                message="Use lowercase ASCII letters and digits separated by single hyphens.",
+            ),
+        ],
+        help_text="Permanent identifier for imports and profile URLs, e.g. american-robin.",
     )
     common_name = models.CharField(max_length=150)
     scientific_name = models.CharField(max_length=150)

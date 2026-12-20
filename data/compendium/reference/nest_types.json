@@ -1,0 +1,27 @@
+[
+    {
+        "code": "ground",
+        "name": "Ground",
+        "description": "A nest on the ground."
+    },
+    {
+        "code": "bowl",
+        "name": "Bowl",
+        "description": "A bowl-shaped nest."
+    },
+    {
+        "code": "cavity",
+        "name": "Cavity",
+        "description": "A nest inside a hollow or cavity."
+    },
+    {
+        "code": "platform",
+        "name": "Platform",
+        "description": "A nest built on a platform."
+    },
+    {
+        "code": "star",
+        "name": "Star",
+        "description": "A wildcard that counts as any nest type when checking eligibility."
+    }
+]

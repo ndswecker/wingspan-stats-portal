@@ -57,7 +57,7 @@ class BirdCardAdmin(admin.ModelAdmin):
         "wingspan",
     )
     list_display_links = ("id", "common_name")
-    search_fields = ("common_name", "scientific_name", "power_text", "flavor_text")
+    search_fields = ("code", "common_name", "scientific_name", "power_text", "flavor_text")
     list_filter = (
         "card_set",
         "power_color",
@@ -75,7 +75,7 @@ class BirdCardAdmin(admin.ModelAdmin):
     ordering = ("common_name",)
     fieldsets = (
         ("Card information", {
-            "fields": ("common_name", "scientific_name", "card_set", "flavor_text"),
+            "fields": ("code", "common_name", "scientific_name", "card_set", "flavor_text"),
         }),
         ("Power", {
             "fields": (
@@ -92,6 +92,12 @@ class BirdCardAdmin(admin.ModelAdmin):
         ("Beak direction", {"fields": ("beak_left", "beak_right")}),
     )
     inlines = (BirdCardHabitatInline, BirdCardPowerCategoryInline, PayableCostInline)
+
+    def get_readonly_fields(self, request, obj=None):
+        fields = super().get_readonly_fields(request, obj)
+        if obj is not None:
+            return (*fields, "code")
+        return fields
 
     @admin.display(description="Wingspan (cm)", ordering="wingspan_cm", empty_value="*")
     def wingspan(self, obj):

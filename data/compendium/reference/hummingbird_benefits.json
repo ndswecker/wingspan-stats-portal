@@ -1,0 +1,27 @@
+[
+    {
+        "code": "advance",
+        "name": "Advance",
+        "description": null
+    },
+    {
+        "code": "nectar",
+        "name": "Nectar",
+        "description": null
+    },
+    {
+        "code": "egg",
+        "name": "Egg",
+        "description": null
+    },
+    {
+        "code": "card",
+        "name": "Card",
+        "description": null
+    },
+    {
+        "code": "row",
+        "name": "Row",
+        "description": null
+    }
+]

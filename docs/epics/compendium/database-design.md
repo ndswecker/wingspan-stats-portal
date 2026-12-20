@@ -33,7 +33,7 @@ Each row represents a card set. The base game, expansions, and promotional packs
 | `name` | String | Display name |
 | `code` | Unique string | Individual set code from the workbook, such as `core` or `asia` |
 | `description` | Nullable text | Brief description of the set |
-| `release_year` | Nullable small integer | Year of publication |
+| `release_year` | Nullable small integer | Year of first physical publication |
 
 ### Initial card sets
 
@@ -46,12 +46,12 @@ Bird counts are derived from the associated `BirdCard` rows. The figures below r
 | `oceania` | Oceania Expansion | 95 |
 | `asia` | Asia Expansion | 90 |
 | `americas` | Americas Expansion | 111 |
-| `promoUS` | United States | 25 |
-| `promoEurope` | Europe | 25 |
-| `promoAsia` | Asia | 25 |
-| `promoNZ` | New Zealand | 25 |
-| `promoCA` | Canada | 25 |
-| `promoUK` | Great Britain | 25 |
+| `promoUS` | Birds of the United States | 25 |
+| `promoEurope` | Birds of Continental Europe | 25 |
+| `promoAsia` | Birds of Asia | 25 |
+| `promoNZ` | Birds of New Zealand | 25 |
+| `promoCA` | Birds of Canada | 25 |
+| `promoUK` | Birds of Great Britain | 25 |
 | | **Total** | **707** |
 
 ## BonusCard
@@ -191,6 +191,7 @@ Each row represents one distinct playable bird card definition. The catalog does
 |---|---|---|
 | `id` | Integer, primary key | Stable internal card identifier |
 | `card_set_id` | Foreign key | References `CardSet.id` |
+| `code` | Required unique slug, up to 150 characters | Permanent identifier for matching imports and building bird profile URLs |
 | `common_name` | String | Common name |
 | `scientific_name` | String | Scientific name |
 | `power_color_id` | Foreign key | References `PowerColor.id` |
@@ -210,6 +211,18 @@ Each row represents one distinct playable bird card definition. The catalog does
 The Predator, Flocking, and Bonus Card designations default to `False` and can overlap. During data preparation, map each independently from the `Birds` worksheet. Use `True` for `X` and `False` for a blank cell.
 
 These designations are independent of `PowerCategory`. The Golden Eagle and American Robin both tuck cards, but only the American Robin has the Flocking designation. Eligibility for a particular bonus card is separate from `has_bonus_card_power`.
+
+### Permanent bird codes
+
+Assign `code` once when adding a bird to the curated JSON dataset. Generate it from the common name while retaining spelling, accents, and normalized punctuation in `common_name`.
+
+1. Lowercase the name and normalize accented letters to their ASCII equivalents.
+2. Remove straight and typographic apostrophes. Replace runs of other characters outside `a–z` and `0–9` with a single hyphen, then trim leading and trailing hyphens.
+3. Validate that the code matches `^[a-z0-9]+(-[a-z0-9]+)*$`, fits within 150 characters, and is unique across all sets. Resolve collisions during preparation, for example by appending a lowercase set code to the new bird's slug.
+
+For example, `Cooper's Hawk` becomes `coopers-hawk` and `Kākāpō` becomes `kakapo`.
+
+Use the stored JSON code to match subsequent imports. Preserve it when correcting or changing a bird's name so existing URLs and record identities remain stable.
 
 ### Wildcard wingspans
 
@@ -270,11 +283,17 @@ Each row describes a general action a bird's power enables. `PowerColor` describ
 
 ### Classification rule
 
-Assign a category for each beneficial result the power enables, including optional results. Keep costs, activation requirements, and trigger conditions in `BirdCard.power_text`. An action that enables another action also qualifies if it provides a benefit of its own.
+Read the full power and classify each direct benefit, including optional benefits and benefits for other players. Review each assignment manually. Keywords and the Predator, Flocking, and Bonus Card flags alone do not determine categories. Keep costs, activation requirements, and trigger conditions in `BirdCard.power_text`. An action that enables another action also qualifies if it provides a benefit of its own.
 
 - **Common Raven** gains food by discarding an egg. The egg is a cost, so only Gaining Food applies.
 - **Andean Condor** draws a card when another player tucks a card. The other player's action is the trigger, so only Drawing Cards applies.
 - **American Robin** tucks a card and then draws one. The tucked card also scores a point, so both Tucking and Drawing Cards apply.
+- **Common Loon** qualifies for Drawing Cards even when only another player draws.
+- **Ferruginous Pygmy-Owl** tucks and caches. Food placed directly on a bird counts as Caching. Gaining Food requires a separate gain.
+- **Qupanuaq** tucks cards and draws bonus cards. Assign Tucking and Drawing Bonus Cards. Drawing Cards applies to ordinary bird cards.
+- **Eastern Imperial Eagle** and **Red Kite** both offer Alternative Payment and turn the payment into a tucked card, so Tucking also applies.
+- **Alpine Swift** grants an additional habitat action. Assign only Additional Actions. The possible outcomes of that action depend on the player mat.
+- **Long-Tailed Tit** occupies two spaces and qualifies for Special Placement. Replacing a bird in a single space, as Red Kite does, does not qualify.
 
 ### Initial power categories
 
@@ -294,7 +313,7 @@ Assign a category for each beneficial result the power enables, including option
 | Alternative Payment | Enable alternative payment methods for playing a bird. |
 | Hummingbird Interaction | Attract, return, or manipulate hummingbirds. |
 | Additional Actions | Perform additional habitat actions. |
-| Special Placement | Modify how a bird occupies the player mat. |
+| Special Placement | Occupy two spaces on the player mat. |
 
 ## BirdCardPowerCategory
 
@@ -347,8 +366,98 @@ Each option separated by “or” represents a separate `PayableCost` row. Unlis
 
 ## Data Preparation and Maintenance
 
-Prepare a curated intermediate dataset manually from the workbook. This is where we resolve source inconsistencies, supply missing descriptions, assign power categories, and enumerate payment options.
+Keep the original workbook unchanged. Prepare and review the intermediate JSON manually before importing it. Resolve source inconsistencies, supply missing descriptions, classify powers, and enumerate payment options during preparation.
 
-A repeatable import script will populate and update the database from the curated dataset while preserving existing record identities and relationships. Flag missing records for review before removing them.
+### Reference data
 
-A separate specification will define the dataset format, preparation workflow, and how to match renamed cards across updates when the source lacks stable identifiers.
+Prepare these files under `data/compendium/reference/` before the records that depend on them.
+
+| File | Model | Initial records |
+|---|---|---:|
+| `card_sets.json` | CardSet | 11 |
+| `power_colors.json` | PowerColor | 5 |
+| `nest_types.json` | NestType | 5 |
+| `habitats.json` | Habitat | 3 |
+| `power_categories.json` | PowerCategory | 15 |
+| `hummingbird_groups.json` | HummingbirdGroup | 5 |
+| `hummingbird_benefits.json` | HummingbirdBenefit | 5 |
+
+Use reference codes in JSON and omit database IDs. Preserve the exact case of `CardSet.code`, including `promoUS` and `promoUK`. Both `CardSet.code` and `BirdCard.code` persist in the database. For the other six reference files, lowercase snake_case codes identify entries within the file. The importer resolves each code to the corresponding record by its unique name.
+
+### JSON and text conventions
+
+- Save each file as a UTF-8 array of objects with four-space indentation, consistent field order, and readable Unicode. Use native JSON integers, booleans, and `null` where applicable.
+- Trim surrounding whitespace and normalize line endings while retaining intentional line breaks. Convert `---` to an em dash and use typographic quotation marks and apostrophes where appropriate.
+- Preserve wording, capitalization, diacritics, numbers, and bracketed icon tokens such as `[card]` exactly. Review suspected source errors individually before correcting them.
+
+### Bird card files
+
+Prepare one file per set at `data/compendium/birds/<card_set_code>.json`, sorted by `common_name`. Start with all 180 cards in `core.json` and use that file for the first import. Review each set before preparing the next. Use the 20 representative birds as spot checks within their own sets, without maintaining a separate pilot file.
+
+The American Robin illustrates the complete record format.
+
+```json
+[
+    {
+        "code": "american-robin",
+        "common_name": "American Robin",
+        "scientific_name": "Turdus migratorius",
+        "card_set": "core",
+        "power_color": "brown",
+        "power_text": "Tuck 1 [card] from your hand behind this bird. If you do, draw 1 [card].",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 4,
+        "victory_points": 1,
+        "wingspan_cm": 43,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Robins have been known to roost in groups of a hundred thousand or more.",
+        "food_cost": 1,
+        "habitats": ["forest", "grassland"],
+        "power_categories": ["tucking", "drawing_cards"],
+        "payable_costs": [
+            {"invertebrate": 1},
+            {"fruit": 1}
+        ]
+    }
+]
+```
+
+Include every field shown. Use `null` for an absent nest or a wildcard wingspan. For a bird with no action, such as American Woodcock, use `"white"` for `power_color`, `""` for `power_text`, and `[]` for `power_categories`.
+
+Each distinct code in `habitats` or `power_categories` produces one linking row. Require at least one habitat. Keep both arrays and all payment options on the bird record so the importer can populate the related tables directly.
+
+### Payment options in JSON
+
+Each object in `payable_costs` represents one complete [payment option](#payablecost). Include only resources with positive integer quantities. Omitted resources default to zero. Keep the inherent `food_cost` from column Y. The markers in columns W and X need no separate fields.
+
+| Bird | `food_cost` | `payable_costs` |
+|---|---:|---|
+| Turkey Vulture | 0 | `[{}]` |
+| American Avocet | 3 | `[{"invertebrate": 2, "seed": 1}]` |
+| Red Kite | 2 | `[{"rodent": 1, "wild": 1}, {"card_on_board": 1}]` |
+| Eastern Imperial Eagle | 3 | `[{"rodent": 3}, {"rodent": 2, "card_in_hand": 1}, {"rodent": 1, "card_in_hand": 2}, {"card_in_hand": 3}]` |
+
+Use `[{}]` only for a bird with an inherent food cost of zero. The empty object creates one all-zero row. A missing array, `null`, or `[]` leaves the bird without a payment option and fails dataset validation.
+
+### Representative checks
+
+| What to review | Birds |
+|---|---|
+| Free, either/or, and combined food costs | Turkey Vulture, American Robin, American Avocet, Common Starling |
+| Payments using cards from hand or the mat | Eastern Imperial Eagle, Red Kite |
+| Wildcard wingspan, blank power, and absent nest | Emu, American Woodcock, Common Cuckoo |
+| Both beak directions and neither direction | Common Loon, Ferruginous Pygmy-Owl |
+| Additional action versus two-space placement | Alpine Swift, Long-Tailed Tit |
+| Overlapping designations and bonus card draws | Qupanuaq |
+| Accents, apostrophes, and permanent codes | Tūī, Gould’s Finch |
+| Moving birds, moving eggs, modifying scoring, and hummingbird interaction | Yellow-Breasted Chat, Greater Snow Goose, Greylag Goose, Altamira Oriole |
+
+### Review and updates
+
+Before accepting each set, compare its records with the workbook and the [initial card counts](#initial-card-sets). Check that each card belongs to the file’s set, bird codes are globally unique and valid, reference codes resolve, and field types and missing values follow the rules above. Check for duplicate links and payment options. Review ambiguous powers and alternative payments individually.
+
+A repeatable import script will populate and update the database from the reviewed JSON, preserving existing record identities and synchronizing relationships. Match birds by their permanent codes. Review possible renames and missing records before removing anything.

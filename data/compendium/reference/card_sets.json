@@ -1,0 +1,68 @@
+[
+    {
+        "code": "core",
+        "name": "Base Game",
+        "description": "The original Wingspan game featuring birds of North America. Establishes the fundamental mechanics of collecting birds, gaining food, laying eggs, and developing habitats.",
+        "release_year": 2019
+    },
+    {
+        "code": "european",
+        "name": "European Expansion",
+        "description": "Introduces birds of Europe, additional bonus cards, new end-of-round goals, and teal bird powers that activate at the end of each round.",
+        "release_year": 2019
+    },
+    {
+        "code": "oceania",
+        "name": "Oceania Expansion",
+        "description": "Introduces birds of Australia and New Zealand, nectar as a new food resource, revised player mats, and yellow bird powers that activate at the end of the game.",
+        "release_year": 2020
+    },
+    {
+        "code": "asia",
+        "name": "Asia Expansion",
+        "description": "Introduces birds of Asia, additional bonus cards, a two-player Duet mode, and a Flock mode supporting six or seven players. Also functions as a standalone game for one or two players.",
+        "release_year": 2022
+    },
+    {
+        "code": "americas",
+        "name": "Americas Expansion",
+        "description": "Introduces birds of Mexico, Central America, South America, and the Caribbean, along with hummingbird cards, hummingbird gardens, new bonus cards, and additional end-of-round goals.",
+        "release_year": 2026
+    },
+    {
+        "code": "promoUS",
+        "name": "Birds of the United States",
+        "description": "A supplementary collection of officially published, fan-designed bird cards featuring species found in the United States.",
+        "release_year": 2025
+    },
+    {
+        "code": "promoEurope",
+        "name": "Birds of Continental Europe",
+        "description": "A supplementary collection of officially published, fan-designed bird cards featuring species found in continental Europe.",
+        "release_year": 2025
+    },
+    {
+        "code": "promoAsia",
+        "name": "Birds of Asia",
+        "description": "A supplementary collection of officially published, fan-designed bird cards featuring species found in Asia.",
+        "release_year": 2025
+    },
+    {
+        "code": "promoNZ",
+        "name": "Birds of New Zealand",
+        "description": "A supplementary collection of officially published, fan-designed bird cards featuring species found in New Zealand.",
+        "release_year": 2025
+    },
+    {
+        "code": "promoCA",
+        "name": "Birds of Canada",
+        "description": "A supplementary collection of officially published, fan-designed bird cards featuring species found in Canada.",
+        "release_year": 2025
+    },
+    {
+        "code": "promoUK",
+        "name": "Birds of Great Britain",
+        "description": "A supplementary collection of officially published, fan-designed bird cards featuring species found in Great Britain.",
+        "release_year": 2025
+    }
+]

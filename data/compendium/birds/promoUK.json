@@ -1,0 +1,793 @@
+[
+    {
+        "code": "dartford-warbler",
+        "common_name": "Dartford Warbler",
+        "scientific_name": "Curruca undata",
+        "card_set": "promoUK",
+        "power_color": "white",
+        "power_text": "All players lay 1 [egg] on each of their birds with a [bowl] nest.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 4,
+        "victory_points": 5,
+        "wingspan_cm": 15,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "These birds tend to nest in dense bushes within 60 centimeters of the ground.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2
+            }
+        ]
+    },
+    {
+        "code": "eurasian-blackcap",
+        "common_name": "Eurasian Blackcap",
+        "scientific_name": "Sylvia atricapilla",
+        "card_set": "promoUK",
+        "power_color": "yellow",
+        "power_text": "Lay 1 [egg] on each bird that has [fruit] in its food cost, including this one.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 3,
+        "victory_points": 4,
+        "wingspan_cm": 22,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This bird’s rich and varied song has been featured in literature, films, and music.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "eurasian-blue-tit",
+        "common_name": "Eurasian Blue Tit",
+        "scientific_name": "Cyanistes caeruleus",
+        "card_set": "promoUK",
+        "power_color": "pink",
+        "power_text": "When another player gains [seed], gain 1 [seed] from the supply.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 5,
+        "victory_points": 2,
+        "wingspan_cm": 18,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Blue tits are famed for their acrobatic skills and can hang upside down when looking for food.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "eurasian-skylark",
+        "common_name": "Eurasian Skylark",
+        "scientific_name": "Alauda arvensis",
+        "card_set": "promoUK",
+        "power_color": "pink",
+        "power_text": "When another player draws a bonus card, draw 1 new bonus card, then discard 1 at the end of their turn.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": true,
+        "nest_type": "ground",
+        "egg_capacity": 4,
+        "victory_points": 5,
+        "wingspan_cm": 33,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Skylarks are under threat in the UK—their population more than halved between 1980 and 2025.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_bonus_cards"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "eurasian-wigeon",
+        "common_name": "Eurasian Wigeon",
+        "scientific_name": "Mareca penelope",
+        "card_set": "promoUK",
+        "power_color": "brown",
+        "power_text": "Draw 1 face-up [card] from the tray with [seed] in its food cost. You may reset or refill the tray before doing so.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 4,
+        "victory_points": 2,
+        "wingspan_cm": 80,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "These ducks are noisy—the male makes a clear whistle, while the female makes a low growl.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "seed": 2
+            }
+        ]
+    },
+    {
+        "code": "european-golden-plover",
+        "common_name": "European Golden Plover",
+        "scientific_name": "Pluvialis apricaria",
+        "card_set": "promoUK",
+        "power_color": "brown",
+        "power_text": "Tuck 1 [card] from your hand behind this bird. If you do, each player gains 1 [die] from the birdfeeder, starting with the player of your choice.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 70,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "These plovers are very sociable birds, forming large flocks to forage for food in winter.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2
+            }
+        ]
+    },
+    {
+        "code": "european-greenfinch",
+        "common_name": "European Greenfinch",
+        "scientific_name": "Chloris chloris",
+        "card_set": "promoUK",
+        "power_color": "brown",
+        "power_text": "Gain all [seed] that are in the birdfeeder.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 3,
+        "victory_points": 2,
+        "wingspan_cm": 26,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Although rather sociable, these birds are known to squabble with other birds over food.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "seed": 2
+            }
+        ]
+    },
+    {
+        "code": "european-shag",
+        "common_name": "European Shag",
+        "scientific_name": "Gulosus aristotelis",
+        "card_set": "promoUK",
+        "power_color": "brown",
+        "power_text": "Tuck 1 [card] from your hand behind this bird to gain 1 [fish] from the supply.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "platform",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 95,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Shags feed together in large flocks, sometimes numbering in the hundreds.",
+        "food_cost": 2,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "fish": 2
+            }
+        ]
+    },
+    {
+        "code": "european-stonechat",
+        "common_name": "European Stonechat",
+        "scientific_name": "Saxicola rubicola",
+        "card_set": "promoUK",
+        "power_color": "teal",
+        "power_text": "Discard up to 3 [invertebrate], [seed], or [fruit] in any combination. For each, lay 1 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 3,
+        "victory_points": 2,
+        "wingspan_cm": 20,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "This bird is named for its call, which sounds like two small stones being hit together.",
+        "food_cost": 1,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "seed": 1
+            },
+            {
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "garden-warbler",
+        "common_name": "Garden Warbler",
+        "scientific_name": "Sylvia borin",
+        "card_set": "promoUK",
+        "power_color": "white",
+        "power_text": "Play an additional bird in this bird’s habitat. Pay its normal food and egg cost. Then lay 1 [egg] on both birds.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 3,
+        "victory_points": 1,
+        "wingspan_cm": 20,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Despite the name, these are not strictly garden birds, spending most of their time in the cover of trees.",
+        "food_cost": 1,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs",
+            "playing_birds"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            },
+            {
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "lesser-spotted-woodpecker",
+        "common_name": "Lesser Spotted Woodpecker",
+        "scientific_name": "Dryobates minor",
+        "card_set": "promoUK",
+        "power_color": "brown",
+        "power_text": "Discard 1 [invertebrate] to lay 2 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 4,
+        "victory_points": 2,
+        "wingspan_cm": 26,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "The smallest of all European woodpeckers, there are now fewer than 2,000 of these birds in the UK.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "wetland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2
+            }
+        ]
+    },
+    {
+        "code": "manx-shearwater",
+        "common_name": "Manx Shearwater",
+        "scientific_name": "Puffinus puffinus",
+        "card_set": "promoUK",
+        "power_color": "white",
+        "power_text": "For each bird with a [star] nest, including this one, tuck 1 [card] from the deck behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 1,
+        "victory_points": 8,
+        "wingspan_cm": 77,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "These birds engage in a rafting behavior, sitting on the water in groups of more than 10,000.",
+        "food_cost": 3,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking"
+        ],
+        "payable_costs": [
+            {
+                "fish": 3
+            }
+        ]
+    },
+    {
+        "code": "marsh-warbler",
+        "common_name": "Marsh Warbler",
+        "scientific_name": "Acrocephalus palustris",
+        "card_set": "promoUK",
+        "power_color": "yellow",
+        "power_text": "Copy a “Game End” (yellow) power of another one of your birds or a neighbor’s bird.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 2,
+        "victory_points": 4,
+        "wingspan_cm": 20,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Male marsh warblers incorporate imitations of a wide range of other birds into their songs.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "repeating_powers"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "meadow-pipit",
+        "common_name": "Meadow Pipit",
+        "scientific_name": "Anthus pratensis",
+        "card_set": "promoUK",
+        "power_color": "white",
+        "power_text": "All players lay 1 [egg] on each of their birds with a [ground] nest.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 4,
+        "victory_points": 4,
+        "wingspan_cm": 23,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "During breeding season, adult meadow pipits frequently perform a parachuting display flight.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland"
+        ],
+        "power_categories": [
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "seed": 1
+            }
+        ]
+    },
+    {
+        "code": "ruddy-turnstone",
+        "common_name": "Ruddy Turnstone",
+        "scientific_name": "Arenaria interpres",
+        "card_set": "promoUK",
+        "power_color": "brown",
+        "power_text": "Draw and discard 1 [card] from the deck. If it has [invertebrate] in its food cost, gain 1 [invertebrate] from the supply.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 2,
+        "victory_points": 3,
+        "wingspan_cm": 55,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This bird is named for its stone-turning behavior, which it uses to hunt for prey hiding underneath.",
+        "food_cost": 1,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1
+            }
+        ]
+    },
+    {
+        "code": "sand-martin",
+        "common_name": "Sand Martin",
+        "scientific_name": "Riparia riparia",
+        "card_set": "promoUK",
+        "power_color": "teal",
+        "power_text": "For each other bird in this habitat, tuck 1 [card] from the deck behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 3,
+        "victory_points": 1,
+        "wingspan_cm": 27,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "Sand martins often nest together in large colonies of 100 pairs or more.",
+        "food_cost": 2,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2
+            }
+        ]
+    },
+    {
+        "code": "sandwich-tern",
+        "common_name": "Sandwich Tern",
+        "scientific_name": "Thalasseus sandvicensis",
+        "card_set": "promoUK",
+        "power_color": "brown",
+        "power_text": "Give 1 [fish] from your supply to another player. If you do, tuck 1 [card] from the deck behind this bird and lay 1 [egg] on this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 2,
+        "victory_points": 6,
+        "wingspan_cm": 99,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Male Sandwich terns offer fish to potential mates as part of their courtship display.",
+        "food_cost": 2,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "laying_eggs"
+        ],
+        "payable_costs": [
+            {
+                "fish": 2
+            }
+        ]
+    },
+    {
+        "code": "song-thrush",
+        "common_name": "Song Thrush",
+        "scientific_name": "Turdus philomelos",
+        "card_set": "promoUK",
+        "power_color": "pink",
+        "power_text": "When another player gains [invertebrate], gain 1 [invertebrate] from the supply.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "bowl",
+        "egg_capacity": 4,
+        "victory_points": 3,
+        "wingspan_cm": 34,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "These thrushes like to eat snails by smashing them against a stone with a flick of the head.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 1
+            }
+        ]
+    },
+    {
+        "code": "tawny-owl",
+        "common_name": "Tawny Owl",
+        "scientific_name": "Strix aluco",
+        "card_set": "promoUK",
+        "power_color": "yellow",
+        "power_text": "Tuck 1 [card] from your hand behind this bird. For each [rodent] in its food cost, cache 1 [rodent] from the supply on this bird.",
+        "is_predator": true,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 1,
+        "victory_points": 6,
+        "wingspan_cm": 99,
+        "beak_left": false,
+        "beak_right": false,
+        "flavor_text": "The quavering “hoo” call of this owl is often used in TV and films to capture the essence of night.",
+        "food_cost": 2,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "tucking",
+            "caching"
+        ],
+        "payable_costs": [
+            {
+                "rodent": 2
+            }
+        ]
+    },
+    {
+        "code": "tundra-swan",
+        "common_name": "Tundra Swan",
+        "scientific_name": "Cygnus columbianus",
+        "card_set": "promoUK",
+        "power_color": "pink",
+        "power_text": "When another player takes the “draw cards” action, draw 1 [card] from the deck at the end of their turn.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 2,
+        "victory_points": 5,
+        "wingspan_cm": 180,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "These swans have very dense plumage, with some having as many as 25,000 feathers.",
+        "food_cost": 3,
+        "habitats": [
+            "wetland"
+        ],
+        "power_categories": [
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "seed": 3
+            }
+        ]
+    },
+    {
+        "code": "western-capercaillie",
+        "common_name": "Western Capercaillie",
+        "scientific_name": "Tetrao urogallus",
+        "card_set": "promoUK",
+        "power_color": "white",
+        "power_text": "Draw 2 new bonus cards. Keep 1 and give 1 to another player.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": true,
+        "nest_type": "ground",
+        "egg_capacity": 5,
+        "victory_points": 7,
+        "wingspan_cm": 110,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "The name “capercaillie” comes from the Scottish Gaelic word meaning “horse of the woods.”",
+        "food_cost": 3,
+        "habitats": [
+            "forest"
+        ],
+        "power_categories": [
+            "drawing_bonus_cards"
+        ],
+        "payable_costs": [
+            {
+                "seed": 1,
+                "fruit": 2
+            }
+        ]
+    },
+    {
+        "code": "western-jackdaw",
+        "common_name": "Western Jackdaw",
+        "scientific_name": "Coloeus monedula",
+        "card_set": "promoUK",
+        "power_color": "teal",
+        "power_text": "Cache up to 3 [wild] from your supply on this bird. For each, gain 1 [die] from the birdfeeder.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "cavity",
+        "egg_capacity": 2,
+        "victory_points": 3,
+        "wingspan_cm": 70,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "Jackdaws love eye contact and communicate with other corvids via their eyes.",
+        "food_cost": 3,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "caching",
+            "gaining_food"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "wild": 2
+            }
+        ]
+    },
+    {
+        "code": "western-yellow-wagtail",
+        "common_name": "Western Yellow Wagtail",
+        "scientific_name": "Motacilla flava",
+        "card_set": "promoUK",
+        "power_color": "yellow",
+        "power_text": "For each bonus card you score for which this bird qualifies, it counts double.",
+        "is_predator": false,
+        "is_flocking": false,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 4,
+        "victory_points": 3,
+        "wingspan_cm": 25,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "In the Pyramid Texts of ancient Egypt, this wagtail was considered a representation of the god Atum.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "modifying_scoring"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 2
+            }
+        ]
+    },
+    {
+        "code": "whooper-swan",
+        "common_name": "Whooper Swan",
+        "scientific_name": "Cygnus cygnus",
+        "card_set": "promoUK",
+        "power_color": "brown",
+        "power_text": "Choose 1–3 birds in this column. Tuck 1 [card] from your hand behind each. If you tuck at least 1 card, draw 1 [card].",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "ground",
+        "egg_capacity": 3,
+        "victory_points": 4,
+        "wingspan_cm": 220,
+        "beak_left": false,
+        "beak_right": true,
+        "flavor_text": "This bird’s common name refers to its loud, distinctive “whooping” call.",
+        "food_cost": 3,
+        "habitats": [
+            "grassland",
+            "wetland"
+        ],
+        "power_categories": [
+            "tucking",
+            "drawing_cards"
+        ],
+        "payable_costs": [
+            {
+                "seed": 3
+            }
+        ]
+    },
+    {
+        "code": "willow-warbler",
+        "common_name": "Willow Warbler",
+        "scientific_name": "Phylloscopus trochilus",
+        "card_set": "promoUK",
+        "power_color": "teal",
+        "power_text": "Choose 1 other player. For each action cube on their [forest], tuck 1 [card] from the deck behind this bird.",
+        "is_predator": false,
+        "is_flocking": true,
+        "has_bonus_card_power": false,
+        "nest_type": "star",
+        "egg_capacity": 3,
+        "victory_points": 1,
+        "wingspan_cm": 19,
+        "beak_left": true,
+        "beak_right": false,
+        "flavor_text": "These birds molt twice per year, an unusual trait among warblers.",
+        "food_cost": 2,
+        "habitats": [
+            "forest",
+            "grassland"
+        ],
+        "power_categories": [
+            "tucking"
+        ],
+        "payable_costs": [
+            {
+                "invertebrate": 1,
+                "fruit": 1
+            }
+        ]
+    }
+]

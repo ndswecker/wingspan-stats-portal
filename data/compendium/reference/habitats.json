@@ -1,0 +1,17 @@
+[
+    {
+        "code": "forest",
+        "name": "Forest",
+        "description": "Gain food."
+    },
+    {
+        "code": "grassland",
+        "name": "Grassland",
+        "description": "Lay eggs."
+    },
+    {
+        "code": "wetland",
+        "name": "Wetland",
+        "description": "Draw bird cards."
+    }
+]
