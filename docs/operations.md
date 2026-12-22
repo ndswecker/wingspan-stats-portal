@@ -119,6 +119,34 @@ Inspect production migration state:
 docker compose   -f docker-compose.yml   -f docker-compose.prod.yml   exec django   python manage.py showmigrations
 ```
 
+## Import the Bird Compendium
+
+Use `import_compendium` after applying migrations to populate the Compendium for the first time or refresh it from `data/compendium/`. The import is a manual step, including in production.
+
+**Every successful run replaces all rows in the 14 Compendium tables without prompting.** Records absent from the JSON disappear, and edits made only in Django admin are lost. Make lasting corrections in the JSON files. Database IDs may change even when card codes stay the same. The command leaves the schema, players, games, and game results intact.
+
+Run the command from the project root for the intended environment.
+
+### Development
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml exec django python manage.py import_compendium
+```
+
+### Production
+
+Confirm the running Django container includes the intended JSON files. If they changed, follow the [standard deployment procedure](#standard-production-deployment) to rebuild and recreate the container before importing.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml exec django python manage.py import_compendium
+```
+
+### Verify the refresh
+
+Check the per-table counts, total record count, and final message `Compendium import completed successfully.` Repeating the import with unchanged JSON should produce the same counts.
+
+The command validates the full dataset before deleting any rows. Deletion, insertion, and count verification run in one transaction. If any of these steps fails, the transaction rolls back and the previous Compendium remains intact. Review the error, correct the cause, and rerun the same command.
+
 ## Production Database Backup
 
 Backups are created manually.
