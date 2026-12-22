@@ -1,0 +1,338 @@
+[
+    {
+        "code": "forest-birds",
+        "card_set": "core",
+        "title": "[bird] in [forest]",
+        "description": "Count the birds in your forest, including any hummingbird in that habitat."
+    },
+    {
+        "code": "grassland-birds",
+        "card_set": "core",
+        "title": "[bird] in [grassland]",
+        "description": "Count the birds in your grassland, including any hummingbird in that habitat."
+    },
+    {
+        "code": "wetland-birds",
+        "card_set": "core",
+        "title": "[bird] in [wetland]",
+        "description": "Count the birds in your wetland, including any hummingbird in that habitat."
+    },
+    {
+        "code": "bowl-birds-with-eggs",
+        "card_set": "core",
+        "title": "[bowl] [bird] with [egg]",
+        "description": "Count each bird with a bowl or star nest that holds at least one egg. Count each qualifying bird once."
+    },
+    {
+        "code": "cavity-birds-with-eggs",
+        "card_set": "core",
+        "title": "[cavity] [bird] with [egg]",
+        "description": "Count each bird with a cavity or star nest that holds at least one egg. Count each qualifying bird once."
+    },
+    {
+        "code": "bowl-eggs",
+        "card_set": "core",
+        "title": "[egg] in [bowl]",
+        "description": "Count every egg on birds with bowl or star nests."
+    },
+    {
+        "code": "cavity-eggs",
+        "card_set": "core",
+        "title": "[egg] in [cavity]",
+        "description": "Count every egg on birds with cavity or star nests."
+    },
+    {
+        "code": "ground-eggs",
+        "card_set": "core",
+        "title": "[egg] in [ground]",
+        "description": "Count every egg on birds with ground or star nests."
+    },
+    {
+        "code": "platform-eggs",
+        "card_set": "core",
+        "title": "[egg] in [platform]",
+        "description": "Count every egg on birds with platform or star nests."
+    },
+    {
+        "code": "forest-eggs",
+        "card_set": "core",
+        "title": "[egg] in [forest]",
+        "description": "Count every egg on birds in your forest."
+    },
+    {
+        "code": "grassland-eggs",
+        "card_set": "core",
+        "title": "[egg] in [grassland]",
+        "description": "Count every egg on birds in your grassland."
+    },
+    {
+        "code": "wetland-eggs",
+        "card_set": "core",
+        "title": "[egg] in [wetland]",
+        "description": "Count every egg on birds in your wetland."
+    },
+    {
+        "code": "ground-birds-with-eggs",
+        "card_set": "core",
+        "title": "[ground] [bird] with [egg]",
+        "description": "Count each bird with a ground or star nest that holds at least one egg. Count each qualifying bird once."
+    },
+    {
+        "code": "platform-birds-with-eggs",
+        "card_set": "core",
+        "title": "[platform] [bird] with [egg]",
+        "description": "Count each bird with a platform or star nest that holds at least one egg. Count each qualifying bird once."
+    },
+    {
+        "code": "habitat-egg-sets",
+        "card_set": "core",
+        "title": "sets of [egg][egg][egg] in [wetland][grassland][forest]",
+        "description": "Count complete sets of three eggs, one on a bird in each habitat. Your total equals the egg count in the habitat with the fewest eggs."
+    },
+    {
+        "code": "total-birds",
+        "card_set": "core",
+        "title": "total [bird]",
+        "description": "Count all birds in your preserve across all three habitats, including hummingbirds on your mat."
+    },
+    {
+        "code": "tucked-card-birds",
+        "card_set": "european",
+        "title": "[bird_with_tucked_card] birds with tucked cards",
+        "description": "Count each bird with at least one card tucked behind it. Multiple tucked cards on the same bird count once."
+    },
+    {
+        "code": "birds-in-one-row",
+        "card_set": "european",
+        "title": "[bird] in one row",
+        "description": "Count the birds in your most populated habitat. If habitats tie, count just one of them."
+    },
+    {
+        "code": "eggless-birds",
+        "card_set": "european",
+        "title": "[bird] with no [egg]",
+        "description": "Count each bird in your preserve with no eggs on it, including birds with no egg slots."
+    },
+    {
+        "code": "birds-over-four",
+        "card_set": "european",
+        "title": "[bird] worth >4 [feather]",
+        "description": "Count birds worth more than 4 printed victory points each."
+    },
+    {
+        "code": "cards-in-hand",
+        "card_set": "european",
+        "title": "[card] in hand",
+        "description": "Count the bird cards in your hand. Exclude bonus cards."
+    },
+    {
+        "code": "food-in-supply",
+        "card_set": "european",
+        "title": "[wild] in personal supply",
+        "description": "Count individual food tokens in your personal supply. Exclude cached and spent food."
+    },
+    {
+        "code": "brown-powers",
+        "card_set": "european",
+        "title": "brown powers",
+        "description": "Count the birds in your preserve with brown powers."
+    },
+    {
+        "code": "filled-columns",
+        "card_set": "european",
+        "title": "filled columns",
+        "description": "Count each column in which all three bird spaces are occupied."
+    },
+    {
+        "code": "total-food-cost",
+        "card_set": "european",
+        "title": "food cost of played [bird]",
+        "description": "Add the printed food costs of all birds you have played, regardless of how you paid. Count each either/or choice as one food."
+    },
+    {
+        "code": "white-and-no-powers",
+        "card_set": "european",
+        "title": "white & no powers",
+        "description": "Count each bird with a white power or no power, including hummingbirds on your mat."
+    },
+    {
+        "code": "play-bird-cubes",
+        "card_set": "oceania",
+        "title": "[action_cube_gray] cubes on \"play a bird\"",
+        "description": "Count your action cubes on the Play a Bird action for this round. A single action that plays multiple birds counts once."
+    },
+    {
+        "code": "left-beaks",
+        "card_set": "oceania",
+        "title": "[beak_pointing_left] beak pointing left",
+        "description": "Count each card in your preserve showing at least one beak pointing left. A card showing both directions qualifies once."
+    },
+    {
+        "code": "right-beaks",
+        "card_set": "oceania",
+        "title": "[beak_pointing_right] beak pointing right",
+        "description": "Count each card in your preserve showing at least one beak pointing right. A card showing both directions qualifies once."
+    },
+    {
+        "code": "birds-under-four",
+        "card_set": "oceania",
+        "title": "[bird] worth ≤3 [feather]",
+        "description": "Count birds worth 3 or fewer victory points each, including zero-point birds."
+    },
+    {
+        "code": "fruit-seed-cost",
+        "card_set": "oceania",
+        "title": "[fruit] + [seed] in food cost of your birds",
+        "description": "Count fruit and seed symbols in the printed food costs of your birds. Count a choice with one or more matching symbols once. Ignore wild and nectar symbols."
+    },
+    {
+        "code": "invertebrate-cost",
+        "card_set": "oceania",
+        "title": "[invertebrate] in food cost of your birds",
+        "description": "Count invertebrate symbols in the printed food costs of your birds. Count a choice with one or more matching symbols once. Ignore wild and nectar symbols."
+    },
+    {
+        "code": "rodent-fish-cost",
+        "card_set": "oceania",
+        "title": "[rodent] + [fish] in food cost of your birds",
+        "description": "Count rodent and fish symbols in the printed food costs of your birds. Count a choice with one or more matching symbols once. Ignore wild and nectar symbols."
+    },
+    {
+        "code": "no-goal",
+        "card_set": "oceania",
+        "title": "no goal",
+        "description": "Skip goal scoring this round. Keep your action cube for one extra turn in each remaining round."
+    },
+    {
+        "code": "duet-tokens-one-row",
+        "card_set": "asia",
+        "title": "[duet_token] in any one horizontal row",
+        "description": "Count your Duet tokens in the single horizontal row where you have the most. Gaps are allowed."
+    },
+    {
+        "code": "edge-duet-tokens",
+        "card_set": "asia",
+        "title": "[duet_token] on edge of map",
+        "description": "Count your Duet tokens on the 20 outer spaces of the map, including the indented spaces along the sides."
+    },
+    {
+        "code": "nest-duet-tokens",
+        "card_set": "asia",
+        "title": "[duet_token] on [bowl] [cavity] [ground] [platform]",
+        "description": "Count your Duet tokens on spaces marked with a bowl, cavity, ground, or platform nest. Repeated symbols count separately."
+    },
+    {
+        "code": "forest-duet-tokens",
+        "card_set": "asia",
+        "title": "[duet_token] in [forest]",
+        "description": "Count your Duet tokens in the forest region of the Duet map."
+    },
+    {
+        "code": "grassland-duet-tokens",
+        "card_set": "asia",
+        "title": "[duet_token] in [grassland]",
+        "description": "Count your Duet tokens in the grassland region of the Duet map."
+    },
+    {
+        "code": "wetland-duet-tokens",
+        "card_set": "asia",
+        "title": "[duet_token] in [wetland]",
+        "description": "Count your Duet tokens in the wetland region of the Duet map."
+    },
+    {
+        "code": "total-duet-tokens",
+        "card_set": "asia",
+        "title": "total [duet_token] on map",
+        "description": "Count all your Duet tokens on the map."
+    },
+    {
+        "code": "interior-duet-tokens",
+        "card_set": "asia",
+        "title": "[duet_token] not on edge of map",
+        "description": "Count your Duet tokens on the 16 interior spaces of the map. Exclude the indented spaces along the edges."
+    },
+    {
+        "code": "fewest-bonus-tokens",
+        "card_set": "asia",
+        "title": "fewest [duet_token] on bonus spaces",
+        "description": "Count your Duet tokens on the nine spaces that grant a placement bonus. The player with the fewest tokens on those spaces wins this goal."
+    },
+    {
+        "code": "food-duet-tokens",
+        "card_set": "asia",
+        "title": "[duet_token] on [fish] [fruit] [rodent] [seed] [invertebrate]",
+        "description": "Count your Duet tokens on spaces marked with fish, fruit, rodent, seed, or invertebrate symbols. Repeated symbols count separately."
+    },
+    {
+        "code": "occupied-duet-rows",
+        "card_set": "asia",
+        "title": "horizontal rows with at least 1 of your [duet_token]",
+        "description": "Count how many of the six horizontal rows on the Duet map contain at least one of your tokens."
+    },
+    {
+        "code": "matching-duet-tokens",
+        "card_set": "asia",
+        "title": "[duet_token] on pairs of matching symbols",
+        "description": "Pair your Duet tokens on spaces with identical symbols, ignoring placement bonuses. Count both tokens in each pair. Use each token only once."
+    },
+    {
+        "code": "bee-track-progress",
+        "card_set": "americas",
+        "title": "[bee]",
+        "description": "On the green side, compare how far your token has advanced in the hummingbird column marked with the bee symbol. Any advance qualifies, even at zero or negative points. On the blue side, use the token’s point value."
+    },
+    {
+        "code": "emerald-track-progress",
+        "card_set": "americas",
+        "title": "[emerald]",
+        "description": "On the green side, compare how far your token has advanced in the hummingbird column marked with the emerald symbol. Any advance qualifies, even at zero or negative points. On the blue side, use the token’s point value."
+    },
+    {
+        "code": "brilliant-track-progress",
+        "card_set": "americas",
+        "title": "[brilliant]",
+        "description": "On the green side, compare how far your token has advanced in the hummingbird column marked with the brilliant symbol. Any advance qualifies, even at zero or negative points. On the blue side, use the token’s point value."
+    },
+    {
+        "code": "topaz-track-progress",
+        "card_set": "americas",
+        "title": "[topaz]",
+        "description": "On the green side, compare how far your token has advanced in the hummingbird column marked with the topaz symbol. Any advance qualifies, even at zero or negative points. On the blue side, use the token’s point value."
+    },
+    {
+        "code": "mango-track-progress",
+        "card_set": "americas",
+        "title": "[mango]",
+        "description": "On the green side, compare how far your token has advanced in the hummingbird column marked with the mango symbol. Any advance qualifies, even at zero or negative points. On the blue side, use the token’s point value."
+    },
+    {
+        "code": "hummingbird-points",
+        "card_set": "americas",
+        "title": "Hummingbird Points",
+        "description": "On the green side, add the current point values of all five hummingbird tokens. On the blue side, use only your highest token value."
+    },
+    {
+        "code": "odd-point-birds",
+        "card_set": "americas",
+        "title": "Birds worth ODD points (1, 3, 5, 7, 9)",
+        "description": "Count birds worth 1, 3, 5, 7, or 9 printed victory points each."
+    },
+    {
+        "code": "even-point-birds",
+        "card_set": "americas",
+        "title": "Birds worth EVEN points (0, 2, 4, 6, 8)",
+        "description": "Count birds worth 0, 2, 4, 6, or 8 victory points each. Hummingbirds on your mat count as zero-point birds."
+    },
+    {
+        "code": "distinct-point-values",
+        "card_set": "americas",
+        "title": "Different point values on birds",
+        "description": "Count each different bird point value in your preserve once. A hummingbird on your mat can supply the value zero."
+    },
+    {
+        "code": "total-egg-capacity",
+        "card_set": "americas",
+        "title": "Total of egg limits (blue side: ÷ 5)",
+        "description": "Add the printed egg limits of all your birds, regardless of how many eggs they hold. On the blue side, divide the total by 5 and round down."
+    }
+]

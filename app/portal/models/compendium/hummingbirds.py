@@ -1,3 +1,4 @@
+from django.core.validators import RegexValidator
 from django.db import models
 
 
@@ -18,6 +19,17 @@ class HummingbirdBenefit(models.Model):
 
 
 class HummingbirdCard(models.Model):
+    code = models.SlugField(
+        max_length=150,
+        unique=True,
+        validators=[
+            RegexValidator(
+                regex=r"^[a-z0-9]+(-[a-z0-9]+)*\Z",
+                message="Use lowercase ASCII letters and digits separated by single hyphens.",
+            ),
+        ],
+        help_text="Permanent identifier for imports and hummingbird card URLs, e.g. amethyst-woodstar.",
+    )
     common_name = models.CharField(max_length=150)
     scientific_name = models.CharField(max_length=150)
     hummingbird_group = models.ForeignKey(

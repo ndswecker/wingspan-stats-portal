@@ -6,11 +6,12 @@ Define how the existing PostgreSQL database will store card data for browsing, c
 
 ## Data Sources
 
-The initial sources are the `Birds`, `Bonus`, `Hummingbirds`, and `Goals` worksheets in `data/wingspan-20260128.xlsx`.
+The curated JSON files in `data/compendium/` are the source of truth for the [Compendium import](data-import.md). The original source material comes from the `Birds`, `Bonus`, `Hummingbirds`, and `Goals` worksheets in `data/wingspan-20260128.xlsx`.
 
 ## Design Principles
 
-- Preserve card identities across dataset updates.
+- Preserve the codes of card sets, cards, and round goals across dataset updates.
+- Database-generated primary keys identify rows within the current refresh and may change on every import.
 - Keep shared card definitions independent of individual game results.
 - All columns are non-nullable unless explicitly marked nullable. Text fields may contain empty strings where documented.
 
@@ -19,9 +20,9 @@ The initial sources are the `Birds`, `Bonus`, `Hummingbirds`, and `Goals` worksh
 | Worksheet | Excluded from the initial schema |
 |---|---|
 | `Birds` | Swift Start, Automa ban, geographic regions, fan art variations, and bonus card eligibility columns |
-| `Bonus` | Automa metadata and reference percentages |
+| `Bonus` | Automa compatibility (C) and reference percentages (G) |
 | `Hummingbirds` | Bonus card eligibility columns |
-| `Goals` | Automa scoring values and reverse-face references |
+| `Goals` | Automa scoring values (C–F), reverse-face references (G), and physical tile pairings |
 
 ## CardSet
 
@@ -29,7 +30,7 @@ Each row represents a card set. The base game, expansions, and promotional packs
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | Integer, primary key | Stable internal set identifier |
+| `id` | Integer, primary key | Internal set identifier |
 | `name` | String | Display name |
 | `code` | Unique string | Individual set code from the workbook, such as `core` or `asia` |
 | `description` | Nullable text | Brief description of the set |
@@ -60,14 +61,16 @@ Each row represents one bonus card. Its only foreign key identifies the set that
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | Integer, primary key | Stable internal bonus card identifier |
+| `id` | Integer, primary key | Internal bonus card identifier |
+| `code` | Required unique slug, up to 150 characters | Permanent identifier for dataset records and bonus card URLs |
 | `card_set_id` | Foreign key | References `CardSet.id` for the original release |
-| `name` | String | Bonus card name |
+| `name` | String | Bonus card name without source annotations |
+| `is_automa` | Boolean, defaults to `False` | Identifies a card specific to Automa play |
 | `condition` | Text | What qualifies for scoring |
-| `scoring_text` | Nullable text | Scoring instructions from the `VP` column |
+| `scoring_text` | Nullable text | Scoring instructions from `VP`, with a fallback to `condition` during preparation |
 | `explanatory_text` | Nullable text | Additional rules and clarifications |
 
-During data preparation, review source annotations, scoring variations, and Automa-specific cards individually. Store the curated card text as reference data. Any future eligibility checks or score calculations belong in application code.
+Store the curated card text as reference data. Any future eligibility checks or score calculations belong in application code.
 
 ## RoundGoal
 
@@ -75,14 +78,13 @@ Each row represents one end-of-round goal. The initial `Goals` worksheet contain
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | Integer, primary key | Stable internal goal identifier |
+| `id` | Integer, primary key | Internal goal identifier |
+| `code` | Required unique slug, up to 150 characters | Permanent identifier for dataset records and round goal URLs |
 | `card_set_id` | Foreign key | References `CardSet.id` for the set that introduced the goal |
 | `title` | String | Original goal text, including bracketed icon tokens |
 | `description` | Text | Plain-text explanation of what the goal counts |
 
-During data preparation, preserve `Goal` (A) as the title, match `Set` (B) to `CardSet.code`, and supply a plain-text description.
-
-For example, `[bowl] [bird] with [egg]` counts qualifying birds with at least one egg, while `[egg] in [bowl]` counts every egg on those birds.
+Each goal stands on its own, including Oceania’s `no goal`. The admin allows entry of `code` when creating a goal and makes it read-only afterward.
 
 ## HummingbirdGroup
 
@@ -90,7 +92,7 @@ Each group can contain many hummingbird cards.
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | Integer, primary key | Stable group identifier |
+| `id` | Integer, primary key | Internal group identifier |
 | `name` | Unique string | Group name |
 | `description` | Nullable text | Description of the group |
 
@@ -108,7 +110,7 @@ Many hummingbird cards can provide the same benefit.
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | Integer, primary key | Stable benefit identifier |
+| `id` | Integer, primary key | Internal benefit identifier |
 | `name` | Unique string | Benefit name |
 | `description` | Nullable text | Explanation of the benefit |
 
@@ -126,7 +128,8 @@ Each row represents one of the 40 hummingbird cards in the `Hummingbirds` worksh
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | Integer, primary key | Stable internal hummingbird card identifier |
+| `id` | Integer, primary key | Internal hummingbird card identifier |
+| `code` | Required unique slug, up to 150 characters | Permanent identifier for dataset records and hummingbird card URLs |
 | `common_name` | String | Common name (A) |
 | `scientific_name` | String | Scientific name (B) |
 | `hummingbird_group_id` | Foreign key | References `HummingbirdGroup.id` |
@@ -134,7 +137,7 @@ Each row represents one of the 40 hummingbird cards in the `Hummingbirds` worksh
 | `beak_left` | Boolean | Qualifies for left-facing beak goals |
 | `beak_right` | Boolean | Qualifies for right-facing beak goals |
 
-Each card belongs to exactly one group and provides exactly one benefit. During data preparation, match `Group` (C) and `Benefit` (D) independently to their respective names, ignoring capitalization. Use the same [beak direction](#beak-direction) mapping as `BirdCard` for column E.
+Each card belongs to exactly one group and provides exactly one benefit. The admin allows entry of `code` when creating a card and makes it read-only afterward.
 
 ## PowerColor
 
@@ -142,7 +145,7 @@ Each `BirdCard` has exactly one `PowerColor`. Many cards can share the same colo
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | Integer, primary key | Stable internal power color identifier |
+| `id` | Integer, primary key | Internal power color identifier |
 | `name` | Unique string | Power color name |
 | `activation_timing` | String | Short label for when the power activates |
 | `description` | Nullable text | General explanation of how the power works |
@@ -165,7 +168,7 @@ Each bird card has at most one printed nest type. Many cards can share the same 
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | Integer, primary key | Stable nest type identifier |
+| `id` | Integer, primary key | Internal nest type identifier |
 | `name` | Unique string | Display name |
 | `description` | Nullable text | Description of the nest type and any special rules |
 
@@ -189,9 +192,9 @@ Each row represents one distinct playable bird card definition. The catalog does
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | Integer, primary key | Stable internal card identifier |
+| `id` | Integer, primary key | Internal card identifier |
 | `card_set_id` | Foreign key | References `CardSet.id` |
-| `code` | Required unique slug, up to 150 characters | Permanent identifier for matching imports and building bird profile URLs |
+| `code` | Required unique slug, up to 150 characters | Permanent identifier for dataset records and bird profile URLs |
 | `common_name` | String | Common name |
 | `scientific_name` | String | Scientific name |
 | `power_color_id` | Foreign key | References `PowerColor.id` |
@@ -222,7 +225,7 @@ Assign `code` once when adding a bird to the curated JSON dataset. Generate it f
 
 For example, `Cooper's Hawk` becomes `coopers-hawk` and `Kākāpō` becomes `kakapo`.
 
-Use the stored JSON code to match subsequent imports. Preserve it when correcting or changing a bird's name so existing URLs and record identities remain stable.
+Keep the stored JSON code when correcting or changing a bird’s name so its profile URL remains stable across refreshes.
 
 ### Wildcard wingspans
 
@@ -247,7 +250,7 @@ Each row represents a habitat on the player mat.
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | Integer, primary key | Stable habitat identifier |
+| `id` | Integer, primary key | Internal habitat identifier |
 | `name` | Unique string | Habitat name |
 | `description` | Nullable text | Description of the habitat and its associated action |
 
@@ -277,7 +280,7 @@ Each row describes a general action a bird's power enables. `PowerColor` describ
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | Integer, primary key | Stable category identifier |
+| `id` | Integer, primary key | Internal category identifier |
 | `name` | Unique string | Action name, such as Tucking or Caching |
 | `description` | Nullable text | Definition of the action and when to assign the category |
 
@@ -382,7 +385,7 @@ Prepare these files under `data/compendium/reference/` before the records that d
 | `hummingbird_groups.json` | HummingbirdGroup | 5 |
 | `hummingbird_benefits.json` | HummingbirdBenefit | 5 |
 
-Use reference codes in JSON and omit database IDs. Preserve the exact case of `CardSet.code`, including `promoUS` and `promoUK`. Both `CardSet.code` and `BirdCard.code` persist in the database. For the other six reference files, lowercase snake_case codes identify entries within the file. The importer resolves each code to the corresponding record by its unique name.
+Use reference codes in JSON and omit database IDs. Preserve the exact case of `CardSet.code`, including `promoUS` and `promoUK`. The database stores `CardSet.code`, `BirdCard.code`, `BonusCard.code`, `HummingbirdCard.code`, and `RoundGoal.code`. For the other six reference files, lowercase snake_case codes identify entries within the file. The importer maps each reference code to the newly created row in memory. Names remain unique within each of these six tables.
 
 ### JSON and text conventions
 
@@ -390,9 +393,115 @@ Use reference codes in JSON and omit database IDs. Preserve the exact case of `C
 - Trim surrounding whitespace and normalize line endings while retaining intentional line breaks. Convert `---` to an em dash and use typographic quotation marks and apostrophes where appropriate.
 - Preserve wording, capitalization, diacritics, numbers, and bracketed icon tokens such as `[card]` exactly. Review suspected source errors individually before correcting them.
 
+### Bonus card file
+
+Prepare all 60 records from the `Bonus` worksheet in `data/compendium/bonus_cards.json`, sorted by `name`. The initial dataset contains 55 standard cards and 5 Automa-specific cards.
+
+| JSON field | Preparation rule |
+|---|---|
+| `code` | Generate a permanent kebab-case slug from the cleaned name using the [bird code rules](#permanent-bird-codes). Check uniqueness across all bonus cards and retain the code when the name changes. |
+| `name` | Read column A. Remove bracketed annotations such as `[automa]` and `[swift_start_asia]`, then trim whitespace. |
+| `card_set` | Take the first comma-separated value in column B, trim it, and match it to `CardSet.code`. |
+| `is_automa` | Check the original column A before removing annotations. Set `true` only for cards marked `[automa]` and `false` for all others. Ignore column C. |
+| `condition` | Copy column D, preserving gameplay icons and intentional line breaks. |
+| `scoring_text` | Copy column E as text, preserving variations such as Anatomist’s `6/7`. If the trimmed value is empty or exactly `-`, copy the prepared `condition` verbatim. |
+| `explanatory_text` | Copy column F. Use `null` when blank. |
+
+The scoring fallback applies to the four Americas hummingbird specialists and all five Automa-specific cards. All 60 initial records have populated `scoring_text`, while the database column remains nullable.
+
+Bird Feeder illustrates how a card marked compatible with Automa in column C remains a standard card.
+
+```json
+[
+    {
+        "code": "bird-feeder",
+        "name": "Bird Feeder",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that eat [seed]",
+        "scoring_text": "5 to 7 birds: 3; 8+ birds: 7",
+        "explanatory_text": "Any bird with a [seed] symbol. The bird may also eat other kinds of food."
+    }
+]
+```
+
+### Hummingbird card file
+
+Prepare all 40 records from the `Hummingbirds` worksheet in `data/compendium/hummingbird_cards.json`, sorted by `common_name`. Omit the bonus eligibility columns (F–H). Each object contains exactly seven fields.
+
+| JSON field | Preparation rule |
+|---|---|
+| `code` | Generate a permanent kebab-case slug from `common_name` using the [bird code rules](#permanent-bird-codes). Check uniqueness within `HummingbirdCard` and retain the code when the name changes. |
+| `common_name` | Copy column A, preserving spelling and diacritics. |
+| `scientific_name` | Copy column B, preserving spelling and capitalization. |
+| `hummingbird_group` | Match column C to a name in `reference/hummingbird_groups.json` and store its code. |
+| `hummingbird_benefit` | Match column D to a name in `reference/hummingbird_benefits.json` and store its code. |
+| `beak_left`, `beak_right` | Convert column E to two explicit booleans using the [beak direction mapping](#beak-direction). |
+
+Match group and benefit names independently, ignoring capitalization. Verify that each resolves to exactly one reference entry.
+
+```json
+[
+    {
+        "code": "amethyst-woodstar",
+        "common_name": "Amethyst Woodstar",
+        "scientific_name": "Calliphlox amethystina",
+        "hummingbird_group": "bees_and_mountaingems",
+        "hummingbird_benefit": "nectar",
+        "beak_left": true,
+        "beak_right": false
+    }
+]
+```
+
+### Round goal file
+
+Prepare one JSON array in `data/compendium/round_goals.json`. Include all 56 distinct goals from column A of the `Goals` worksheet. Verify the initial counts against the workbook (16 core, 10 European, 8 Oceania, 12 Asia, and 10 Americas).
+
+| JSON field | Preparation rule |
+|---|---|
+| `code` | Assign a short, permanent code manually. Verify uniqueness across all round goals. |
+| `card_set` | Match `Set` (B) to the exact code in `reference/card_sets.json`. |
+| `title` | Copy `Goal` (A) verbatim, including bracketed icons, capitalization, punctuation, shorthand, and mathematical symbols. |
+| `description` | Write a plain-text explanation of what to count. Identify the unit, qualifying conditions, and any exceptions that affect the count. |
+
+Use lowercase kebab-case matching `^[a-z0-9]+(-[a-z0-9]+)*$`. Aim for two to four words, allowing longer codes when needed for clarity. Spell out small numbers, use consistent terms for related goals, and omit articles and prepositions unless they clarify the scoring criteria. Preserve exact thresholds. Keep the original code when revising a title or description.
+
+| Worksheet title | Code |
+|---|---|
+| `[bird] in [forest]` | `forest-birds` |
+| `[egg] in [forest]` | `forest-eggs` |
+| `[bird_with_tucked_card] birds with tucked cards` | `tucked-card-birds` |
+| `[bird] worth >4 [feather]` | `birds-over-four` |
+| `[bird] worth ≤3 [feather]` | `birds-under-four` |
+| `no goal` | `no-goal` |
+| `[duet_token] in [forest]` | `forest-duet-tokens` |
+| `Birds worth EVEN points (0, 2, 4, 6, 8)` | `even-point-birds` |
+
+These two goals illustrate why the description must distinguish counting birds from counting eggs.
+
+```json
+[
+    {
+        "code": "bowl-birds-with-eggs",
+        "card_set": "core",
+        "title": "[bowl] [bird] with [egg]",
+        "description": "Count each bird with a bowl or star nest that holds at least one egg. Count each qualifying bird once."
+    },
+    {
+        "code": "bowl-eggs",
+        "card_set": "core",
+        "title": "[egg] in [bowl]",
+        "description": "Count every egg on birds with bowl or star nests."
+    }
+]
+```
+
+Review ambiguous descriptions individually before import, especially egg sets across habitats, food costs, duet token pairs and fewest-token goals, hummingbird symbols, and the blue-side egg capacity calculation.
+
 ### Bird card files
 
-Prepare one file per set at `data/compendium/birds/<card_set_code>.json`, sorted by `common_name`. Start with all 180 cards in `core.json` and use that file for the first import. Review each set before preparing the next. Use the 20 representative birds as spot checks within their own sets, without maintaining a separate pilot file.
+Prepare one file per set at `data/compendium/birds/<card_set_code>.json`, sorted by `common_name`. Review each set individually during preparation. Every import loads the complete collection. Use the 20 representative birds as spot checks within their own sets, without maintaining a separate pilot file.
 
 The American Robin illustrates the complete record format.
 
@@ -460,4 +569,6 @@ Use `[{}]` only for a bird with an inherent food cost of zero. The empty object 
 
 Before accepting each set, compare its records with the workbook and the [initial card counts](#initial-card-sets). Check that each card belongs to the file’s set, bird codes are globally unique and valid, reference codes resolve, and field types and missing values follow the rules above. Check for duplicate links and payment options. Review ambiguous powers and alternative payments individually.
 
-A repeatable import script will populate and update the database from the reviewed JSON, preserving existing record identities and synchronizing relationships. Match birds by their permanent codes. Review possible renames and missing records before removing anything.
+The [import process](data-import.md) replaces all rows in the 14 Compendium tables in one transaction. Review omissions before importing. A successful refresh removes records absent from the JSON and overwrites changes made only in Django admin.
+
+Revisit the refresh strategy before adding foreign keys from game results or other external records to Compendium tables. Permanent codes keep URLs stable, but they do not preserve foreign keys to regenerated rows.

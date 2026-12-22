@@ -13,6 +13,7 @@ class HummingbirdReferenceAdmin(BirdReferenceAdmin):
 class HummingbirdCardAdmin(admin.ModelAdmin):
     list_display = (
         "common_name",
+        "code",
         "scientific_name",
         "hummingbird_group",
         "hummingbird_benefit",
@@ -20,6 +21,16 @@ class HummingbirdCardAdmin(admin.ModelAdmin):
         "beak_right",
     )
     list_filter = ("hummingbird_group", "hummingbird_benefit", "beak_left", "beak_right")
-    search_fields = ("common_name", "scientific_name")
+    search_fields = ("code", "common_name", "scientific_name")
     list_select_related = ("hummingbird_group", "hummingbird_benefit")
     ordering = ("common_name",)
+    fields = (
+        "code", "common_name", "scientific_name",
+        "hummingbird_group", "hummingbird_benefit", "beak_left", "beak_right",
+    )
+
+    def get_readonly_fields(self, request, obj=None):
+        fields = super().get_readonly_fields(request, obj)
+        if obj is not None:
+            return (*fields, "code")
+        return fields

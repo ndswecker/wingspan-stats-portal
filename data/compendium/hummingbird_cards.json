@@ -1,0 +1,362 @@
+[
+    {
+        "code": "amethyst-woodstar",
+        "common_name": "Amethyst Woodstar",
+        "scientific_name": "Calliphlox amethystina",
+        "hummingbird_group": "bees_and_mountaingems",
+        "hummingbird_benefit": "nectar",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "bee-hummingbird",
+        "common_name": "Bee Hummingbird",
+        "scientific_name": "Mellisuga helenae",
+        "hummingbird_group": "bees_and_mountaingems",
+        "hummingbird_benefit": "egg",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "black-eared-fairy",
+        "common_name": "Black-Eared Fairy",
+        "scientific_name": "Heliothryx auritus",
+        "hummingbird_group": "mangoes",
+        "hummingbird_benefit": "nectar",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "black-throated-mango",
+        "common_name": "Black-Throated Mango",
+        "scientific_name": "Anthracothorax nigricollis",
+        "hummingbird_group": "mangoes",
+        "hummingbird_benefit": "card",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "blue-tufted-starthroat",
+        "common_name": "Blue-Tufted Starthroat",
+        "scientific_name": "Heliomaster furcifer",
+        "hummingbird_group": "bees_and_mountaingems",
+        "hummingbird_benefit": "advance",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "cinnamon-hummingbird",
+        "common_name": "Cinnamon Hummingbird",
+        "scientific_name": "Amazilia rutila",
+        "hummingbird_group": "emeralds",
+        "hummingbird_benefit": "row",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "crimson-topaz",
+        "common_name": "Crimson Topaz",
+        "scientific_name": "Topaza pella",
+        "hummingbird_group": "topazes_jacobins_and_hermits",
+        "hummingbird_benefit": "egg",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "crowned-woodnymph",
+        "common_name": "Crowned Woodnymph",
+        "scientific_name": "Thalurania colombica",
+        "hummingbird_group": "emeralds",
+        "hummingbird_benefit": "card",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "fiery-throated-hummingbird",
+        "common_name": "Fiery-Throated Hummingbird",
+        "scientific_name": "Panterpe insignis",
+        "hummingbird_group": "bees_and_mountaingems",
+        "hummingbird_benefit": "row",
+        "beak_left": false,
+        "beak_right": true
+    },
+    {
+        "code": "gilded-hummingbird",
+        "common_name": "Gilded Hummingbird",
+        "scientific_name": "Hylocharis chrysura",
+        "hummingbird_group": "emeralds",
+        "hummingbird_benefit": "egg",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "horned-sungem",
+        "common_name": "Horned Sungem",
+        "scientific_name": "Heliactin bilophus",
+        "hummingbird_group": "mangoes",
+        "hummingbird_benefit": "advance",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "hyacinth-visorbearer",
+        "common_name": "Hyacinth Visorbearer",
+        "scientific_name": "Augastes scutatus",
+        "hummingbird_group": "mangoes",
+        "hummingbird_benefit": "nectar",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "jamaican-mango",
+        "common_name": "Jamaican Mango",
+        "scientific_name": "Anthracothorax mango",
+        "hummingbird_group": "mangoes",
+        "hummingbird_benefit": "row",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "long-billed-hermit",
+        "common_name": "Long-Billed Hermit",
+        "scientific_name": "Phaethornis longirostris",
+        "hummingbird_group": "topazes_jacobins_and_hermits",
+        "hummingbird_benefit": "advance",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "long-tailed-sylph",
+        "common_name": "Long-Tailed Sylph",
+        "scientific_name": "Aglaiocercus kingii",
+        "hummingbird_group": "brilliants_and_coquettes",
+        "hummingbird_benefit": "row",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "marvelous-spatuletail",
+        "common_name": "Marvelous Spatuletail",
+        "scientific_name": "Loddigesia mirabilis",
+        "hummingbird_group": "brilliants_and_coquettes",
+        "hummingbird_benefit": "nectar",
+        "beak_left": false,
+        "beak_right": true
+    },
+    {
+        "code": "minute-hermit",
+        "common_name": "Minute Hermit",
+        "scientific_name": "Phaethornis idaliae",
+        "hummingbird_group": "topazes_jacobins_and_hermits",
+        "hummingbird_benefit": "egg",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "oasis-hummingbird",
+        "common_name": "Oasis Hummingbird",
+        "scientific_name": "Rhodopis vesper",
+        "hummingbird_group": "bees_and_mountaingems",
+        "hummingbird_benefit": "nectar",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "purple-crowned-plovercrest",
+        "common_name": "Purple-Crowned Plovercrest",
+        "scientific_name": "Stephanoxis loddigesii",
+        "hummingbird_group": "emeralds",
+        "hummingbird_benefit": "advance",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "purple-throated-carib",
+        "common_name": "Purple-Throated Carib",
+        "scientific_name": "Eulampis jugularis",
+        "hummingbird_group": "mangoes",
+        "hummingbird_benefit": "advance",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "red-tailed-comet",
+        "common_name": "Red-Tailed Comet",
+        "scientific_name": "Sappho sparganurus",
+        "hummingbird_group": "brilliants_and_coquettes",
+        "hummingbird_benefit": "advance",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "ruby-topaz-hummingbird",
+        "common_name": "Ruby-Topaz Hummingbird",
+        "scientific_name": "Chrysolampis mosquitus",
+        "hummingbird_group": "mangoes",
+        "hummingbird_benefit": "card",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "rufous-breasted-hermit",
+        "common_name": "Rufous-Breasted Hermit",
+        "scientific_name": "Glaucis hirsutus",
+        "hummingbird_group": "topazes_jacobins_and_hermits",
+        "hummingbird_benefit": "nectar",
+        "beak_left": false,
+        "beak_right": true
+    },
+    {
+        "code": "rufous-crested-coquette",
+        "common_name": "Rufous-Crested Coquette",
+        "scientific_name": "Lophornis delattrei",
+        "hummingbird_group": "brilliants_and_coquettes",
+        "hummingbird_benefit": "card",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "rufous-tailed-hummingbird",
+        "common_name": "Rufous-Tailed Hummingbird",
+        "scientific_name": "Amazilia tzacatl",
+        "hummingbird_group": "emeralds",
+        "hummingbird_benefit": "advance",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "saw-billed-hermit",
+        "common_name": "Saw-Billed Hermit",
+        "scientific_name": "Ramphodon naevius",
+        "hummingbird_group": "topazes_jacobins_and_hermits",
+        "hummingbird_benefit": "nectar",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "shining-sunbeam",
+        "common_name": "Shining Sunbeam",
+        "scientific_name": "Aglaeactis cupripennis",
+        "hummingbird_group": "brilliants_and_coquettes",
+        "hummingbird_benefit": "egg",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "short-tailed-woodstar",
+        "common_name": "Short-Tailed Woodstar",
+        "scientific_name": "Myrmia micrura",
+        "hummingbird_group": "bees_and_mountaingems",
+        "hummingbird_benefit": "egg",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "snowcap",
+        "common_name": "Snowcap",
+        "scientific_name": "Microchera albocoronata",
+        "hummingbird_group": "emeralds",
+        "hummingbird_benefit": "card",
+        "beak_left": false,
+        "beak_right": true
+    },
+    {
+        "code": "sparkling-violetear",
+        "common_name": "Sparkling Violetear",
+        "scientific_name": "Colibri coruscans",
+        "hummingbird_group": "mangoes",
+        "hummingbird_benefit": "egg",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "speckled-hummingbird",
+        "common_name": "Speckled Hummingbird",
+        "scientific_name": "Adelomyia melanogenys",
+        "hummingbird_group": "brilliants_and_coquettes",
+        "hummingbird_benefit": "advance",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "stripe-breasted-starthroat",
+        "common_name": "Stripe-Breasted Starthroat",
+        "scientific_name": "Heliomaster squamosus",
+        "hummingbird_group": "bees_and_mountaingems",
+        "hummingbird_benefit": "advance",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "stripe-throated-hermit",
+        "common_name": "Stripe-Throated Hermit",
+        "scientific_name": "Phaethornis striigularis",
+        "hummingbird_group": "topazes_jacobins_and_hermits",
+        "hummingbird_benefit": "card",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "swallow-tailed-hummingbird",
+        "common_name": "Swallow-Tailed Hummingbird",
+        "scientific_name": "Eupetomena macroura",
+        "hummingbird_group": "emeralds",
+        "hummingbird_benefit": "egg",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "sword-billed-hummingbird",
+        "common_name": "Sword-Billed Hummingbird",
+        "scientific_name": "Ensifera ensifera",
+        "hummingbird_group": "brilliants_and_coquettes",
+        "hummingbird_benefit": "card",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "violet-sabrewing",
+        "common_name": "Violet Sabrewing",
+        "scientific_name": "Campylopterus hemileucurus",
+        "hummingbird_group": "emeralds",
+        "hummingbird_benefit": "nectar",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "white-bellied-woodstar",
+        "common_name": "White-Bellied Woodstar",
+        "scientific_name": "Chaetocercus mulsant",
+        "hummingbird_group": "bees_and_mountaingems",
+        "hummingbird_benefit": "card",
+        "beak_left": false,
+        "beak_right": true
+    },
+    {
+        "code": "white-booted-racket-tail",
+        "common_name": "White-Booted Racket-Tail",
+        "scientific_name": "Ocreatus underwoodii",
+        "hummingbird_group": "brilliants_and_coquettes",
+        "hummingbird_benefit": "nectar",
+        "beak_left": true,
+        "beak_right": false
+    },
+    {
+        "code": "white-necked-jacobin",
+        "common_name": "White-Necked Jacobin",
+        "scientific_name": "Florisuga mellivora",
+        "hummingbird_group": "topazes_jacobins_and_hermits",
+        "hummingbird_benefit": "row",
+        "beak_left": false,
+        "beak_right": true
+    },
+    {
+        "code": "white-tipped-sicklebill",
+        "common_name": "White-Tipped Sicklebill",
+        "scientific_name": "Eutoxeres aquila",
+        "hummingbird_group": "topazes_jacobins_and_hermits",
+        "hummingbird_benefit": "advance",
+        "beak_left": true,
+        "beak_right": false
+    }
+]

@@ -1,0 +1,542 @@
+[
+    {
+        "code": "anatomist",
+        "name": "Anatomist",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds with body parts in their names",
+        "scoring_text": "2 to 3 birds: 3; 4+ birds: 6/7",
+        "explanatory_text": "Body parts include back, beak, belly, bill, breast, brow, cap, chin, collar, crest, crown, ear, eye, face, foot, head, leg, mouth, nape, neck, rump, shoulder, tail, throat, toe, vent, wattle, wing"
+    },
+    {
+        "code": "apiarist",
+        "name": "Apiarist",
+        "card_set": "americas",
+        "is_automa": false,
+        "condition": "Point value of your [bee] token",
+        "scoring_text": "3 to 4 points: 3; 6 to 8 points: 4; 10 points: 6",
+        "explanatory_text": null
+    },
+    {
+        "code": "autwitcher",
+        "name": "Autwitcher",
+        "card_set": "european",
+        "is_automa": true,
+        "condition": "Birds that are worth 3 or 4 points",
+        "scoring_text": "Birds that are worth 3 or 4 points",
+        "explanatory_text": "The automa keeps up to 2 of them (higher value first)."
+    },
+    {
+        "code": "avian-theriogenologist",
+        "name": "Avian Theriogenologist",
+        "card_set": "asia",
+        "is_automa": false,
+        "condition": "Birds with completely full nests",
+        "scoring_text": "5 to 6 birds: 4; 7+ birds: 7",
+        "explanatory_text": "Birds with no egg capacity do not count toward this card."
+    },
+    {
+        "code": "avid-asian-avian-admirer",
+        "name": "Avid Asian Avian Admirer",
+        "card_set": "asia",
+        "is_automa": true,
+        "condition": "Eaglet: 2 or 3 points\nEagle: 3 or 4 points\nEagle-Eyed Eagle: 4 or 5 points",
+        "scoring_text": "Eaglet: 2 or 3 points\nEagle: 3 or 4 points\nEagle-Eyed Eagle: 4 or 5 points",
+        "explanatory_text": "The Automa keeps up to 2 of them (lower value first)."
+    },
+    {
+        "code": "backyard-birder",
+        "name": "Backyard Birder",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds worth less than 4 points",
+        "scoring_text": "5 to 6 birds: 3; 7+ birds: 6",
+        "explanatory_text": null
+    },
+    {
+        "code": "behaviorist",
+        "name": "Behaviorist",
+        "card_set": "european",
+        "is_automa": false,
+        "condition": "For each column that contains birds with 3 different power colors:",
+        "scoring_text": "3 per column",
+        "explanatory_text": "Birds with no power count as white."
+    },
+    {
+        "code": "bird-bander",
+        "name": "Bird Bander",
+        "card_set": "european",
+        "is_automa": false,
+        "condition": "Birds that can live in multiple habitats",
+        "scoring_text": "4 to 5 birds: 4; 6+ birds: 7",
+        "explanatory_text": null
+    },
+    {
+        "code": "bird-counter",
+        "name": "Bird Counter",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds with a [flocking] power",
+        "scoring_text": "2 per bird",
+        "explanatory_text": null
+    },
+    {
+        "code": "bird-feeder",
+        "name": "Bird Feeder",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that eat [seed]",
+        "scoring_text": "5 to 7 birds: 3; 8+ birds: 7",
+        "explanatory_text": "Any bird with a [seed] symbol. The bird may also eat other kinds of food."
+    },
+    {
+        "code": "breeding-manager",
+        "name": "Breeding Manager",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that have at least 4 eggs laid on them",
+        "scoring_text": "1 per bird",
+        "explanatory_text": null
+    },
+    {
+        "code": "brilliant-specialist",
+        "name": "Brilliant Specialist",
+        "card_set": "americas",
+        "is_automa": false,
+        "condition": "Point value of your [brilliant] token",
+        "scoring_text": "Point value of your [brilliant] token",
+        "explanatory_text": null
+    },
+    {
+        "code": "cartographer",
+        "name": "Cartographer",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds with geography terms in their names",
+        "scoring_text": "2 to 3 birds: 3; 4+ birds: 7",
+        "explanatory_text": "Terms include America, Asia, Atlantic, Australasia, Australia, Baltimore, California, Canada, Carolina, Chihuahua, Corsica, desert, East, Eurasia, Europe, forest, Himalaya, Inca, India, island, jungle, mallee, marsh, Mississippi, moor, mountain, New Holland, North, Orient, Pacific, Philippine, plains, prairie, sandhill, Savannah, scrub, sea, South, Sri Lanka, West"
+    },
+    {
+        "code": "charm-champion",
+        "name": "Charm Champion",
+        "card_set": "americas",
+        "is_automa": true,
+        "condition": "Birds with “Hummingbird” in their power or name",
+        "scoring_text": "Birds with “Hummingbird” in their power or name",
+        "explanatory_text": "The Automa keeps the higher valued one. Then, Automa advances the highest token on her hummingbird track, once. If more than one are highest, move the rightmost of those. If none have “hummingbird,” instead:\nEaglet: 3, 4, or 5 points\nEagle: 4, 5, or 6 points\nEagle-Eyed Eagle: 5, 6, or 7 points\nThe automa keeps the highest value one."
+    },
+    {
+        "code": "citizen-scientist",
+        "name": "Citizen Scientist",
+        "card_set": "european",
+        "is_automa": false,
+        "condition": "Birds with tucked cards",
+        "scoring_text": "4 to 6 birds: 3; 7+ birds: 6",
+        "explanatory_text": null
+    },
+    {
+        "code": "diet-specialist",
+        "name": "Diet Specialist",
+        "card_set": "european",
+        "is_automa": false,
+        "condition": "Birds with a food cost of 3 food",
+        "scoring_text": "2 to 3 birds: 3; 4+ birds: 6",
+        "explanatory_text": null
+    },
+    {
+        "code": "ecolodge-owner",
+        "name": "Ecolodge Owner",
+        "card_set": "americas",
+        "is_automa": false,
+        "condition": "Score more if your hummingbird tokens are close in value. Compare the points values of your highest and lowest tokens. If the difference is:",
+        "scoring_text": "0 to 2 points: 6; 3 points: 3; 4+ points: 0",
+        "explanatory_text": null
+    },
+    {
+        "code": "ecologist",
+        "name": "Ecologist",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds in your habitat with the fewest birds.",
+        "scoring_text": "2 per bird",
+        "explanatory_text": "Ties count: If you have 3 birds in each habitat, your habitat with the fewest birds has 3 birds."
+    },
+    {
+        "code": "emerald-specialist",
+        "name": "Emerald Specialist",
+        "card_set": "americas",
+        "is_automa": false,
+        "condition": "Point value of your [emerald] token",
+        "scoring_text": "Point value of your [emerald] token",
+        "explanatory_text": null
+    },
+    {
+        "code": "enclosure-builder",
+        "name": "Enclosure Builder",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds with [ground] nests",
+        "scoring_text": "4 to 5 birds: 4; 6+ birds: 7",
+        "explanatory_text": "Birds must have a [ground] or [star] nest symbol."
+    },
+    {
+        "code": "endangered-species-protector",
+        "name": "Endangered Species Protector",
+        "card_set": "asia",
+        "is_automa": false,
+        "condition": "Birds that allow you to score or draw more bonus cards",
+        "scoring_text": "3 each",
+        "explanatory_text": null
+    },
+    {
+        "code": "ethologist",
+        "name": "Ethologist",
+        "card_set": "european",
+        "is_automa": false,
+        "condition": "In any one habitat:",
+        "scoring_text": "2 per power color",
+        "explanatory_text": "Birds with no power count as white."
+    },
+    {
+        "code": "falconer",
+        "name": "Falconer",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds with a [predator] power",
+        "scoring_text": "2 per bird",
+        "explanatory_text": null
+    },
+    {
+        "code": "fishery-manager",
+        "name": "Fishery Manager",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that eat [fish]",
+        "scoring_text": "2 to 3 birds: 3; 4+ birds: 8",
+        "explanatory_text": "Any bird with a [fish] symbol. The bird may also eat other kinds of food."
+    },
+    {
+        "code": "food-web-expert",
+        "name": "Food Web Expert",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that eat only [invertebrate]",
+        "scoring_text": "2 per bird",
+        "explanatory_text": "Any bird that has only [invertebrate] and no other food symbols."
+    },
+    {
+        "code": "forest-data-analyst",
+        "name": "Forest Data Analyst",
+        "card_set": "oceania",
+        "is_automa": false,
+        "condition": "Consecutive birds in [forest] with ascending or descending wingspans",
+        "scoring_text": "3 consecutive birds: 3; 4 consecutive birds: 5; 5 consecutive birds: 8",
+        "explanatory_text": null
+    },
+    {
+        "code": "forest-population-monitor",
+        "name": "Forest Population Monitor",
+        "card_set": "asia",
+        "is_automa": false,
+        "condition": "Different nest types in [forest]",
+        "scoring_text": "2 to 3 types: 3; 4 types: 5; 5 types: 8",
+        "explanatory_text": "You may count each [star] nest as any other type or as a fifth type."
+    },
+    {
+        "code": "forest-ranger",
+        "name": "Forest Ranger",
+        "card_set": "asia",
+        "is_automa": false,
+        "condition": "Consecutive birds in [forest] with ascending or descending scores",
+        "scoring_text": "3 consecutive birds: 3; 4 consecutive birds: 5; 5 consecutive birds: 8",
+        "explanatory_text": "Each bird’s score must be higher than the last. You can go right to left or left to right."
+    },
+    {
+        "code": "forester",
+        "name": "Forester",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that can only live in [forest]",
+        "scoring_text": "3 to 4 birds: 4; 5 birds: 8",
+        "explanatory_text": null
+    },
+    {
+        "code": "grassland-data-analyst",
+        "name": "Grassland Data Analyst",
+        "card_set": "oceania",
+        "is_automa": false,
+        "condition": "Consecutive birds in [grassland] with ascending or descending wingspans",
+        "scoring_text": "3 consecutive birds: 3; 4 consecutive birds: 5; 5 consecutive birds: 8",
+        "explanatory_text": null
+    },
+    {
+        "code": "grassland-population-monitor",
+        "name": "Grassland Population Monitor",
+        "card_set": "asia",
+        "is_automa": false,
+        "condition": "Different nest types in [grassland]",
+        "scoring_text": "2 to 3 types: 3; 4 types: 5; 5 types: 8",
+        "explanatory_text": "You may count each [star] nest as any other type or as a fifth type."
+    },
+    {
+        "code": "grassland-ranger",
+        "name": "Grassland Ranger",
+        "card_set": "asia",
+        "is_automa": false,
+        "condition": "Consecutive birds in [grassland] with ascending or descending scores",
+        "scoring_text": "3 consecutive birds: 3; 4 consecutive birds: 5; 5 consecutive birds: 8",
+        "explanatory_text": "Each bird’s score must be higher than the last. You can go right to left or left to right."
+    },
+    {
+        "code": "historian",
+        "name": "Historian",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds named after a person",
+        "scoring_text": "2 per bird",
+        "explanatory_text": "Any bird with an ’s in its name."
+    },
+    {
+        "code": "hummingbird-counter",
+        "name": "Hummingbird Counter",
+        "card_set": "americas",
+        "is_automa": false,
+        "condition": "[hummingbird] spaces that you reached on your hummingbird track",
+        "scoring_text": "1 each",
+        "explanatory_text": null
+    },
+    {
+        "code": "hummingbird-gardener",
+        "name": "Hummingbird Gardener",
+        "card_set": "americas",
+        "is_automa": false,
+        "condition": "Hummingbird tokens worth at least 4 points",
+        "scoring_text": "2 each",
+        "explanatory_text": null
+    },
+    {
+        "code": "large-bird-specialist",
+        "name": "Large Bird Specialist",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds with wingspans over 65 cm",
+        "scoring_text": "4 to 5 birds: 3; 6+ birds: 6",
+        "explanatory_text": null
+    },
+    {
+        "code": "mango-specialist",
+        "name": "Mango Specialist",
+        "card_set": "americas",
+        "is_automa": false,
+        "condition": "Point value of your [mango] token",
+        "scoring_text": "Point value of your [mango] token",
+        "explanatory_text": null
+    },
+    {
+        "code": "mechanical-engineer",
+        "name": "Mechanical Engineer",
+        "card_set": "oceania",
+        "is_automa": false,
+        "condition": "Sets of the 4 nest types / 1 set = [bowl] [cavity] [ground] [platform]",
+        "scoring_text": "One set: 3; Two sets: 8",
+        "explanatory_text": "Each star nest can be treated as any 1 nest type. No card can be part of more than 1 set."
+    },
+    {
+        "code": "nest-box-builder",
+        "name": "Nest Box Builder",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds with [cavity] nests",
+        "scoring_text": "4 to 5 birds: 4; 6+ birds: 7",
+        "explanatory_text": "Birds must have a [cavity] or [star] nest symbol."
+    },
+    {
+        "code": "omnivore-expert",
+        "name": "Omnivore Expert",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that eat [wild]",
+        "scoring_text": "2 per bird",
+        "explanatory_text": "Any bird that specifically has a [wild] symbol as part of its food cost."
+    },
+    {
+        "code": "oologist",
+        "name": "Oologist",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that have at least 1 egg laid on them",
+        "scoring_text": "7 to 8 birds: 3; 9+ birds: 6",
+        "explanatory_text": null
+    },
+    {
+        "code": "passerine-specialist",
+        "name": "Passerine Specialist",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds with wingspans 30 cm or less",
+        "scoring_text": "4 to 5 birds: 3; 6+ birds: 6",
+        "explanatory_text": null
+    },
+    {
+        "code": "pellet-dissector",
+        "name": "Pellet Dissector",
+        "card_set": "asia",
+        "is_automa": false,
+        "condition": "[fish] and [rodent] tokens cached on your birds",
+        "scoring_text": "2 to 3 cached: 3; 4+ cached: 6",
+        "explanatory_text": null
+    },
+    {
+        "code": "photographer",
+        "name": "Photographer",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds with colors in their names",
+        "scoring_text": "4 to 5 birds: 3; 6+ birds: 6",
+        "explanatory_text": "Colors include ash, azure, bay, black, blue, bronze, brown, cerulean, chestnut, coal, crimson, emerald, ferruginous, fire, gold, gray, green, indigo, lazuli, olive, orange, pink, plumbeous, purple, red, rose, ruby, ruddy, rufous, silver, snow, sulphur, tawny, teal, verditer, violet, white, yellow"
+    },
+    {
+        "code": "platform-builder",
+        "name": "Platform Builder",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds with [platform] nests",
+        "scoring_text": "4 to 5 birds: 4; 6+ birds: 7",
+        "explanatory_text": "Birds must have a [platform] or [star] nest symbol."
+    },
+    {
+        "code": "prairie-manager",
+        "name": "Prairie Manager",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that can only live in [grassland]",
+        "scoring_text": "2 to 3 birds: 3; 4+ birds: 8",
+        "explanatory_text": null
+    },
+    {
+        "code": "rare-species-lister",
+        "name": "Rare Species Lister",
+        "card_set": "asia",
+        "is_automa": true,
+        "condition": "Eaglet: 4, 5, or 6 points\nEagle: 5, 6, or 7 points\nEagle-Eyed Eagle: 6, 7, or 8 points",
+        "scoring_text": "Eaglet: 4, 5, or 6 points\nEagle: 5, 6, or 7 points\nEagle-Eyed Eagle: 6, 7, or 8 points",
+        "explanatory_text": "The Automa keeps the lowest valued one."
+    },
+    {
+        "code": "raspb-life-fellow",
+        "name": "RASPB Life Fellow",
+        "card_set": "european",
+        "is_automa": true,
+        "condition": "Birds that are worth 5, 6, or 7 points",
+        "scoring_text": "Birds that are worth 5, 6, or 7 points",
+        "explanatory_text": "The automa keeps the highest valued one."
+    },
+    {
+        "code": "rodentologist",
+        "name": "Rodentologist",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that eat [rodent]",
+        "scoring_text": "2 per bird",
+        "explanatory_text": "Any bird with a [rodent] symbol. The bird may also eat other kinds of food."
+    },
+    {
+        "code": "site-selection-expert",
+        "name": "Site Selection Expert",
+        "card_set": "oceania",
+        "is_automa": false,
+        "condition": "Columns with a matching pair or trio of nests",
+        "scoring_text": "2 of the same nest in a column: 1; 3 of the same nest in a column: 3",
+        "explanatory_text": "Different columns may (but need not) score using different nest types. Star nests are wild, but each counts only once."
+    },
+    {
+        "code": "small-clutch-specialist",
+        "name": "Small Clutch Specialist",
+        "card_set": "asia",
+        "is_automa": false,
+        "condition": "Birds with an egg limit of 2 or less",
+        "scoring_text": "5 to 7 birds: 3; 8+ birds: 7",
+        "explanatory_text": "You may include birds with no nest capacity."
+    },
+    {
+        "code": "topaz-specialist",
+        "name": "Topaz Specialist",
+        "card_set": "americas",
+        "is_automa": false,
+        "condition": "Point value of your [topaz] token",
+        "scoring_text": "Point value of your [topaz] token",
+        "explanatory_text": null
+    },
+    {
+        "code": "visionary-leader",
+        "name": "Visionary Leader",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Bird cards in hand at end of game",
+        "scoring_text": "5 to 7 birds: 4; 8+ birds: 7",
+        "explanatory_text": null
+    },
+    {
+        "code": "viticulturalist",
+        "name": "Viticulturalist",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that eat [fruit]",
+        "scoring_text": "2 to 3 birds: 3; 4+ birds: 7",
+        "explanatory_text": "Any bird with a [fruit] symbol. The bird may also eat other kinds of food."
+    },
+    {
+        "code": "wetland-data-analyst",
+        "name": "Wetland Data Analyst",
+        "card_set": "oceania",
+        "is_automa": false,
+        "condition": "Consecutive birds in [wetland] with ascending or descending wingspans",
+        "scoring_text": "3 consecutive birds: 3; 4 consecutive birds: 5; 5 consecutive birds: 8",
+        "explanatory_text": null
+    },
+    {
+        "code": "wetland-population-monitor",
+        "name": "Wetland Population Monitor",
+        "card_set": "asia",
+        "is_automa": false,
+        "condition": "Different nest types in [wetland]",
+        "scoring_text": "2 to 3 types: 3; 4 types: 5; 5 types: 8",
+        "explanatory_text": "You may count each [star] nest as any other type or as a fifth type."
+    },
+    {
+        "code": "wetland-ranger",
+        "name": "Wetland Ranger",
+        "card_set": "asia",
+        "is_automa": false,
+        "condition": "Consecutive birds in [wetland] with ascending or descending scores",
+        "scoring_text": "3 consecutive birds: 3; 4 consecutive birds: 5; 5 consecutive birds: 8",
+        "explanatory_text": "Each bird’s score must be higher than the last. You can go right to left or left to right."
+    },
+    {
+        "code": "wetland-scientist",
+        "name": "Wetland Scientist",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds that can only live in [wetland]",
+        "scoring_text": "3 to 4 birds: 3; 5 birds: 7",
+        "explanatory_text": null
+    },
+    {
+        "code": "wildlife-gardener",
+        "name": "Wildlife Gardener",
+        "card_set": "core",
+        "is_automa": false,
+        "condition": "Birds with [bowl] nests",
+        "scoring_text": "4 to 5 birds: 4; 6+ birds: 7",
+        "explanatory_text": "Birds must have a [bowl] or [star] nest symbol."
+    },
+    {
+        "code": "winter-feeder",
+        "name": "Winter Feeder",
+        "card_set": "asia",
+        "is_automa": false,
+        "condition": "Food remaining in your supply at end of game",
+        "scoring_text": "4 to 6 food: 4; 7+ food: 7",
+        "explanatory_text": null
+    }
+]
