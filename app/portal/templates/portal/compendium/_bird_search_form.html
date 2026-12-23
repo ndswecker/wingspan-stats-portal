@@ -1,0 +1,38 @@
+{% load static %}
+<form method="get" action="{% url 'portal:bird-search' %}" class="row g-2" role="search">
+    {{ search_form.bird }}
+    <div class="col-12 col-sm col-lg-6">
+        <label for="bird-search" class="visually-hidden">Bird common name</label>
+        <input
+            type="text"
+            id="bird-search"
+            class="form-control{% if search_form.bird.errors %} is-invalid{% endif %}"
+            placeholder="Enter a bird name"
+            autocomplete="off"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="bird-suggestions"
+            {% if search_form.bird.errors %}
+                aria-invalid="true"
+                aria-describedby="bird-search-errors"
+            {% endif %}
+        >
+        <ul id="bird-suggestions" class="list-group overflow-auto" style="max-height: 16rem;"
+            role="listbox" aria-label="Bird suggestions" hidden></ul>
+        <div id="bird-search-status" role="status"></div>
+        {% if search_form.bird.errors %}
+            <div id="bird-search-errors" class="invalid-feedback">
+                {% for error in search_form.bird.errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+    <div class="col-12 col-sm-auto d-grid">
+        <button type="submit" class="btn btn-primary align-self-start">Search</button>
+    </div>
+</form>
+
+{{ bird_options|json_script:"bird-options" }}
+<script type="module" src="{% static 'portal/js/bird_search.js' %}"></script>

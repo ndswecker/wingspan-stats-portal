@@ -1,0 +1,22 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Find a Bird | Wingspan Stats Portal{% endblock %}
+
+{% block content %}
+<nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="{% url 'portal:compendium-home' %}">Compendium</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">Find a Bird</li>
+    </ol>
+</nav>
+
+<h1>Find a Bird</h1>
+<p class="text-muted mb-4">
+    Type all or part of a bird’s common name. Select a suggestion, then press
+    Search to view the bird’s card and attributes.
+</p>
+
+{% include "portal/compendium/_bird_search_form.html" %}
+{% endblock %}

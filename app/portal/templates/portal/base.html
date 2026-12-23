@@ -32,54 +32,61 @@
 
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav ms-auto">
-                    {# Public navigation #}
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'portal:my-games' %}">My Games</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <button class="nav-link dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                Statistics
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'portal:player-overview' %}">Player Overview</a></li>
+                                <li><a class="dropdown-item" href="{% url 'portal:competitive_history' %}">Competitive History</a></li>
+                                <li><a class="dropdown-item" href="{% url 'portal:player-score-trends' %}">Score Trends</a></li>
+                            </ul>
+                        </li>
+                    {% endif %}
+
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'portal:home' %}">Home</a>
+                        <a class="nav-link" href="{% url 'portal:compendium-home' %}">Compendium</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'portal:about' %}">About</a>
                     </li>
 
                     {% if user.is_authenticated %}
-                        {# Player navigation #}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'portal:player-overview' %}">Players</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'portal:competitive_history' %}">Competitive History</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'portal:player-score-trends' %}">Trends</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'portal:friends' %}">Friends</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'portal:my-games' %}">My Games</a>
+                        <li class="nav-item dropdown">
+                            <button class="nav-link dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                Account
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{% url 'portal:account' %}">My Account</a></li>
+                                <li><a class="dropdown-item" href="{% url 'portal:friends' %}">Friends</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form method="post" action="{% url 'logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item">Logout</button>
+                                    </form>
+                                </li>
+                            </ul>
                         </li>
 
                         {% if user.is_staff %}
-                            {# Staff navigation #}
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'portal:research-home' %}">Research</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="/admin/">Admin</a>
+                            <li class="nav-item dropdown">
+                                <button class="nav-link dropdown-toggle" type="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                    Staff
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="{% url 'portal:research-home' %}">Research</a></li>
+                                    <li><a class="dropdown-item" href="/admin/">Administration</a></li>
+                                </ul>
                             </li>
                         {% endif %}
-
-                        {# Account actions #}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'portal:account' %}">Account</a>
-                        </li>
-                        <li class="nav-item">
-                            <form method="post" action="{% url 'logout' %}" class="d-inline">
-                                {% csrf_token %}
-                                <button type="submit" class="nav-link border-0 bg-transparent">
-                                    Logout
-                                </button>
-                            </form>
-                        </li>
                     {% else %}
                         {# Anonymous navigation #}
                         <li class="nav-item">

@@ -2,6 +2,12 @@
 
 from .home import home
 
+from .compendium import (
+    compendium_home,
+    bird_search,
+    bird_detail,
+)
+
 from .games import (
     GameCreateView,
     game_detail,

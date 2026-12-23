@@ -11,6 +11,21 @@ urlpatterns = [
         name="home",
     ),
     path(
+        "compendium/",
+        views.compendium_home,
+        name="compendium-home",
+    ),
+    path(
+        "compendium/birds/search/",
+        views.bird_search,
+        name="bird-search",
+    ),
+    path(
+        "compendium/birds/<slug:code>/",
+        views.bird_detail,
+        name="bird-detail",
+    ),
+    path(
         "games/competitive-history/", 
         views.competitive_history, 
         name="competitive_history",
