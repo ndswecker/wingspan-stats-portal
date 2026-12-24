@@ -1,0 +1,11 @@
+{% load static %}
+{% if icon.path %}
+    <img
+        class="compendium-icon"
+        src="{% static icon.path %}"
+        alt="{{ icon.label }}"
+        title="{{ icon.label }}"
+    >
+{% elif icon.label %}
+    <span class="compendium-icon-label">{{ icon.label }}</span>
+{% endif %}

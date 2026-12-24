@@ -1,0 +1,37 @@
+<div class="bird-attributes mx-auto">
+    <table class="table table-sm align-middle caption-top">
+        <caption class="h2 text-body">Bird Attributes</caption>
+        <tbody>
+            <tr class="table-light"><th colspan="2" scope="rowgroup">Identity</th></tr>
+            <tr><th scope="row">Common Name</th><td>{{ bird.common_name }}</td></tr>
+            <tr><th scope="row">Scientific Name</th><td><i>{{ bird.scientific_name }}</i></td></tr>
+            <tr><th scope="row">Card Set</th><td>{{ bird.card_set }}</td></tr>
+        </tbody>
+        <tbody>
+            <tr class="table-light"><th colspan="2" scope="rowgroup">Placement and Food</th></tr>
+            <tr><th scope="row">Habitats</th><td>{{ bird.habitats|join:", " }}</td></tr>
+            <tr><th scope="row">Food Cost</th><td>{{ bird.food_cost }}</td></tr>
+            <tr><th scope="row">Payment Options</th><td>{{ bird.payable_costs_display }}</td></tr>
+        </tbody>
+        <tbody>
+            <tr class="table-light"><th colspan="2" scope="rowgroup">Scoring and Nesting</th></tr>
+            <tr><th scope="row">Victory Points</th><td>{{ bird.victory_points }}</td></tr>
+            <tr><th scope="row">Nest Type</th><td>{{ bird.nest_type_display }}</td></tr>
+            <tr><th scope="row">Egg Capacity</th><td>{{ bird.egg_capacity }}</td></tr>
+        </tbody>
+        <tbody>
+            <tr class="table-light"><th colspan="2" scope="rowgroup">Physical Characteristics</th></tr>
+            <tr><th scope="row">Wingspan</th><td>{{ bird.wingspan_display }}</td></tr>
+            <tr><th scope="row">Beak Direction</th><td>{{ bird.beak_direction }}</td></tr>
+        </tbody>
+        <tbody>
+            <tr class="table-light"><th colspan="2" scope="rowgroup">Power Characteristics</th></tr>
+            <tr><th scope="row">Power Color</th><td>{{ bird.power_color }}</td></tr>
+            <tr><th scope="row">Activation Timing</th><td>{{ bird.activation_timing }}</td></tr>
+            <tr><th scope="row">Power Categories</th><td>{{ bird.power_categories|join:", "|default:"None" }}</td></tr>
+            <tr><th scope="row">Predator</th><td>{{ bird.is_predator|yesno:"Yes,No" }}</td></tr>
+            <tr><th scope="row">Flocking</th><td>{{ bird.is_flocking|yesno:"Yes,No" }}</td></tr>
+            <tr><th scope="row">Bonus Card Power</th><td>{{ bird.has_bonus_card_power|yesno:"Yes,No" }}</td></tr>
+        </tbody>
+    </table>
+</div>

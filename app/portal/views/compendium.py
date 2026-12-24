@@ -3,6 +3,7 @@ from django.shortcuts import redirect, render
 
 from ..forms import BirdSearchForm
 from ..models import BirdCard
+from ..presentation.compendium import build_bird_card_presentation
 from ..services.compendium.bird_lookup import get_bird_card, get_bird_search_options
 
 
@@ -35,6 +36,7 @@ def bird_detail(request, code):
 
     context = {
         "bird": bird,
+        "card": build_bird_card_presentation(bird),
         "search_form": BirdSearchForm(),
         "bird_options": get_bird_search_options(),
     }

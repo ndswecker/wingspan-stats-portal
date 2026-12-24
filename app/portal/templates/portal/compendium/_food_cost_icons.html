@@ -1,0 +1,15 @@
+{% for option in payment_options %}
+    <span class="bird-card-payment-option">
+        {% for icon in option.icons %}
+            {% include "portal/compendium/_icon.html" with icon=icon only %}
+            {% if not forloop.last %}
+                <span aria-hidden="true">+</span>
+                <span class="visually-hidden">and</span>
+            {% endif %}
+        {% endfor %}
+    </span>
+    {% if not forloop.last %}
+        <span aria-hidden="true">/</span>
+        <span class="visually-hidden">or</span>
+    {% endif %}
+{% endfor %}

@@ -1,0 +1,30 @@
+{% extends "portal/base.html" %}
+{% load static %}
+
+{% block title %}{{ bird.common_name }} | Compendium | Wingspan Stats Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'portal/css/compendium.css' %}">
+{% endblock %}
+
+{% block content %}
+<nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="{% url 'portal:compendium-home' %}">Compendium</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{% url 'portal:bird-search' %}">Find a Bird</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">{{ bird.common_name }}</li>
+    </ol>
+</nav>
+
+{% include "portal/compendium/_bird_search_form.html" %}
+
+<div class="my-4">
+    {% include "portal/compendium/_bird_card.html" with card=card bird=card.bird only %}
+</div>
+
+{% include "portal/compendium/_bird_attributes.html" with bird=bird only %}
+{% endblock %}

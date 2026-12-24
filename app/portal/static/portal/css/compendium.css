@@ -1,0 +1,114 @@
+.bird-card {
+    --card-rule: 1px solid #d4cbb8;
+    max-width: 28rem;
+    background: #faf8f1;
+    color: #30291f;
+    border: 1px solid #88765a;
+    overflow-wrap: anywhere;
+}
+
+.bird-card-header {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+}
+
+.bird-card-cost {
+    align-self: stretch;
+    display: grid;
+    align-content: center;
+    gap: 0.25rem;
+    text-align: center;
+    background: #eae6d9;
+    border-right: var(--card-rule);
+}
+
+.compendium-icon {
+    width: var(--icon-size, 1em);
+    height: var(--icon-size, 1em);
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.bird-card-habitats {
+    --icon-size: 4rem;
+}
+
+.bird-card-food,
+.bird-card-payment-option {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+}
+
+.bird-card-food {
+    --icon-size: 1.5rem;
+    font-weight: 600;
+}
+
+.bird-card-payment-option {
+    min-width: 0;
+}
+
+.bird-card-beak {
+    --icon-size: 1.75rem;
+}
+
+.bird-card-stats {
+    --icon-size: 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.bird-card-stats > div {
+    padding: 0.75rem;
+    border-top: var(--card-rule);
+}
+
+.bird-card-stats > div:nth-child(even) {
+    border-left: var(--card-rule);
+}
+
+.bird-card-stats dt {
+    color: #675b49;
+    font-size: 0.875rem;
+}
+
+.bird-card-stats dd {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.bird-card-power {
+    border-block: var(--card-rule);
+}
+
+.bird-card-power-white { background: #fff; }
+.bird-card-power-brown { background: #d99a5b; }
+.bird-card-power-pink { background: #eba8ad; }
+.bird-card-power-teal { background: #76c5bc; }
+.bird-card-power-yellow { background: #f4d568; }
+
+.bird-attributes {
+    max-width: 48rem;
+    overflow-wrap: anywhere;
+}
+
+.bird-attributes th[scope="row"] {
+    width: 40%;
+    font-weight: 500;
+}
+
+@media (max-width: 25rem) {
+    .bird-card-header {
+        grid-template-columns: 1fr;
+    }
+
+    .bird-card-cost {
+        order: 1;
+        border-right: 0;
+    }
+}

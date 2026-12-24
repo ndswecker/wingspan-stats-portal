@@ -1,0 +1,65 @@
+<article class="bird-card mx-auto rounded-3 shadow-sm overflow-hidden">
+    <header class="bird-card-header">
+        <div class="bird-card-cost small p-2">
+            <div class="bird-card-habitats">
+                <span class="visually-hidden">Habitats</span>
+                {% include "portal/compendium/_icon.html" with icon=card.habitat_icon only %}
+            </div>
+            <div class="bird-card-food">
+                <span class="visually-hidden">Payment options</span>
+                {% include "portal/compendium/_food_cost_icons.html" with payment_options=card.payment_options only %}
+            </div>
+        </div>
+        <div class="p-3 text-end">
+            <h1 class="h4 mb-1">{{ bird.common_name }}</h1>
+            <i>{{ bird.scientific_name }}</i>
+        </div>
+    </header>
+
+    <dl class="bird-card-stats text-center mb-0">
+        <div>
+            <dt>Victory Points</dt>
+            <dd>{{ bird.victory_points }}</dd>
+        </div>
+        <div>
+            <dt>Nest Type</dt>
+            <dd>
+                {% if card.nest_icon %}
+                    {% include "portal/compendium/_icon.html" with icon=card.nest_icon only %}
+                {% else %}
+                    {{ bird.nest_type_display }}
+                {% endif %}
+            </dd>
+        </div>
+        <div>
+            <dt>Egg Capacity</dt>
+            <dd>{{ bird.egg_capacity }}</dd>
+        </div>
+        <div>
+            <dt>Wingspan</dt>
+            <dd>{{ bird.wingspan_display }}</dd>
+        </div>
+    </dl>
+
+    <div class="bird-card-power bird-card-power-{{ bird.power_color|slugify }} p-3">
+        {% if bird.power_text %}
+            <h2 class="h6 text-uppercase fw-bold mb-1">{{ bird.activation_timing }}</h2>
+            <p class="mb-0">{{ bird.power_text }}</p>
+        {% else %}
+            <p class="mb-0 fw-semibold">No Power</p>
+        {% endif %}
+    </div>
+
+    <footer class="small p-3">
+        {% if bird.flavor_text %}
+            <p class="fst-italic mb-2">{{ bird.flavor_text }}</p>
+        {% endif %}
+        <div class="d-flex align-items-center justify-content-between gap-2">
+            <span class="bird-card-beak">
+                <span class="visually-hidden">Beak direction</span>
+                {% include "portal/compendium/_icon.html" with icon=card.beak_icon only %}
+            </span>
+            <span class="text-end fw-semibold">{{ bird.card_set }}</span>
+        </div>
+    </footer>
+</article>
