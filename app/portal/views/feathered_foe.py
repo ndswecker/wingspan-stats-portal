@@ -1,5 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
+from django.utils import timezone
 
 from ..forms import FeatheredFoeForm
 from ..services.feathered_foe import build_feathered_foe
@@ -31,7 +32,10 @@ def feathered_foe(request):
             winner_method=winner_method,
         )
 
+    today = timezone.localdate()
     context = {
+        "month_start": today.replace(day=1),
+        "today": today,
         "filter_form": filter_form,
         "feathered_foe": feathered_foe_result,
     }

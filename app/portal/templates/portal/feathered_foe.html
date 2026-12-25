@@ -1,4 +1,5 @@
 {% extends "portal/base.html" %}
+{% load static %}
 {% block title %}Feathered Foe | Wingspan Stats Portal{% endblock %}
 {% block content %}
 <div class="mb-4">
@@ -8,8 +9,8 @@
     </p>
 </div>
 
-<div class="alert alert-light border mb-4">
-    <strong>How winners are determined</strong>
+<details class="alert alert-light border mb-4">
+    <summary class="fw-semibold">How winners are determined</summary>
 
     <ul class="mb-2 mt-2">
         <li>
@@ -18,22 +19,26 @@
         </li>
         <li>
             <strong>Night:</strong>
-            The player with more game wins that night wins the night.
-            If game wins are tied, the player with the higher total score wins.
+            Games on the same date count as one night. The player with more game wins
+            wins the night. The higher total score that night breaks a tie.
         </li>
         <li>
-            <strong>Overall:</strong>
-            The player with more game wins across the selected period is the current winner.
-            If game wins are tied, the player with the higher total score wins.
+            <strong>Standard — Game Wins</strong>
+            awards the period to the player with more game wins.
+            The higher total score across the period breaks a tie.
+        </li>
+        <li>
+            <strong>Alternative — Night Wins</strong>
+            awards the period to the player with more night wins.
+            If night wins are tied, compare game wins across the period,
+            then total score across the period.
         </li>
     </ul>
 
     <p class="small text-muted mb-0">
         If both players remain tied after the applicable comparisons, the result is a tie.
     </p>
-</div>
-
-<div class="card mb-4">
+</details>
 
 <div class="card mb-4">
   <div class="card-body">
@@ -41,26 +46,41 @@
       {% if filter_form.non_field_errors %}
         <div class="alert alert-danger">{{ filter_form.non_field_errors }}</div>
       {% endif %}
-      <div class="row g-3 align-items-end">
-        <div class="col-12 col-md-6 col-lg-3">
+      <div class="row gx-2 gx-md-3 gy-3">
+        <div class="col-6 col-lg-3">
           <label for="{{ filter_form.primary_player.id_for_label }}" class="form-label">Primary Player</label>
           {{ filter_form.primary_player }}
           {% for error in filter_form.primary_player.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
         </div>
-        <div class="col-12 col-md-6 col-lg-3">
+        <div class="col-6 col-lg-3">
           <label for="{{ filter_form.secondary_player.id_for_label }}" class="form-label">Secondary Player</label>
           {{ filter_form.secondary_player }}
           {% for error in filter_form.secondary_player.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
         </div>
-        <div class="col-12 col-md-6 col-lg-2">
-          <label for="{{ filter_form.start_date.id_for_label }}" class="form-label">Start Date</label>
-          {{ filter_form.start_date }}
-          {% for error in filter_form.start_date.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-        </div>
-        <div class="col-12 col-md-6 col-lg-2">
-          <label for="{{ filter_form.end_date.id_for_label }}" class="form-label">End Date</label>
-          {{ filter_form.end_date }}
-          {% for error in filter_form.end_date.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+        <div class="col-12 col-lg-4 d-flex flex-column gap-2">
+          <div id="date-presets" class="order-lg-last" hidden>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-secondary col"
+                      data-start="{{ month_start|date:'Y-m-d' }}" data-end="{{ today|date:'Y-m-d' }}">
+                This Month
+              </button>
+              <button type="button" class="btn btn-outline-secondary col" data-start="" data-end="">
+                All Time
+              </button>
+            </div>
+          </div>
+          <div class="row gx-2 gx-md-3">
+            <div class="col-6">
+              <label for="{{ filter_form.start_date.id_for_label }}" class="form-label">Start Date</label>
+              {{ filter_form.start_date }}
+              {% for error in filter_form.start_date.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-6">
+              <label for="{{ filter_form.end_date.id_for_label }}" class="form-label">End Date</label>
+              {{ filter_form.end_date }}
+              {% for error in filter_form.end_date.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+            </div>
+          </div>
         </div>
 
         <div class="mt-3">
@@ -235,4 +255,8 @@
     </div>
   {% endif %}
 {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+  <script type="module" src="{% static 'portal/js/feathered_foe.js' %}"></script>
 {% endblock %}
