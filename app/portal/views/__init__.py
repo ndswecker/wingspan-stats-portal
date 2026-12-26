@@ -4,6 +4,7 @@ from .home import home
 
 from .compendium import (
     compendium_home,
+    compendium_rules,
     bird_search,
     bird_detail,
 )

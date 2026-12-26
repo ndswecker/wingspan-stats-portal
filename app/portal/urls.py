@@ -16,6 +16,11 @@ urlpatterns = [
         name="compendium-home",
     ),
     path(
+        "compendium/rules/<slug:edition>/",
+        views.compendium_rules,
+        name="compendium-rules",
+    ),
+    path(
         "compendium/birds/search/",
         views.bird_search,
         name="bird-search",

@@ -23,3 +23,6 @@ app/staticfiles/
 # Database backups
 backups/*
 !backups/.gitkeep
+
+# Local rulebook PDFs
+/docs/rules/*.pdf

@@ -1,0 +1,58 @@
+<nav class="card shadow-sm" aria-label="Rulebook contents">
+    <div class="card-header d-lg-none">
+        <button type="button" class="btn w-100 d-flex justify-content-between"
+                data-bs-toggle="collapse" data-bs-target="#rules-contents"
+                aria-expanded="false" aria-controls="rules-contents">
+            <span class="fw-semibold">{{ edition_name }} · Contents</span>
+            <span aria-hidden="true">☰</span>
+        </button>
+    </div>
+    <div id="rules-contents" class="collapse d-lg-block">
+        <div class="card-body p-2">
+            <div class="border-bottom pb-2 mb-2">
+                <button type="button" class="rules-toggle rules-edition-toggle rounded w-100 p-0"
+                        data-bs-toggle="collapse" data-bs-target="#rules-editions"
+                        aria-expanded="false" aria-controls="rules-editions">
+                    <span class="d-flex flex-wrap justify-content-between gap-1 w-100 pe-2">
+                        <span class="fw-semibold">Edition</span>
+                        <span class="text-body-secondary">{{ edition_name }}</span>
+                    </span>
+                </button>
+                <div id="rules-editions" class="collapse">
+                    <div class="nav nav-pills flex-column rules-children">
+                        {% for slug, label in editions.items %}
+                            <a href="{% url 'portal:compendium-rules' edition=slug %}"
+                               class="nav-link{% if slug == edition %} active{% endif %}"
+                               {% if slug == edition %}aria-current="page"{% endif %}>{{ label }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <h2 class="h5 d-none d-lg-block p-2">Contents</h2>
+            <ul class="nav flex-column">
+                {% for section in sections %}
+                    <li class="nav-item">
+                        <div class="rules-section rounded">
+                            {% if section.children %}
+                                <button type="button" class="rules-toggle rounded"
+                                        aria-label="Toggle subsections for {{ section.name }}"
+                                        data-bs-toggle="collapse" data-bs-target="#rules-group-{{ section.id }}"
+                                        aria-expanded="false" aria-controls="rules-group-{{ section.id }}"></button>
+                            {% endif %}
+                            <a class="nav-link fw-semibold ps-0 pe-2" href="#{{ section.id }}">
+                                {{ section.name }}
+                            </a>
+                        </div>
+                        {% if section.children %}
+                            <ul class="collapse list-unstyled rules-children border-start small" id="rules-group-{{ section.id }}">
+                                {% for child in section.children %}
+                                    <li><a class="nav-link" href="#{{ child.id }}">{{ child.name }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</nav>
