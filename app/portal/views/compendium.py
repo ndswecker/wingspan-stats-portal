@@ -5,11 +5,35 @@ from ..forms import BirdSearchForm
 from ..models import BirdCard
 from ..presentation.compendium import build_bird_card_presentation
 from ..services.compendium.bird_lookup import get_bird_card, get_bird_search_options
+from ..services.compendium.rules import RULE_EDITIONS, render_rulebook
 
 
 def compendium_home(request):
     """Display the public Compendium landing page."""
     return render(request, "portal/compendium/home.html")
+
+
+def compendium_rules(request, edition, mode=None):
+    """Display one complete public rulebook."""
+    if mode == "standard" and edition in RULE_EDITIONS:
+        return redirect("portal:compendium-rules", edition=edition)
+
+    mode = mode or "standard"
+    rulebook = render_rulebook(edition, mode)
+    if rulebook is None:
+        raise Http404("Rulebook not found.")
+
+    edition_name = edition.title()
+    if len(RULE_EDITIONS[edition]) > 1:
+        edition_name += f" · {mode.title()}"
+    context = {
+        "rulebook": rulebook,
+        "editions": RULE_EDITIONS,
+        "edition": edition,
+        "mode": mode,
+        "edition_name": edition_name,
+    }
+    return render(request, "portal/compendium/rules.html", context)
 
 
 def bird_search(request):
