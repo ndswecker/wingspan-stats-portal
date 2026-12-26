@@ -14,13 +14,13 @@ This multiplayer edition combines the base game, European Expansion and Oceania 
 
 ### At the table
 
-1. Shuffle the 95 Oceania birds and 81 European birds into the base bird deck. Deal three birds face up in the tray. Leave the deck beside it.
-2. Add Europe’s extra food tokens, Oceania’s 69 nectar tokens and 15 eggs from each expansion to the shared supplies. Egg colors are interchangeable. Replace the five original food dice with the five Oceania dice and roll them into the birdfeeder.
-3. Place the Oceania round reference tile beside the goal board. Choose a side of the goal board. **Green** rewards players for having the most of something. **Blue** gives each player points for their own total, up to five per round. Green is recommended because some European goals fit the blue scale poorly. Keep the same side throughout the game.
-4. Mix the four Oceania and five European double-sided tiles with the original goals. Place one random goal tile on each of the four round spaces. Leave the goals visible so everyone can plan ahead.
-5. Shuffle the five Oceania and five European multiplayer bonus cards together with the original bonuses. Set aside the two Automa-only bonuses and solo scoring cards.
+1. **Birds.** Combine your chosen bird decks and shuffle. Deal three birds face up in the tray and place the deck beside it.
+2. **Food and eggs.** Put the food tokens, including nectar, and eggs within everyone’s reach. Egg colors are interchangeable. Replace the original dice with the five Oceania dice and roll them into the birdfeeder.
+3. **Goal board.** Place the Oceania round reference tile beside the goal board. Choose a side of the goal board. **Green** rewards players for having the most of something. **Blue** gives each player points for their own total, up to five per round. If you use European goals, green is recommended because some fit the blue scale poorly. Keep the same side throughout the game.
+4. **Round goals.** Shuffle the goal tiles you are using. Place one random tile on each of the four round spaces. Leave the goals visible so everyone can plan ahead.
+5. **Bonus cards.** Set aside any solo-only cards. Shuffle the multiplayer bonus cards into a separate deck.
 
-**Optional balance adjustment.** Common Raven and Chihuahuan Raven can gain nectar through their any-food powers. If your group finds them too strong, remove both before shuffling.
+**Optional balance adjustment.** [Common Raven] and [Chihuahuan Raven] can gain nectar through their any-food powers. If your group finds them too strong, remove both before shuffling.
 
 ### Your starting hand
 
@@ -107,7 +107,7 @@ Nectar is a sixth food. You can collect it from a die showing nectar or when a p
 **Where does the token go?** When you pay actual nectar for a bird, put it in the spent area of the habitat where the bird is placed. For an any-food power or mat upgrade, put it in the row you activated. Keep these tokens on your mat across rounds for [nectar scoring](#nectar-scoring).
 
 - If you spend two ordinary food to cover a nectar cost, return those two tokens to supply. You never received a nectar token and earn no spent nectar credit. Nectar itself cannot be one of the two tokens traded away.
-- Giving nectar to another player, caching it on a bird or discarding it at round end earns no spent nectar credit. Follow a card’s explicit destination. Rainbow Lorikeet, for example, puts the nectar in the forest’s spent area.
+- Giving nectar to another player, caching it on a bird or discarding it at round end earns no spent nectar credit. Follow a card’s explicit destination. [Rainbow Lorikeet], for example, puts the nectar in the forest’s spent area.
 - At [round end](#end-of-round), return all nectar still in your personal supply after resolving teal powers. Leave spent nectar and cached nectar where they are.
 
 > **Example.** You pay one nectar instead of a fish to play a bird in the wetland. Later you pay another nectar to reset the feeder. You have one spent nectar in wetland and one in forest. A third nectar left in your supply at cleanup counts for neither row.
@@ -116,22 +116,22 @@ Nectar is a sixth food. You can collect it from a die showing nectar or when a p
 
 An asterisk beside the food cost points to a special way of playing the bird. You can always pay the normal cost instead.
 
-- **Pay with cards.** Eurasian Sparrowhawk, Northern Goshawk, Eastern Imperial Eagle and Bonelli’s Eagle let you substitute one bird card from hand for each rodent in the cost. Tuck the cards you use behind the new bird. Pay any remaining food and the full column egg cost.
-- **Play over a bird.** Common Buzzard, Red Kite, Eurasian Hobby and Montagu’s Harrier can take the place of a bird already on your mat. Pay no food or eggs. Discard eggs and cached food from the replaced bird. Tuck that bird under the new one along with any cards already tucked beneath it.
+- **Pay with cards.** [Eurasian Sparrowhawk], [Northern Goshawk], [Eastern Imperial Eagle] and [Bonelli’s Eagle] let you substitute one bird card from hand for each rodent in the cost. Tuck the cards you use behind the new bird. Pay any remaining food and the full column egg cost.
+- **Play over a bird.** [Common Buzzard], [Red Kite], [Eurasian Hobby] and [Montagu’s Harrier] can take the place of a bird already on your mat. Pay no food or eggs. Discard eggs and cached food from the replaced bird. Tuck that bird under the new one along with any cards already tucked beneath it.
 
 Using either alternative counts as both a successful hunt and a tuck. Opponents may respond with eligible [pink powers](#once-between-turns).
 
-> **Example.** A Red Kite replaces a bird with two tucked cards and one egg. Return the egg to the supply. You now have three tucked cards under the Red Kite. Only the Red Kite contributes its printed bird points.
+> **Example.** A [Red Kite] replaces a bird with two tucked cards and one egg. Return the egg to the supply. You now have three tucked cards under the Red Kite. Only the Red Kite contributes its printed bird points.
 
-**Southern Cassowary** replaces a forest bird differently. Pay the cassowary’s food cost and waive its column egg cost. Discard the old bird along with its eggs, cached food and tucked cards. Lay four eggs on the cassowary and gain two fruit from the supply. If you play it into an empty space instead, pay the normal costs and skip both rewards.
+**[Southern Cassowary]** replaces a forest bird differently. Pay the cassowary’s food cost and waive its column egg cost. Discard the old bird along with its eggs, cached food and tucked cards. Lay four eggs on the cassowary and gain two fruit from the supply. If you play it into an empty space instead, pay the normal costs and skip both rewards.
 
 ### Sideways birds
 
-Long-tailed Tit and Common Blackbird can occupy two forest spaces, European Roller two grassland spaces and Grey Heron two wetland spaces. Place the bird across the next two open spaces in its indicated row and pay the **lower** of their egg costs. Pay the normal food cost. If only column five remains, you may play the bird upright there without using the power.
+[Long-tailed Tit] and [Common Blackbird] can occupy two forest spaces, [European Roller] two grassland spaces and [Grey Heron] two wetland spaces. Place the bird across the next two open spaces in its indicated row and pay the **lower** of their egg costs. Pay the normal food cost. If only column five remains, you may play the bird upright there without using the power.
 
 A sideways bird still counts as one bird. Both spaces are occupied for the [filled columns goal](#additional-goals). The next bird in the row goes immediately to its right.
 
-> **Example.** A Grey Heron placed across wetland columns three and four costs one egg. If both columns already have forest and grassland birds, the heron completes two columns in a single play.
+> **Example.** A [Grey Heron] placed across wetland columns three and four costs one egg. If both columns already have forest and grassland birds, the heron completes two columns in a single play.
 
 ### Gain food
 
@@ -149,16 +149,16 @@ Keep your food visible. If the shared supply runs out of a token, use a substitu
 
 > **Can I reroll a seed and a split seed/invertebrate face?** No. Both dice can give you a seed, but they show different faces. If you take one die and are entitled to another gain, the single remaining die now qualifies.
 
-If a power gives food directly from the supply, leave the feeder alone unless the card also instructs you to use it. Parrot Crossbill removes any die but always gives you a seed from the supply.
+If a power gives food directly from the supply, leave the feeder alone unless the card also instructs you to use it. [Parrot Crossbill] removes any die but always gives you a seed from the supply.
 
 ### Food powers and theft
 
-- **Reset first.** When a bird such as Hawfinch tells you to reset the feeder, check the new roll for the food it names. If that food is missing, gain nothing.
-- **Take all.** Black Woodpecker can use the single-face reroll before taking all available invertebrates. Stop after that sweep. An automatic refill or a single face left behind does not give you another attempt.
-- **Match a gain.** European Robin can match a food you gained from the forest action or from a bird you already activated this turn.
-- **Steal.** Take the specified food from another player’s personal supply. Black-headed Gull adds it to your supply. Common Kingfisher, Eurasian Jay, Red-backed Shrike and Little Owl cache what they steal. The affected player gains one food from the feeder and can choose a different type.
-- **Masked Lapwing.** Reset once and take at most one of each food type present. This power lets you take both types from a split face. Remove the dice you use. You cannot reroll mid-power to find more types.
-- **Emu.** Take all available seeds from the feeder. Keep half rounded up and distribute the remainder among other players. With five seeds you keep three and give away two.
+- **Reset first.** When a bird such as [Hawfinch] tells you to reset the feeder, check the new roll for the food it names. If that food is missing, gain nothing.
+- **Take all.** [Black Woodpecker] can use the single-face reroll before taking all available invertebrates. Stop after that sweep. An automatic refill or a single face left behind does not give you another attempt.
+- **Match a gain.** [European Robin] can match a food you gained from the forest action or from a bird you already activated this turn.
+- **Steal.** Take the specified food from another player’s personal supply. [Black-headed Gull] adds it to your supply. [Common Kingfisher], [Eurasian Jay], [Red-backed Shrike] and [Little Owl] cache what they steal. The affected player gains one food from the feeder and can choose a different type.
+- **[Masked Lapwing].** Reset once and take at most one of each food type present. This power lets you take both types from a split face. Remove the dice you use. You cannot reroll mid-power to find more types.
+- **[Emu].** Take all available seeds from the feeder. Keep half rounded up and distribute the remainder among other players. With five seeds you keep three and give away two.
 
 ### Lay eggs
 
@@ -176,7 +176,7 @@ The four nest types are **bowl, cavity, ground and platform**. A star nest quali
 
 > **Does a star nest need to stay the same type?** No. You can use it for a bowl-nest power now and count it for a cavity-nest goal later.
 
-**Which birds are adjacent?** For powers such as Pūkeko’s, check immediately above, below, left and right. Diagonal spaces do not count.
+**Which birds are adjacent?** For powers such as [Pūkeko]’s, check immediately above, below, left and right. Diagonal spaces do not count.
 
 ### Draw cards
 
@@ -188,11 +188,11 @@ Hands have no size limit and may be public or private. Keep the discard pile fac
 
 ### Special draws
 
-- White Stork, Black-throated Diver and White-throated Dipper let you discard the remaining face-up cards, refill the tray and take one of the newly revealed birds.
-- When a power requires a face-up bird of a particular habitat, take nothing if none qualify. Savi’s Warbler lets you choose your usual sources for two draws, while everyone else draws one from the deck.
-- Great Crested Grebe and Wilson’s Storm Petrel draw one card per empty bird space in their row. Set these draws aside. You cannot spend them this turn. At turn end keep one and discard the rest.
-- Australian Shelduck, Musk Duck, Royal Spoonbill and Willie-Wagtail may leave the tray alone, fill its vacancies or refresh all three cards before taking a face-up bird with the indicated nest or a star.
-- Brolga lets you draw two cards even if the other player cannot lay an egg.
+- [White Stork], [Black-throated Diver] and [White-throated Dipper] let you discard the remaining face-up cards, refill the tray and take one of the newly revealed birds.
+- When a power requires a face-up bird of a particular habitat, take nothing if none qualify. [Savi’s Warbler] lets you choose your usual sources for two draws, while everyone else draws one from the deck.
+- [Great Crested Grebe] and [Wilson’s Storm Petrel] draw one card per empty bird space in their row. Set these draws aside. You cannot spend them this turn. At turn end keep one and discard the rest.
+- [Australian Shelduck], [Musk Duck], [Royal Spoonbill] and [Willie-Wagtail] may leave the tray alone, fill its vacancies or refresh all three cards before taking a face-up bird with the indicated nest or a star.
+- [Brolga] lets you draw two cards even if the other player cannot lay an egg.
 
 ## Bird powers
 
@@ -202,45 +202,45 @@ Powers are optional. The power’s background tells you when you can use it. Fol
 
 A **white** power is a one-time opportunity when you play that bird. If it lets you play another bird, that bird must fit in the indicated habitat and you must pay its normal food and egg costs. A bird with no power has no effect to resolve.
 
-Red Knot and Black-tailed Godwit let you look at your new bonus card before you draw three birds and keep one. When a power grants an additional play, you may use the new bird’s own white power too.
+[Red Knot] and [Black-tailed Godwit] let you look at your new bonus card before you draw three birds and keep one. When a power grants an additional play, you may use the new bird’s own white power too.
 
-Kea lets you see the first bonus draw before deciding once how much food to discard for extra draws. Keep only one of the cards drawn. Abbott’s Booby draws three bonus cards and lets you discard any two bonuses, even ones held previously. Wrybill searches the bonus discards. Keep that pile separate from the draw deck.
+[Kea] lets you see the first bonus draw before deciding once how much food to discard for extra draws. Keep only one of the cards drawn. [Abbott’s Booby] draws three bonus cards and lets you discard any two bonuses, even ones held previously. [Wrybill] searches the bonus discards. Keep that pile separate from the draw deck.
 
 ### When activated
 
 A **brown** power is available when you use the bird’s habitat. Start with the rightmost bird and work left. You may skip a power without losing the opportunity to use the others.
 
 - **Moving a bird.** A bird that must be rightmost to move qualifies if it is alone in its row. Its eggs travel with it. Continue activating the original row. Moving a bird does not count as playing it.
-- **Repeating a power.** Gray Catbird and Northern Mockingbird can repeat another brown power on either side in the same habitat. The repeated power belongs to the original bird. If it tucks a card behind itself, put the card behind that bird.
-- **Playing an extra bird.** Common Moorhen, Goldcrest and Short-toed Treecreeper let you pay the stated discard to play in the indicated habitat. The discard buys the extra play. You still owe the new bird’s normal food and egg costs.
-- **Copying a neighbor.** Superb Lyrebird can copy a brown power in the forest of the player on your right. Tūī uses the forest on your left. Neither can copy other power colors.
+- **Repeating a power.** [Gray Catbird] and [Northern Mockingbird] can repeat another brown power on either side in the same habitat. The repeated power belongs to the original bird. If it tucks a card behind itself, put the card behind that bird.
+- **Playing an extra bird.** [Common Moorhen], [Goldcrest] and [Short-toed Treecreeper] let you pay the stated discard to play in the indicated habitat. The discard buys the extra play. You still owe the new bird’s normal food and egg costs.
+- **Copying a neighbor.** [Superb Lyrebird] can copy a brown power in the forest of the player on your right. [Tūī] uses the forest on your left. Neither can copy other power colors.
 
 ### Once between turns
 
 A **pink** power responds to a qualifying event on another player’s turn. You can use each such power once between your own turns. Read the trigger carefully.
 
-> **Two opponents lay eggs before my next turn. Can my Brown-headed Cowbird respond twice?** No. Once you use its power, wait until after your next turn before using it again. The trigger is an opponent taking the Lay Eggs action. An egg gained from a different action does not trigger it.
+> **Two opponents lay eggs before my next turn. Can my [Brown-headed Cowbird] respond twice?** No. Once you use its power, wait until after your next turn before using it again. The trigger is an opponent taking the Lay Eggs action. An egg gained from a different action does not trigger it.
 
-European Goldfinch and Snow Bunting can respond to another player tucking a card, including a predator’s [alternative payment](#alternative-costs). European Goldfinch tucks from the deck. Snow Bunting tucks from hand and draws its replacement at the end of the other player’s turn. Neither teal nor yellow powers trigger pink powers.
+[European Goldfinch] and [Snow Bunting] can respond to another player tucking a card, including a predator’s [alternative payment](#alternative-costs). European Goldfinch tucks from the deck. Snow Bunting tucks from hand and draws its replacement at the end of the other player’s turn. Neither teal nor yellow powers trigger pink powers.
 
 ### Round end powers
 
 A **teal** power can be used once at the end of each round, including round four. After all players finish their turns, the round’s first player resolves their teal powers in any order. Continue clockwise, one player at a time. Keep the cubes in place throughout. After everyone finishes, discard unused personal nectar, then [score the goal](#round-goals).
 
-- **Counting actions.** Dunnock lets you choose another player and lay one egg on Dunnock per cube in that player’s grassland, up to its egg limit. Count the cubes, even if other effects also laid eggs.
-- **Using all four actions.** Yellowhammer, Moltoni’s Warbler and White Wagtail let you play another bird if you used each action type this round. Check for at least one cube in each of the four action rows. Pay the normal food and egg costs. If the new bird has a white or teal power, you may resolve it now.
-- **Converting resources.** Ruff lets you tuck up to three cards from hand and draw that many replacements. House Sparrow lets you discard up to five seeds to tuck that many cards from the deck. These changes can affect the goal you are about to score.
+- **Counting actions.** [Dunnock] lets you choose another player and lay one egg on Dunnock per cube in that player’s grassland, up to its egg limit. Count the cubes, even if other effects also laid eggs.
+- **Using all four actions.** [Yellowhammer], [Moltoni’s Warbler] and [White Wagtail] let you play another bird if you used each action type this round. Check for at least one cube in each of the four action rows. Pay the normal food and egg costs. If the new bird has a white or teal power, you may resolve it now.
+- **Converting resources.** [Ruff] lets you tuck up to three cards from hand and draw that many replacements. [House Sparrow] lets you discard up to five seeds to tuck that many cards from the deck. These changes can affect the goal you are about to score.
 
-> **Example.** The goal counts birds with no eggs. Your Black Redstart can lay an egg on each bird in a habitat with no eggs. If you use it, those birds will no longer qualify. You can skip the power.
+> **Example.** The goal counts birds with no eggs. Your [Black Redstart] can lay an egg on each bird in a habitat with no eggs. If you use it, those birds will no longer qualify. You can skip the power.
 
 ### Game end powers
 
 A **yellow** power is available once, after completing the [fourth round’s cleanup](#end-of-round) and before counting final points. Resolve your yellow birds in any order. Use the current state of your mat as each power resolves. Changes can affect your final score and bonus cards. Leave all four goal scores as recorded.
 
-- **Laying eggs.** Pacific Black Duck lays one egg on itself for every two eggs in your wetland, rounding down and respecting its capacity. Five wetland eggs yield two new eggs if it has room. A star nest works for a named nest type, but Red-backed Fairywren specifically requires star nests.
-- **Converting eggs to caches.** Australian Magpie discards one egg from each other bird in its row and column that has one. Cache two seeds from the supply on the magpie for every egg removed.
-- **Adding a bird.** Gould’s Finch requires normal food and eggs. Grey-headed Mannikin reduces the egg cost by one. Magpie-lark requires two forest eggs first, then lets you play in the grassland for the food cost alone. A new bird’s white or yellow power may be used. A teal power has missed its window.
-- **Other ways to score.** Australasian Pipit tucks one card from the deck under each grassland bird, including itself. Kākāpō draws four bonus cards and keeps one. Australian Raven can cache up to five food from your supply.
+- **Laying eggs.** [Pacific Black Duck] lays one egg on itself for every two eggs in your wetland, rounding down and respecting its capacity. Five wetland eggs yield two new eggs if it has room. A star nest works for a named nest type, but [Red-backed Fairywren] specifically requires star nests.
+- **Converting eggs to caches.** [Australian Magpie] discards one egg from each other bird in its row and column that has one. Cache two seeds from the supply on the magpie for every egg removed.
+- **Adding a bird.** [Gould’s Finch] requires normal food and eggs. [Grey-headed Mannikin] reduces the egg cost by one. [Magpie-lark] requires two forest eggs first, then lets you play in the grassland for the food cost alone. A new bird’s white or yellow power may be used. A teal power has missed its window.
+- **Other ways to score.** [Australasian Pipit] tucks one card from the deck under each grassland bird, including itself. [Kākāpō] draws four bonus cards and keeps one. [Australian Raven] can cache up to five food from your supply.
 
 > **Can a yellow power win the fourth goal for me?** No. If you lay eggs with a yellow power, the eggs can score individually and help with Oologist or Breeding Manager. They arrive too late for an eggs goal.
 
@@ -248,23 +248,23 @@ A **yellow** power is available once, after completing the [fourth round’s cle
 
 Slide a tucked card face down under the indicated bird. Each tucked card scores one point. It has no active power and does not occupy a separate space or count as another bird.
 
-If a flocking power gives a benefit after tucking, tuck first. For example, a Barn Swallow lets you draw a replacement only if you tuck a card from your hand.
+If a flocking power gives a benefit after tucking, tuck first. For example, a [Barn Swallow] lets you draw a replacement only if you tuck a card from your hand.
 
-Common Chaffinch and Common Chiffchaff may tuck under birds in their row even if those birds lack a flocking power. Mute Swan can tuck one card each under up to three wetland birds. Draw just one replacement if you tucked at least one.
+[Common Chaffinch] and [Common Chiffchaff] may tuck under birds in their row even if those birds lack a flocking power. [Mute Swan] can tuck one card each under up to three wetland birds. Draw just one replacement if you tucked at least one.
 
-**Greater Flamingo** has a [brown power](#when-activated). When you activate it in the wetland, choose one opponent. For each cube currently in their wetland, you may tuck one card from your hand behind Greater Flamingo. Draw one replacement for each card you tuck.
+**[Greater Flamingo]** has a [brown power](#when-activated). When you activate it in the wetland, choose one opponent. For each cube currently in their wetland, you may tuck one card from your hand behind Greater Flamingo. Draw one replacement for each card you tuck.
 
-**Hooded Crow** has a [teal power](#round-end-powers). At round end, choose one opponent. For each cube in their grassland, you may tuck one card from your hand behind Hooded Crow. Draw one replacement for each card you tuck.
+**[Hooded Crow]** has a [teal power](#round-end-powers). At round end, choose one opponent. For each cube in their grassland, you may tuck one card from your hand behind Hooded Crow. Draw one replacement for each card you tuck.
 
-Cockatiel must tuck the bird it chooses from the tray immediately. Budgerigar tucks the tray bird with the smallest wingspan, with ties decided by you. Maned Duck gains at most one seed per activation, even after tucking three cards. Australian Ibis shuffles the bird discards for its draw and keeps that pile separate from the deck.
+[Cockatiel] must tuck the bird it chooses from the tray immediately. [Budgerigar] tucks the tray bird with the smallest wingspan, with ties decided by you. [Maned Duck] gains at most one seed per activation, even after tucking three cards. [Australian Ibis] shuffles the bird discards for its draw and keeps that pile separate from the deck.
 
 ### Caching food
 
 Place a cached food token on the bird named by the power. Each token there scores one point. Normally you cannot spend it. Cached food is outside your personal supply. If tokens run out, use discarded cards as substitutes and keep them distinct from tucked cards.
 
-**Coal Tit and Eurasian Nuthatch** let you spend seeds cached on their own cards at any time. While cached, those seeds do not count for the personal food supply goal. Each seed you spend leaves the card and no longer scores a cache point.
+**[Coal Tit] and [Eurasian Nuthatch]** let you spend seeds cached on their own cards at any time. While cached, those seeds do not count for the personal food supply goal. Each seed you spend leaves the card and no longer scores a cache point.
 
-Eurasian Magpie and Eurasian Nutcracker can put food on birds without caching powers. Use the recipient and food source specified by the card.
+[Eurasian Magpie] and [Eurasian Nutcracker] can put food on birds without caching powers. Use the recipient and food source specified by the card.
 
 If a bird caches nectar, that token stays on the bird at round end. It scores as cached food and never enters the habitat’s spent area.
 
@@ -272,15 +272,15 @@ If a bird caches nectar, that token stays on the bird at round end. It scores as
 
 Some predators check the wingspan of the top bird in the deck. For a “less than” condition, tuck it only if its wingspan is strictly smaller. Discard it if it equals or exceeds the threshold.
 
-Other predators roll all dice **outside** the feeder on the table. Leave those dice outside after rolling. If at least one die shows the required food, cache one matching token from the supply. Multiple matches normally give one token. **Northern Gannet** caches one fish for each fish rolled instead. At most four dice can be outside because an empty feeder resets immediately.
+Other predators roll all dice **outside** the feeder on the table. Leave those dice outside after rolling. If at least one die shows the required food, cache one matching token from the supply. Multiple matches normally give one token. **[Northern Gannet]** caches one fish for each fish rolled instead. At most four dice can be outside because an empty feeder resets immediately.
 
-Wedge-tailed Eagle looks for a wingspan **over** 65 cm. Exactly 65 cm fails. White-faced Heron can divide the fish it gains between its cache and your personal supply.
+[Wedge-tailed Eagle] looks for a wingspan **over** 65 cm. Exactly 65 cm fails. [White-faced Heron] can divide the fish it gains between its cache and your personal supply.
 
 ### Flightless birds
 
 An asterisk in place of a wingspan is wild for powers and bonuses involving size. A flightless bird satisfies a predator’s wingspan test and can take a value that fits an ordered [Data Analyst sequence](#oceania-bonus-cards).
 
-For example, Black Swan can lay an egg on a bird over 100 cm and Splendid Fairywren on a bird under 30 cm. A flightless bird can qualify for both powers, subject to its egg limit.
+For example, [Black Swan] can lay an egg on a bird over 100 cm and [Splendid Fairywren] on a bird under 30 cm. A flightless bird can qualify for both powers, subject to its egg limit.
 
 ## End of round
 
@@ -318,7 +318,7 @@ Star nests qualify for each matching nest goal. For sets, use the smallest of th
 
 ### Additional goals
 
-The five European tiles have ten different faces. Use only the face showing for this round.
+Score only the face showing on this round’s European goal tile.
 
 | Goal | What counts |
 | --- | --- |
@@ -333,13 +333,13 @@ The five European tiles have ten different faces. Use only the face showing for 
 | Birds with tucked cards | Each bird with at least one tucked card. Count the bird once regardless of the size of its flock. |
 | Food cost of played birds | Sum printed food requirements regardless of what you paid. Count a slash choice as one food. |
 
-**Which birds count twice?** Greylag Goose, Cetti’s Warbler and Eurasian Green Woodpecker can each count as two birds when they qualify for a round goal. This does not double eggs on them, their printed points or their contribution to bonus cards.
+**Which birds count twice?** [Greylag Goose], [Cetti’s Warbler] and [Eurasian Green Woodpecker] can each count as two birds when they qualify for a round goal. This does not double eggs on them, their printed points or their contribution to bonus cards.
 
-> **Example.** Greylag Goose has one egg. For a goal counting birds in its habitat it can contribute two birds. For a goal counting eggs in that habitat it contributes just one egg.
+> **Example.** [Greylag Goose] has one egg. For a goal counting birds in its habitat it can contribute two birds. For a goal counting eggs in that habitat it contributes just one egg.
 
 ### Oceania goals
 
-The four double-sided tiles add eight possible goals.
+Score the face showing on this round’s Oceania goal tile.
 
 | Goal | What counts |
 | --- | --- |
@@ -354,9 +354,9 @@ The four double-sided tiles add eight possible goals.
 
 **Food symbols.** Count the cost on the card regardless of payment. A fruit plus a seed counts twice for the combined goal. A choice between fruit and seed counts once. Wild and nectar symbols do not count. Paying nectar for a printed seed still leaves that seed eligible.
 
-**Beak direction.** Count each card at most once per goal. Common Loon qualifies for either direction. Great Crested Grebe counts once for left even though two birds appear. Wrybill counts left because its bill points that way. Beaks pointing straight ahead or up qualify for neither. If direction causes disagreement, the rulebook suggests leaving the tile out.
+**Beak direction.** Count each card at most once per goal. [Common Loon] qualifies for either direction. [Great Crested Grebe] counts once for left even though two birds appear. [Wrybill] counts left because its bill points that way. Beaks pointing straight ahead or up qualify for neither. If direction causes disagreement, the rulebook suggests leaving the tile out.
 
-**Neither direction** — Barn Owl, Barred Owl, Burrowing Owl, California Condor, Eastern Screech-Owl, Great Horned Owl, Horned Lark, Spotted Owl, Little Owl, Snowy Owl, Short-toed Treecreeper, Australian Owlet-Nightjar, Kākāpō and Rufous Owl.
+**Neither direction** — [Barn Owl], [Barred Owl], [Burrowing Owl], [California Condor], [Eastern Screech-Owl], [Great Horned Owl], [Horned Lark], [Spotted Owl], [Little Owl], [Snowy Owl], [Short-toed Treecreeper], [Australian Owlet-Nightjar], [Kākāpō] and [Rufous Owl].
 
 ### Majority scoring
 
@@ -378,8 +378,8 @@ Score all bonus cards you hold at game end, including any gained through bird po
 
 Count each qualifying bird once for the bonus, even if its name contains multiple matches.
 
-- **Photographer** counts colors. Count ash, black, blue, bronze, brown, cerulean, chestnut, coal, crimson, ferruginous, gold, gray, green, grey, indigo, lazuli, orange, pink, purple, red, rose, roseate, ruby, ruddy, rufous, silver, snowy, sulphur, tawny, violet, white and yellow. The European printing lists honey in error. European Honey Buzzard does not qualify through “honey.”
-- **Anatomist** counts back, beak, belly, bill, breast, cap, chin, collar, crest, crown, ear, eye, face, foot, head, leg, mouth, neck, rump, shoulder, tail, throat, toe, wattle and wing. Variants such as “bellied” qualify. Mistletoebird does not qualify through “toe.”
+- **Photographer** counts colors. Count ash, black, blue, bronze, brown, cerulean, chestnut, coal, crimson, ferruginous, gold, gray, green, grey, indigo, lazuli, orange, pink, purple, red, rose, roseate, ruby, ruddy, rufous, silver, snowy, sulphur, tawny, violet, white and yellow. The European printing lists honey in error. [European Honey Buzzard] does not qualify through “honey.”
+- **Anatomist** counts back, beak, belly, bill, breast, cap, chin, collar, crest, crown, ear, eye, face, foot, head, leg, mouth, neck, rump, shoulder, tail, throat, toe, wattle and wing. Variants such as “bellied” qualify. [Mistletoebird] does not qualify through “toe.”
 - **Cartographer** counts American, Atlantic, Australasian, Australian, Baltimore, California, Canada, Carolina, Chihuahuan, Corsican, Eastern, Eurasian, European, Inca, mallee, Meadow, Mississippi, Moor, Mountain, New Holland, North, Northern, Pacific, plains, Prairie, Sandhill, Savannah, scrub, sea, South and Western.
 - **Historian** counts birds named after people. Look for possessive names such as Anna’s, Cooper’s or Wilson’s.
 
@@ -474,3 +474,112 @@ This guide covers multiplayer Wingspan with the European and Oceania expansions.
 - *Wingspan European Expansion Rulebook*, revision 4. Pages 1–3 cover setup, teal timing, bonus terms and round goals. Pages 4–10 explain the European powers and exceptions.
 - *Wingspan Oceania Expansion Rulebook*, revision 9. Pages 1–3 cover setup, nectar, the new mat, yellow powers and scoring. Page 4 covers bonus cards and corrects the European Photographer list. Pages 5–11 explain individual powers and round goals.
 - *Wingspan Asia Rulebook*, revision 9. Pages 2, 4–9 and 12–15 clarify shared base-game procedures, including column costs, power timing, goal ties and unused food. This guide omits the expansion modes.
+
+<!-- Bird card references -->
+
+[Abbott’s Booby]: /compendium/birds/abbotts-booby/
+[Australasian Pipit]: /compendium/birds/australasian-pipit/
+[Australian Ibis]: /compendium/birds/australian-ibis/
+[Australian Magpie]: /compendium/birds/australian-magpie/
+[Australian Owlet-Nightjar]: /compendium/birds/australian-owlet-nightjar/
+[Australian Raven]: /compendium/birds/australian-raven/
+[Australian Shelduck]: /compendium/birds/australian-shelduck/
+[Barn Owl]: /compendium/birds/barn-owl/
+[Barn Swallow]: /compendium/birds/barn-swallow/
+[Barred Owl]: /compendium/birds/barred-owl/
+[Black Redstart]: /compendium/birds/black-redstart/
+[Black Swan]: /compendium/birds/black-swan/
+[Black Woodpecker]: /compendium/birds/black-woodpecker/
+[Black-headed Gull]: /compendium/birds/black-headed-gull/
+[Black-tailed Godwit]: /compendium/birds/black-tailed-godwit/
+[Black-throated Diver]: /compendium/birds/black-throated-diver/
+[Bonelli’s Eagle]: /compendium/birds/bonellis-eagle/
+[Brolga]: /compendium/birds/brolga/
+[Brown-headed Cowbird]: /compendium/birds/brown-headed-cowbird/
+[Budgerigar]: /compendium/birds/budgerigar/
+[Burrowing Owl]: /compendium/birds/burrowing-owl/
+[California Condor]: /compendium/birds/california-condor/
+[Cetti’s Warbler]: /compendium/birds/cettis-warbler/
+[Chihuahuan Raven]: /compendium/birds/chihuahuan-raven/
+[Coal Tit]: /compendium/birds/coal-tit/
+[Cockatiel]: /compendium/birds/cockatiel/
+[Common Blackbird]: /compendium/birds/common-blackbird/
+[Common Buzzard]: /compendium/birds/common-buzzard/
+[Common Chaffinch]: /compendium/birds/common-chaffinch/
+[Common Chiffchaff]: /compendium/birds/common-chiffchaff/
+[Common Kingfisher]: /compendium/birds/common-kingfisher/
+[Common Loon]: /compendium/birds/common-loon/
+[Common Moorhen]: /compendium/birds/common-moorhen/
+[Common Raven]: /compendium/birds/common-raven/
+[Dunnock]: /compendium/birds/dunnock/
+[Eastern Imperial Eagle]: /compendium/birds/eastern-imperial-eagle/
+[Eastern Screech-Owl]: /compendium/birds/eastern-screech-owl/
+[Emu]: /compendium/birds/emu/
+[Eurasian Green Woodpecker]: /compendium/birds/eurasian-green-woodpecker/
+[Eurasian Hobby]: /compendium/birds/eurasian-hobby/
+[Eurasian Jay]: /compendium/birds/eurasian-jay/
+[Eurasian Magpie]: /compendium/birds/eurasian-magpie/
+[Eurasian Nutcracker]: /compendium/birds/eurasian-nutcracker/
+[Eurasian Nuthatch]: /compendium/birds/eurasian-nuthatch/
+[Eurasian Sparrowhawk]: /compendium/birds/eurasian-sparrowhawk/
+[European Goldfinch]: /compendium/birds/european-goldfinch/
+[European Honey Buzzard]: /compendium/birds/european-honey-buzzard/
+[European Robin]: /compendium/birds/european-robin/
+[European Roller]: /compendium/birds/european-roller/
+[Goldcrest]: /compendium/birds/goldcrest/
+[Gould’s Finch]: /compendium/birds/goulds-finch/
+[Gray Catbird]: /compendium/birds/gray-catbird/
+[Great Crested Grebe]: /compendium/birds/great-crested-grebe/
+[Great Horned Owl]: /compendium/birds/great-horned-owl/
+[Greater Flamingo]: /compendium/birds/greater-flamingo/
+[Grey Heron]: /compendium/birds/grey-heron/
+[Grey-headed Mannikin]: /compendium/birds/grey-headed-mannikin/
+[Greylag Goose]: /compendium/birds/greylag-goose/
+[Hawfinch]: /compendium/birds/hawfinch/
+[Hooded Crow]: /compendium/birds/hooded-crow/
+[Horned Lark]: /compendium/birds/horned-lark/
+[House Sparrow]: /compendium/birds/house-sparrow/
+[Kea]: /compendium/birds/kea/
+[Kākāpō]: /compendium/birds/kakapo/
+[Little Owl]: /compendium/birds/little-owl/
+[Long-tailed Tit]: /compendium/birds/long-tailed-tit/
+[Magpie-lark]: /compendium/birds/magpie-lark/
+[Maned Duck]: /compendium/birds/maned-duck/
+[Masked Lapwing]: /compendium/birds/masked-lapwing/
+[Mistletoebird]: /compendium/birds/mistletoebird/
+[Moltoni’s Warbler]: /compendium/birds/moltonis-warbler/
+[Montagu’s Harrier]: /compendium/birds/montagus-harrier/
+[Musk Duck]: /compendium/birds/musk-duck/
+[Mute Swan]: /compendium/birds/mute-swan/
+[Northern Gannet]: /compendium/birds/northern-gannet/
+[Northern Goshawk]: /compendium/birds/northern-goshawk/
+[Northern Mockingbird]: /compendium/birds/northern-mockingbird/
+[Pacific Black Duck]: /compendium/birds/pacific-black-duck/
+[Parrot Crossbill]: /compendium/birds/parrot-crossbill/
+[Pūkeko]: /compendium/birds/pukeko/
+[Rainbow Lorikeet]: /compendium/birds/rainbow-lorikeet/
+[Red Kite]: /compendium/birds/red-kite/
+[Red Knot]: /compendium/birds/red-knot/
+[Red-backed Fairywren]: /compendium/birds/red-backed-fairywren/
+[Red-backed Shrike]: /compendium/birds/red-backed-shrike/
+[Royal Spoonbill]: /compendium/birds/royal-spoonbill/
+[Ruff]: /compendium/birds/ruff/
+[Rufous Owl]: /compendium/birds/rufous-owl/
+[Savi’s Warbler]: /compendium/birds/savis-warbler/
+[Short-toed Treecreeper]: /compendium/birds/short-toed-treecreeper/
+[Snow Bunting]: /compendium/birds/snow-bunting/
+[Snowy Owl]: /compendium/birds/snowy-owl/
+[Southern Cassowary]: /compendium/birds/southern-cassowary/
+[Splendid Fairywren]: /compendium/birds/splendid-fairywren/
+[Spotted Owl]: /compendium/birds/spotted-owl/
+[Superb Lyrebird]: /compendium/birds/superb-lyrebird/
+[Tūī]: /compendium/birds/tui/
+[Wedge-tailed Eagle]: /compendium/birds/wedge-tailed-eagle/
+[White Stork]: /compendium/birds/white-stork/
+[White Wagtail]: /compendium/birds/white-wagtail/
+[White-faced Heron]: /compendium/birds/white-faced-heron/
+[White-throated Dipper]: /compendium/birds/white-throated-dipper/
+[Willie-Wagtail]: /compendium/birds/willie-wagtail/
+[Wilson’s Storm Petrel]: /compendium/birds/wilsons-storm-petrel/
+[Wrybill]: /compendium/birds/wrybill/
+[Yellowhammer]: /compendium/birds/yellowhammer/

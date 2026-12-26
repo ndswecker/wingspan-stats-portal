@@ -27,9 +27,20 @@
 }
 
 .rules-section:has(.rules-toggle[aria-expanded="true"]),
-.rules-edition-toggle[aria-expanded="true"],
-.rules-toggle:hover {
+.rules-section .rules-toggle:hover,
+#rules-editions .nav-link:hover {
     background-color: rgba(var(--bs-primary-rgb), 0.08);
+}
+
+#rules-editions .nav-link[aria-current="page"] {
+    background-color: rgba(var(--bs-primary-rgb), 0.12);
+    box-shadow: inset 3px 0 var(--bs-primary);
+    color: var(--bs-primary-text-emphasis);
+    font-weight: 700;
+}
+
+.rules-edition-toggle:hover {
+    color: var(--bs-link-hover-color);
 }
 
 .rules-toggle {

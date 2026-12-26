@@ -9,11 +9,11 @@ from django.utils.safestring import SafeString, mark_safe
 from markdown.treeprocessors import Treeprocessor
 
 RULE_EDITIONS = {
-    "core": "Core",
-    "european": "European",
-    "oceania": "Oceania",
-    "asia": "Asia",
-    "americas": "Americas",
+    "core": ("standard",),
+    "european": ("standard",),
+    "oceania": ("standard",),
+    "asia": ("standard", "duet", "flock"),
+    "americas": ("standard", "duet", "flock"),
 }
 
 
@@ -36,12 +36,14 @@ class ResponsiveTables(Treeprocessor):
                     parent[index] = wrapper
 
 
-def render_rulebook(edition: str) -> RenderedRulebook | None:
-    """Render a supported edition and its navigation in one Markdown pass."""
-    if edition not in RULE_EDITIONS:
+def render_rulebook(edition: str, mode: str = "standard") -> RenderedRulebook | None:
+    """Render a supported edition and mode with its own heading navigation."""
+    modes = RULE_EDITIONS.get(edition, ())
+    if mode not in modes:
         return None
 
-    source = settings.BASE_DIR.parent / "data" / "compendium" / "rules" / f"{edition}.md"
+    filename = f"{edition}-{mode}.md" if len(modes) > 1 else f"{edition}.md"
+    source = settings.BASE_DIR.parent / "data" / "compendium" / "rules" / filename
     renderer = markdown.Markdown(
         extensions=["tables", "toc", "sane_lists"],
         extension_configs={"toc": {"toc_depth": "2-3"}},

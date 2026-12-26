@@ -13,17 +13,25 @@ def compendium_home(request):
     return render(request, "portal/compendium/home.html")
 
 
-def compendium_rules(request, edition):
+def compendium_rules(request, edition, mode=None):
     """Display one complete public rulebook."""
-    rulebook = render_rulebook(edition)
-    if rulebook is None:
-        raise Http404("Rulebook edition not found.")
+    if mode == "standard" and edition in RULE_EDITIONS:
+        return redirect("portal:compendium-rules", edition=edition)
 
+    mode = mode or "standard"
+    rulebook = render_rulebook(edition, mode)
+    if rulebook is None:
+        raise Http404("Rulebook not found.")
+
+    edition_name = edition.title()
+    if len(RULE_EDITIONS[edition]) > 1:
+        edition_name += f" · {mode.title()}"
     context = {
         "rulebook": rulebook,
         "editions": RULE_EDITIONS,
         "edition": edition,
-        "edition_name": RULE_EDITIONS[edition],
+        "mode": mode,
+        "edition_name": edition_name,
     }
     return render(request, "portal/compendium/rules.html", context)
 

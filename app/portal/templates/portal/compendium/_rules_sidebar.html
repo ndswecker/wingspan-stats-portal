@@ -19,11 +19,32 @@
                     </span>
                 </button>
                 <div id="rules-editions" class="collapse">
-                    <div class="nav nav-pills flex-column rules-children">
-                        {% for slug, label in editions.items %}
-                            <a href="{% url 'portal:compendium-rules' edition=slug %}"
-                               class="nav-link{% if slug == edition %} active{% endif %}"
-                               {% if slug == edition %}aria-current="page"{% endif %}>{{ label }}</a>
+                    <div class="nav flex-column">
+                        {% for slug, modes in editions.items %}
+                            {% if modes|length > 1 %}
+                                <button type="button" class="rules-toggle rules-edition-toggle rounded p-0"
+                                        data-bs-toggle="collapse" data-bs-target="#rules-modes-{{ slug }}"
+                                        aria-controls="rules-modes-{{ slug }}"
+                                        aria-expanded="{% if slug == edition %}true{% else %}false{% endif %}">
+                                    <span class="w-100 text-start fw-semibold">{{ slug|title }}</span>
+                                </button>
+                                <div id="rules-modes-{{ slug }}" class="collapse rules-children{% if slug == edition %} show{% endif %}">
+                                    {% for choice in modes %}
+                                        {% if choice == "standard" %}
+                                            {% url 'portal:compendium-rules' edition=slug as destination %}
+                                        {% else %}
+                                            {% url 'portal:compendium-rules-mode' edition=slug mode=choice as destination %}
+                                        {% endif %}
+                                        <a href="{{ destination }}"
+                                           class="nav-link{% if slug == edition and choice == mode %} active{% endif %}"
+                                           {% if slug == edition and choice == mode %}aria-current="page"{% endif %}>{{ choice|title }}</a>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <a href="{% url 'portal:compendium-rules' edition=slug %}"
+                                   class="nav-link rules-children{% if slug == edition %} active{% endif %}"
+                                   {% if slug == edition %}aria-current="page"{% endif %}>{{ slug|title }}</a>
+                            {% endif %}
                         {% endfor %}
                     </div>
                 </div>

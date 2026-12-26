@@ -8,11 +8,11 @@ Build a wildlife preserve over four rounds. Each bird you play can earn points, 
 
 ### At the table
 
-1. Shuffle the bird deck and deal three birds face up in the tray. Leave the deck beside it.
-2. Put the food tokens and eggs within reach of everyone. Roll all five food dice into the birdfeeder.
-3. Choose a side of the goal board. **Green** rewards players for having the most of something. **Blue** gives each player points for their own total, up to five per round. Keep the same side throughout the game.
-4. Place one random goal tile on each of the four round spaces. Leave the goals visible so everyone can plan ahead.
-5. Shuffle the bonus cards into a separate deck.
+1. **Birds.** Shuffle the bird deck. Deal three birds face up in the tray and place the deck beside it.
+2. **Food and eggs.** Put the food tokens and eggs within everyone’s reach. Egg colors are interchangeable. Roll all five food dice into the birdfeeder.
+3. **Goal board.** Choose a side of the goal board. **Green** rewards players for having the most of something. **Blue** gives each player points for their own total, up to five per round. Keep the same side throughout the game.
+4. **Round goals.** Shuffle the goal tiles you are using. Place one random tile on each of the four round spaces. Leave the goals visible so everyone can plan ahead.
+5. **Bonus cards.** Set aside any solo-only cards. Shuffle the multiplayer bonus cards into a separate deck.
 
 ### Your starting hand
 
@@ -128,19 +128,19 @@ A **white** power is a one-time opportunity when you play that bird. If it lets 
 A **brown** power is available when you use the bird’s habitat. Start with the rightmost bird and work left. You may skip a power without losing the opportunity to use the others.
 
 - **Moving a bird.** A bird that must be rightmost to move qualifies if it is alone in its row. Its eggs travel with it. Continue activating the original row. Moving a bird does not count as playing it.
-- **Repeating a power.** Gray Catbird and Northern Mockingbird can repeat another brown power on either side in the same habitat. The repeated power belongs to the original bird. If it tucks a card behind itself, put the card behind that bird.
+- **Repeating a power.** [Gray Catbird] and [Northern Mockingbird] can repeat another brown power on either side in the same habitat. The repeated power belongs to the original bird. If it tucks a card behind itself, put the card behind that bird.
 
 ### Once between turns
 
 A **pink** power responds to a qualifying event on another player’s turn. You can use each such power once between your own turns. Read the trigger carefully.
 
-> **Two opponents lay eggs before my next turn. Can my Brown-headed Cowbird respond twice?** No. Once you use its power, wait until after your next turn before using it again. The trigger is an opponent taking the Lay Eggs action. An egg gained from a different action does not trigger it.
+> **Two opponents lay eggs before my next turn. Can my [Brown-headed Cowbird] respond twice?** No. Once you use its power, wait until after your next turn before using it again. The trigger is an opponent taking the Lay Eggs action. An egg gained from a different action does not trigger it.
 
 ### Tucking cards
 
 Slide a tucked card face down under the indicated bird. Each tucked card scores one point. It has no active power and does not occupy a separate space or count as another bird.
 
-If a flocking power gives a benefit after tucking, tuck first. For example, a Barn Swallow lets you draw a replacement only if you tuck a card from your hand.
+If a flocking power gives a benefit after tucking, tuck first. For example, a [Barn Swallow] lets you draw a replacement only if you tuck a card from your hand.
 
 ### Caching food
 
@@ -251,3 +251,10 @@ This guide covers the multiplayer base game. Use your bird and bonus cards for t
 
 - *Wingspan Appendix*, revision 17. Page 2 covers setup, actions and scoring. Pages 3–5 explain goals and bonuses. Pages 6–12 cover bird powers and exceptions.
 - *Wingspan Asia Rulebook*, revision 9. Pages 2, 4–9 and 12–15 clarify shared base-game procedures, including column costs, power timing, goal ties and unused food. This guide omits the expansion modes.
+
+<!-- Bird card references -->
+
+[Barn Swallow]: /compendium/birds/barn-swallow/
+[Brown-headed Cowbird]: /compendium/birds/brown-headed-cowbird/
+[Gray Catbird]: /compendium/birds/gray-catbird/
+[Northern Mockingbird]: /compendium/birds/northern-mockingbird/
