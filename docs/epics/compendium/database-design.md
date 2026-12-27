@@ -196,7 +196,10 @@ Each row represents one distinct playable bird card definition. The catalog does
 | `card_set_id` | Foreign key | References `CardSet.id` |
 | `code` | Required unique slug, up to 150 characters | Permanent identifier for dataset records and bird profile URLs |
 | `common_name` | String | Common name |
-| `scientific_name` | String | Scientific name |
+| `scientific_name` | String | Scientific name printed on the card |
+| `ebird_species_code` | String, blank allowed | Curated eBird profile code, independent of photo availability |
+| `macaulay_asset_id` | String, blank allowed | Numeric identifier of the selected Macaulay Library photograph, stored as text |
+| `photographer` | String, blank allowed | Photographer's credited name, preserving accents and spelling |
 | `power_color_id` | Foreign key | References `PowerColor.id` |
 | `power_text` | Text | Printed power description. Blank when the card has no action. |
 | `is_predator` | Boolean | Predator designation (column F) |
@@ -214,6 +217,10 @@ Each row represents one distinct playable bird card definition. The catalog does
 The Predator, Flocking, and Bonus Card designations default to `False` and can overlap. During data preparation, map each independently from the `Birds` worksheet. Use `True` for `X` and `False` for a blank cell.
 
 These designations are independent of `PowerCategory`. The Golden Eagle and American Robin both tuck cards, but only the American Robin has the Flocking designation. Eligibility for a particular bonus card is separate from `has_bonus_card_power`.
+
+### External references
+
+The [BirdCard photographs](bird-card-photographs.md) design adds three non-nullable string columns to `BirdCard`. Initialize existing rows with empty strings in the migration. A database check constraint requires the asset ID and photographer to be either both empty or both populated. The species code can be empty independently. The permanent `code` still identifies the card. External references do not change printed names, profile slugs or game attributes.
 
 ### Permanent bird codes
 
@@ -512,6 +519,9 @@ The American Robin illustrates the complete record format.
         "common_name": "American Robin",
         "scientific_name": "Turdus migratorius",
         "card_set": "core",
+        "ebird_species_code": "amerob",
+        "macaulay_asset_id": null,
+        "photographer": null,
         "power_color": "brown",
         "power_text": "Tuck 1 [card] from your hand behind this bird. If you do, draw 1 [card].",
         "is_predator": false,
@@ -538,6 +548,29 @@ The American Robin illustrates the complete record format.
 Include every field shown. Use `null` for an absent nest or a wildcard wingspan. For a bird with no action, such as American Woodcock, use `"white"` for `power_color`, `""` for `power_text`, and `[]` for `power_categories`.
 
 Each distinct code in `habitats` or `power_categories` produces one linking row. Require at least one habitat. Keep both arrays and all payment options on the bird record so the importer can populate the related tables directly.
+
+The three external reference keys are required on every standard bird record, immediately after `card_set`. Use `null` for unknown values and strings for populated values. See the [import rules](data-import.md#birdcard-external-references) for validation and the [curation workflow](bird-card-photographs.md#curation-workflow) for adding or removing a photograph.
+
+### eBird taxonomy reconciliation
+
+Choose a useful representative profile for each card. During initial preparation, compare the printed scientific and common names with the local eBird Taxonomy v2026 CSV. For comparison only, ignore common-name case, punctuation, spacing and diacritics and treat grey and gray alike. Prefer agreement on both names. For a single-name match, review the other name and the card's geographic context. For splits, use the regional species when clear, a suitable combined code when available, or a representative species. A parent species is sufficient for a subspecies card.
+
+The initial review proposed 707 distinct codes across 11 standard bird files. Of these, 468 matched both names exactly, 163 matched after common-name normalization, 47 matched only the scientific name, 22 matched only the normalized common name and seven required alternative or parent species. Use the unique matching species for the first four groups except for the three overrides below. The last seven rows resolve the remaining cards.
+
+| Wingspan card | Selected eBird entry | Code | Reason |
+|---|---|---|---|
+| Barn Owl | American Barn Owl | `brnowl` | North American base game |
+| Yellow Warbler | Northern Yellow Warbler | `yelwar1` | Card describes migration |
+| Willet | Saltmarsh/Prairie Willet | `willet1` | Combined entry covers the original species |
+| Common Little Bittern | Little Bittern | `litbit1` | Alternative name |
+| Northern Goshawk | Eurasian Goshawk | `norgos1` | European expansion |
+| Australian Zebra Finch | Zebra Finch | `zebfin2` | Parent species of the Australian form |
+| Gould’s Finch | Gouldian Finch | `goufin3` | Alternative name in the card text |
+| Major Mitchell’s Cockatoo | Pink Cockatoo | `pincoc1` | Alternative name |
+| Greater Snow Goose | Snow Goose | `snogoo` | Parent species |
+| New Zealand Fairy Tern | Fairy Tern | `faiter2` | Parent species |
+
+The other reviewed splits retain the scientific-name match, including Veracruz Wren (`runwre2`), Common Squirrel-Cuckoo (`squcuc1`), Garden Sunbird (`olbsun31`) and New Zealand Pipit (`auspip3`). The resulting 706 species entries and one combined `slash` entry are a preparation baseline. Verify the Willet link works as a visitor destination. Counts and external-code uniqueness are not import constraints. Preserve curated codes across refreshes and edit the source record when a better association is found. Leave future unresolved codes `null`.
 
 ### Payment options in JSON
 
