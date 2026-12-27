@@ -12,7 +12,7 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg bg-primary site-navbar" data-bs-theme="dark">
         <div class="container">
             <a class="navbar-brand" href="{% url 'portal:home' %}">
                 Wingspan Stats Portal
@@ -129,6 +129,7 @@
     </footer>
 
     <script src="{% static 'portal/js/bootstrap.bundle.min.js' %}"></script>
+    <script type="module" src="{% static 'portal/js/navbar.js' %}"></script>
     <script src="{% static 'portal/js/htmx.min.js' %}"></script>
 
     {% block extra_js %}{% endblock %}
