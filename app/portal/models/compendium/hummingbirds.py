@@ -1,6 +1,8 @@
 from django.core.validators import RegexValidator
 from django.db import models
 
+from .external_references import BirdExternalReferences
+
 
 class HummingbirdGroup(models.Model):
     name = models.CharField(max_length=100, unique=True)
@@ -18,7 +20,7 @@ class HummingbirdBenefit(models.Model):
         return self.name
 
 
-class HummingbirdCard(models.Model):
+class HummingbirdCard(BirdExternalReferences):
     code = models.SlugField(
         max_length=150,
         unique=True,

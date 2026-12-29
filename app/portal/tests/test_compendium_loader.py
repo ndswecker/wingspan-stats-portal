@@ -38,6 +38,53 @@ class CompendiumLoaderTests(SimpleTestCase):
         self.assertIn({"card_on_board": 1}, birds["red-kite"]["payable_costs"])
         self.assertEqual(birds["american-woodcock"]["power_categories"], [])
 
+    def test_external_references_on_both_card_types(self):
+        for path, collection in (
+            (self.core, "bird_cards"),
+            (self.directory / "hummingbird_cards.json", "hummingbird_cards"),
+        ):
+            records = json.loads(path.read_text(encoding="utf-8"))
+            for bird, species, asset in zip(
+                records, [None, "willet1", None, "amerob"], [None, None, "123", "456"]
+            ):
+                bird.update(
+                    ebird_species_code=species,
+                    macaulay_asset_id=asset,
+                    photographer="Légaré-Vézina" if asset else None,
+                )
+            path.write_text(json.dumps(records), encoding="utf-8")
+            loaded = getattr(load_compendium(self.directory), collection)
+            by_code = {bird["code"]: bird for bird in loaded}
+            for bird in records[:4]:
+                self.assertEqual(by_code[bird["code"]], bird)
+
+    def test_invalid_external_references_on_both_card_types(self):
+        cases = [
+            ({"ebird_species_code": "../bad"}, "ebird_species_code"),
+            ({"ebird_species_code": "a" * 31}, "ebird_species_code"),
+            ({"macaulay_asset_id": 123}, "macaulay_asset_id"),
+            ({"macaulay_asset_id": "１２３", "photographer": "Lee"}, "ASCII digits"),
+            ({"macaulay_asset_id": "123"}, "both"),
+            ({"photographer": "Lee"}, "both"),
+            ({"photographer": "  "}, "blank text"),
+            ({"photographer": "a" * 256}, "exceeds"),
+            ({"photograph": {}}, "unexpected fields"),
+        ]
+        for path in (self.core, self.directory / "hummingbird_cards.json"):
+            original = path.read_text(encoding="utf-8")
+            bird = json.loads(original)[0]
+            bird.update(ebird_species_code=None, macaulay_asset_id=None, photographer=None)
+            for changes, error in cases:
+                with self.subTest(path=path.name, changes=changes):
+                    path.write_text(json.dumps([{**bird, **changes}]), encoding="utf-8")
+                    with self.assertRaisesRegex(CompendiumValidationError, error):
+                        load_compendium(self.directory)
+            del bird["photographer"]
+            path.write_text(json.dumps([bird]), encoding="utf-8")
+            with self.assertRaisesRegex(CompendiumValidationError, "missing fields: photographer"):
+                load_compendium(self.directory)
+            path.write_text(original, encoding="utf-8")
+
     def test_command_reports_missing_file(self):
         (self.directory / "round_goals.json").unlink()
         output = StringIO()

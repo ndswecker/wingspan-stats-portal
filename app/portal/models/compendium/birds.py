@@ -2,6 +2,7 @@ from django.core.validators import RegexValidator
 from django.db import models
 
 from .card_sets import CardSet
+from .external_references import BirdExternalReferences
 from .powers import BirdCardPowerCategory, PowerCategory, PowerColor
 
 
@@ -21,7 +22,7 @@ class Habitat(models.Model):
         return self.name
 
 
-class BirdCard(models.Model):
+class BirdCard(BirdExternalReferences):
     card_set = models.ForeignKey(
         CardSet,
         on_delete=models.PROTECT,

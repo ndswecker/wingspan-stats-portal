@@ -2,6 +2,15 @@ from django.contrib import admin
 from django.db.models import Count
 
 
+EXTERNAL_REFERENCES_FIELDSET = ("eBird and Macaulay Library", {
+    "fields": ("ebird_species_code", "macaulay_asset_id", "photographer"),
+    "description": (
+        "Enter the asset ID and photographer together or leave both blank. "
+        "The next Compendium import will overwrite changes made only in admin."
+    ),
+})
+
+
 class BirdReferenceAdmin(admin.ModelAdmin):
     """Common list and sortable count for reference data shared by bird cards."""
 

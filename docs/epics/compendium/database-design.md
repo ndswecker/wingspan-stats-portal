@@ -132,12 +132,15 @@ Each row represents one of the 40 hummingbird cards in the `Hummingbirds` worksh
 | `code` | Required unique slug, up to 150 characters | Permanent identifier for dataset records and hummingbird card URLs |
 | `common_name` | String | Common name (A) |
 | `scientific_name` | String | Scientific name (B) |
+| `ebird_species_code` | String, blank allowed | Curated eBird profile code, independent of photo availability |
+| `macaulay_asset_id` | String, blank allowed | Numeric identifier of the selected Macaulay Library photograph, stored as text |
+| `photographer` | String, blank allowed | Photographer's credited name, preserving accents and spelling |
 | `hummingbird_group_id` | Foreign key | References `HummingbirdGroup.id` |
 | `hummingbird_benefit_id` | Foreign key | References `HummingbirdBenefit.id` |
 | `beak_left` | Boolean | Qualifies for left-facing beak goals |
 | `beak_right` | Boolean | Qualifies for right-facing beak goals |
 
-Each card belongs to exactly one group and provides exactly one benefit. The admin allows entry of `code` when creating a card and makes it read-only afterward.
+The shared [external reference rules](#external-references) apply to this table. Each card belongs to exactly one group and provides exactly one benefit. The admin allows entry of `code` when creating a card and makes it read-only afterward.
 
 ## PowerColor
 
@@ -220,7 +223,7 @@ These designations are independent of `PowerCategory`. The Golden Eagle and Amer
 
 ### External references
 
-The [BirdCard photographs](bird-card-photographs.md) design adds three non-nullable string columns to `BirdCard`. Initialize existing rows with empty strings in the migration. A database check constraint requires the asset ID and photographer to be either both empty or both populated. The species code can be empty independently. The permanent `code` still identifies the card. External references do not change printed names, profile slugs or game attributes.
+The [BirdCard photographs](bird-card-photographs.md) design adds the same three non-nullable string columns to `BirdCard` and `HummingbirdCard`. Initialize existing rows with empty strings in the migration. A check constraint on each table requires the asset ID and photographer to be either both empty or both populated. The species code can be empty independently. The permanent `code` still identifies the card. External references do not change printed names, profile slugs or game attributes.
 
 ### Permanent bird codes
 
@@ -434,13 +437,16 @@ Bird Feeder illustrates how a card marked compatible with Automa in column C rem
 
 ### Hummingbird card file
 
-Prepare all 40 records from the `Hummingbirds` worksheet in `data/compendium/hummingbird_cards.json`, sorted by `common_name`. Omit the bonus eligibility columns (F–H). Each object contains exactly seven fields.
+Prepare all 40 records from the `Hummingbirds` worksheet in `data/compendium/hummingbird_cards.json`, sorted by `common_name`. Omit the bonus eligibility columns (F–H). Each object contains exactly ten fields. Place the three external references immediately after `scientific_name`. Hummingbird records have no `card_set` key.
 
 | JSON field | Preparation rule |
 |---|---|
 | `code` | Generate a permanent kebab-case slug from `common_name` using the [bird code rules](#permanent-bird-codes). Check uniqueness within `HummingbirdCard` and retain the code when the name changes. |
 | `common_name` | Copy column A, preserving spelling and diacritics. |
 | `scientific_name` | Copy column B, preserving spelling and capitalization. |
+| `ebird_species_code` | Use the [reconciled code](#ebird-taxonomy-reconciliation) or `null` if unresolved. |
+| `macaulay_asset_id` | Store the selected asset ID as a digit string or `null`. |
+| `photographer` | Store the credited name with the asset ID or `null` when no photo is selected. |
 | `hummingbird_group` | Match column C to a name in `reference/hummingbird_groups.json` and store its code. |
 | `hummingbird_benefit` | Match column D to a name in `reference/hummingbird_benefits.json` and store its code. |
 | `beak_left`, `beak_right` | Convert column E to two explicit booleans using the [beak direction mapping](#beak-direction). |
@@ -453,6 +459,9 @@ Match group and benefit names independently, ignoring capitalization. Verify tha
         "code": "amethyst-woodstar",
         "common_name": "Amethyst Woodstar",
         "scientific_name": "Calliphlox amethystina",
+        "ebird_species_code": "amewoo1",
+        "macaulay_asset_id": null,
+        "photographer": null,
         "hummingbird_group": "bees_and_mountaingems",
         "hummingbird_benefit": "nectar",
         "beak_left": true,
@@ -549,13 +558,23 @@ Include every field shown. Use `null` for an absent nest or a wildcard wingspan.
 
 Each distinct code in `habitats` or `power_categories` produces one linking row. Require at least one habitat. Keep both arrays and all payment options on the bird record so the importer can populate the related tables directly.
 
-The three external reference keys are required on every standard bird record, immediately after `card_set`. Use `null` for unknown values and strings for populated values. See the [import rules](data-import.md#birdcard-external-references) for validation and the [curation workflow](bird-card-photographs.md#curation-workflow) for adding or removing a photograph.
+The three external reference keys are required on every standard bird record, immediately after `card_set`. Use `null` for unknown values and strings for populated values. See the [import rules](data-import.md#external-references-for-both-card-types) for validation and the [curation workflow](bird-card-photographs.md#curation-workflow) for adding or removing a photograph.
 
 ### eBird taxonomy reconciliation
 
 Choose a useful representative profile for each card. During initial preparation, compare the printed scientific and common names with the local eBird Taxonomy v2026 CSV. For comparison only, ignore common-name case, punctuation, spacing and diacritics and treat grey and gray alike. Prefer agreement on both names. For a single-name match, review the other name and the card's geographic context. For splits, use the regional species when clear, a suitable combined code when available, or a representative species. A parent species is sufficient for a subspecies card.
 
-The initial review proposed 707 distinct codes across 11 standard bird files. Of these, 468 matched both names exactly, 163 matched after common-name normalization, 47 matched only the scientific name, 22 matched only the normalized common name and seven required alternative or parent species. Use the unique matching species for the first four groups except for the three overrides below. The last seven rows resolve the remaining cards.
+The completed v2026 reconciliation identified 747 distinct codes across 12 source files. These results guide the initial population of the JSON fields.
+
+| Dataset | Both names exact | Common name normalized, scientific name exact | Scientific name only | Common name only | Alternative or parent species | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Standard birds (11 files) | 468 | 163 | 47 | 22 | 7 | 707 |
+| Hummingbirds (1 file) | 17 | 23 | 0 | 0 | 0 | 40 |
+| Total | 485 | 186 | 47 | 22 | 7 | 747 |
+
+All 40 hummingbirds matched unique species in Trochilidae by exact scientific name. The 23 common-name differences involved capitalization alone. No hummingbird required an override or shared a code with a standard card.
+
+Use the unique matching species for the first four match categories except for the three standard card overrides below. The last seven rows resolve the remaining standard cards.
 
 | Wingspan card | Selected eBird entry | Code | Reason |
 |---|---|---|---|
@@ -570,7 +589,7 @@ The initial review proposed 707 distinct codes across 11 standard bird files. Of
 | Greater Snow Goose | Snow Goose | `snogoo` | Parent species |
 | New Zealand Fairy Tern | Fairy Tern | `faiter2` | Parent species |
 
-The other reviewed splits retain the scientific-name match, including Veracruz Wren (`runwre2`), Common Squirrel-Cuckoo (`squcuc1`), Garden Sunbird (`olbsun31`) and New Zealand Pipit (`auspip3`). The resulting 706 species entries and one combined `slash` entry are a preparation baseline. Verify the Willet link works as a visitor destination. Counts and external-code uniqueness are not import constraints. Preserve curated codes across refreshes and edit the source record when a better association is found. Leave future unresolved codes `null`.
+The other reviewed splits retain the scientific-name match, including Veracruz Wren (`runwre2`), Common Squirrel-Cuckoo (`squcuc1`), Garden Sunbird (`olbsun31`) and New Zealand Pipit (`auspip3`). Across both datasets, the resulting 746 species entries and one combined `slash` entry are a preparation baseline. Verify the Willet link works as a visitor destination. Counts and external-code uniqueness are not import constraints. Preserve curated codes across refreshes and edit the source record when a better association is found. Leave future unresolved codes `null`.
 
 ### Payment options in JSON
 

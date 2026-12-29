@@ -24,9 +24,14 @@ Read the seven [reference files](database-design.md#reference-data), discover `b
 
 Validate the [dataset format](database-design.md#data-preparation-and-maintenance), including required fields, types, nullability, unique codes, and reference resolution. Each bird needs at least one habitat and one valid payment option. Reject duplicate links or equivalent payment options after filling omitted quantities with zero. Preserve `[{}]` for free birds. Use the curated classifications and payment options directly.
 
-### BirdCard external references
+### External references for both card types
 
-For each standard record in `birds/*.json`, require all three flat keys defined in the [bird card format](database-design.md#bird-card-files). Their values may be `null`. Do not apply these fields to `HummingbirdCard`.
+Require the following three flat keys on both [standard bird records](database-design.md#bird-card-files) and [hummingbird records](database-design.md#hummingbird-card-file). Their values may be `null`. Keep the existing field order around these additions.
+
+| Source | Insert after | Importer | Model |
+|---|---|---|---|
+| `birds/*.json` | `card_set` | `bird_importer.py` | `BirdCard` |
+| `hummingbird_cards.json` | `scientific_name` | `card_importer.py` | `HummingbirdCard` |
 
 | Key | Accepted non-null value |
 |---|---|
@@ -36,9 +41,9 @@ For each standard record in `birds/*.json`, require all three flat keys defined 
 
 Reject missing keys, empty or whitespace-only strings, incorrect types, overlong values, and a nested `photograph` object. The asset ID and photographer must both be strings or both be `null`. An eBird code is valid with or without a photo. A complete photo is valid without an eBird code.
 
-After validation, `bird_importer.py` maps these keys directly to the same three model fields, converting only their JSON `null` values to empty strings. Preserve the existing null handling for nest type and wingspan. Use the [curated taxonomy assignments](database-design.md#ebird-taxonomy-reconciliation) as supplied. The import neither reads the research CSV nor calls eBird or the Macaulay Library.
+After validation, each importer maps these keys directly to the same three model fields, converting only their JSON `null` values to empty strings. Preserve the existing null handling for nest type and wingspan and the hummingbird group and benefit lookups. Leave bonus cards and round goals unchanged. Use the [curated taxonomy assignments](database-design.md#ebird-taxonomy-reconciliation) as supplied. The import neither reads the research CSV nor calls eBird or the Macaulay Library.
 
-Coordinate the schema migration, loader and importer changes with the first update of all standard bird files. The current loader rejects the new keys and the revised loader will reject old records without them.
+Coordinate the schema changes for both models, loader and importer updates with the first update of all 12 files. The current loader rejects the new keys and the revised loader will reject old records without them.
 
 ## Refresh in one transaction
 
@@ -56,6 +61,8 @@ Report errors with the source file and record code or position when available. E
 
 Verify that a second run produces identical content and relationships without duplicates. Database IDs may change. Confirm that invalid input leaves existing records untouched and that a failure after deletion restores the previous data.
 
-Verify all four combinations of species link and photo availability. Check that removing a photo clears both stored strings while preserving the species code. Confirm invalid pairs fail before deletion, repeated refreshes preserve Unicode credit and curated codes, and the database constraint rejects a one-sided photo assignment.
+The initial reconciliation covers 707 standard cards and 40 hummingbirds with 747 distinct codes, including the combined Willet code. Use these totals to check the initial dataset only. Future imports may include unresolved codes.
+
+For each model, verify all four combinations of species link and photo availability. Check that removing a photo clears both stored strings while preserving the species code. Confirm invalid pairs fail before deletion, repeated refreshes preserve Unicode credit and curated codes, and the database constraint rejects a one-sided photo assignment.
 
 Revisit this strategy before linking game results or other external records to Compendium rows. Keep the command limited to validation during development until the full transaction can rebuild all 14 tables.

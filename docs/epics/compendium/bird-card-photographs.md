@@ -6,11 +6,18 @@
 
 A visitor opening a [bird profile](bird-card-search.md) can see a hand-selected Macaulay Library photograph, identify the photographer and follow a link to the original asset. An independent link to the eBird species profile lets visitors explore the bird even when no photograph has been selected.
 
-Curate one photograph at a time. The first release can ship with a single photograph. Every uncurated card retains its existing content and layout. This feature covers standard `BirdCard` records in `data/compendium/birds/*.json`. The separate `HummingbirdCard` model and dataset are outside this stage.
+Curate one photograph at a time. The first release can ship with a single photograph. Every uncurated card retains its existing content and layout. The same curation and display rules apply to both card types.
+
+| Model | Source under `data/compendium/` | Cards | Insert the three keys after |
+|---|---|---:|---|
+| `BirdCard` | `birds/*.json` | 707 | `card_set` |
+| `HummingbirdCard` | `hummingbird_cards.json` | 40 | `scientific_name` |
+
+Taxonomy reconciliation identified a code for each of the 747 cards. Photo selection proceeds independently. The [Amethyst Woodstar example](database-design.md#hummingbird-card-file) shows a hummingbird with its species code and no selected photograph.
 
 ## Curation workflow
 
-1. Find a card by its permanent code or search the card set file for `"macaulay_asset_id": null`. Use the [curated eBird association](database-design.md#ebird-taxonomy-reconciliation) to find a representative bird. Preserve the printed names even when the eBird profile uses a different name.
+1. Find a card by its permanent code or search the relevant JSON file for `"macaulay_asset_id": null`. Use the [curated eBird association](database-design.md#ebird-taxonomy-reconciliation) to find a representative bird. Preserve the printed names even when the eBird profile uses a different name.
 2. Browse Macaulay Library photographs manually. Choose a clear view of the intended species that reads well at card width. Gallery rankings can help with discovery but never determine or replace the selection.
 3. Open the individual asset page. Verify the photograph and copy its numeric asset ID and photographer's credited name, preserving spelling and accents. Record the eBird species code independently when known.
 4. Edit the bird's existing JSON record and use the normal [Compendium refresh](data-import.md). Check the resulting profile, attribution and destination links.
@@ -20,7 +27,7 @@ The curated card files remain the [source of truth](database-design.md). The ref
 
 ## Card metadata (Option D)
 
-Every standard bird record includes three flat keys immediately after `card_set`. Use JSON `null` for missing values. The species link and photograph are independent. Always fill or clear the asset ID and photographer together.
+Every card in both datasets requires three flat keys in order — `ebird_species_code`, `macaulay_asset_id` and `photographer`. Use JSON `null` for missing values. The species link and photograph are independent. Always fill or clear the asset ID and photographer together.
 
 For example, the American Robin can link to eBird before a photo is selected. This excerpt shows its initial values.
 
@@ -46,11 +53,11 @@ The selected Bald Eagle photograph illustrates a completed entry in [core.json](
 }
 ```
 
-Keep only the identifiers and photographer credit in the card data. The [importer](data-import.md#birdcard-external-references) converts missing values to empty strings in the three corresponding [BirdCard columns](database-design.md#birdcard). The presentation layer derives the links. No separate table, nested object, stored URL or local image file is required.
+Keep only the identifiers and photographer credit in the card data. The [importer](data-import.md#external-references-for-both-card-types) converts explicit `null` values to empty strings in the corresponding [columns on each model](database-design.md#external-references). The presentation layer derives the links. No separate table, nested object, stored URL or local image file is required.
 
 ## Presentation and delivery
 
-The [lookup service](../../../app/portal/services/compendium/bird_lookup.py) carries the stored values into `BirdCardData`. The [presentation layer](../../../app/portal/presentation/compendium/bird_card.py) builds an optional photograph and an independent eBird link. Construct HTTPS URLs centrally from the validated identifiers. The Bald Eagle illustrates the three distinct destinations.
+For standard cards, the [lookup service](../../../app/portal/services/compendium/bird_lookup.py) carries the stored values into `BirdCardData`. The [presentation layer](../../../app/portal/presentation/compendium/bird_card.py) builds an optional photograph and an independent eBird link. Construct HTTPS URLs centrally from the validated identifiers. The Bald Eagle illustrates the three distinct destinations.
 
 | Purpose | Example |
 |---|---|
@@ -58,7 +65,9 @@ The [lookup service](../../../app/portal/services/compendium/bird_lookup.py) car
 | Original photograph and credit | [Macaulay Library asset 516458921](https://macaulaylibrary.org/asset/516458921) |
 | Species information | [Bald Eagle on eBird](https://ebird.org/species/baleag) |
 
-Place the optional photograph between the [BirdCard](../../../app/portal/templates/portal/compendium/_bird_card.html) header and statistics. Use a responsive image that preserves its aspect ratio, with the bird's common name as alternative text. Link it to the original asset. Show the photographer and a Macaulay Library source link beneath the photograph, including any further required credit. Show **View on eBird** whenever the species code is present.
+For hummingbirds, use the same URL construction, attribution and fallback rules wherever the card is displayed. Preserve the hummingbird group, benefit and beak information. No new profile route is required by this specification.
+
+On standard cards, place the optional photograph between the [BirdCard](../../../app/portal/templates/portal/compendium/_bird_card.html) header and statistics. Use a responsive image that preserves its aspect ratio, with the bird's common name as alternative text. Link it to the original asset. Show the photographer and a Macaulay Library source link beneath the photograph, including any further required credit. Show **View on eBird** whenever the species code is present.
 
 The visitor's browser requests the image directly. Django serves the profile from local data without fetching, proxying or storing images or searching Cornell. If no photograph is recorded, omit the entire figure. If the remote request fails, suppress the broken image and retain the source link. Slow or failed requests must leave the search, card details, power text and attributes usable.
 
@@ -72,6 +81,7 @@ Confirm that Cornell permits direct CDN display for the portal and verify the re
 
 | Check | Expected outcome |
 |---|---|
+| Both card types | Verify the Amethyst Woodstar links to `amewoo1` with no photo. Adding a photo and credit preserves its group, benefit and beak data. Check the same independent link and photo states on standard cards. |
 | Uncurated card | With all three keys set to `null`, the card renders without a photo or external link. |
 | Independent fields | A species code alone adds only the eBird link. A complete photograph alone displays the photo, credit and asset link. |
 | Validation and integrity | A missing key, malformed ID, unpaired or blank credit, unexpected key or invalid species code fails validation before replacement. The database rejects an unpaired ID or credit. |

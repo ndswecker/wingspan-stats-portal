@@ -7,7 +7,7 @@ from unittest.mock import patch
 from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.db import DatabaseError
+from django.db import DatabaseError, IntegrityError, transaction
 from django.test import SimpleTestCase, TestCase
 
 from portal.models import (
@@ -145,6 +145,41 @@ class CompendiumImporterTests(TestCase):
         goal = RoundGoal.objects.get(code="forest-birds")
         self.assertEqual(goal.title, "[bird] in [forest]")
         self.assertEqual(goal.card_set.code, "core")
+
+    def test_external_references_survive_refresh_and_can_be_cleared(self):
+        dataset = load_compendium(DATA_DIRECTORY)
+        dataset.bird_cards = dataset.bird_cards[:2]
+        dataset.hummingbird_cards = dataset.hummingbird_cards[:2]
+        groups = (
+            (BirdCard, dataset.bird_cards),
+            (HummingbirdCard, dataset.hummingbird_cards),
+        )
+        for _, records in groups:
+            records[1]["ebird_species_code"] = None
+
+        with patch(
+            "portal.services.compendium.compendium_importer.load_compendium",
+            return_value=dataset,
+        ):
+            for asset, credit in (("00123", "Légaré-Vézina"), (None, None)):
+                for _, records in groups:
+                    for record in records:
+                        record.update(macaulay_asset_id=asset, photographer=credit)
+                original = deepcopy(dataset)
+                import_compendium(data_directory=DATA_DIRECTORY)
+                self.assertEqual(dataset, original)
+                for model, records in groups:
+                    for record in records:
+                        saved = model.objects.get(code=record["code"])
+                        self.assertEqual(saved.ebird_species_code, record["ebird_species_code"] or "")
+                        self.assertEqual(saved.macaulay_asset_id, asset or "")
+                        self.assertEqual(saved.photographer, credit or "")
+
+        for model, records in groups:
+            for change in ({"macaulay_asset_id": "123"}, {"photographer": "Lee"}):
+                with self.subTest(model=model, change=change):
+                    with self.assertRaises(IntegrityError), transaction.atomic():
+                        model.objects.filter(code=records[0]["code"]).update(**change)
 
     def test_incomplete_refresh_restores_all_tables(self):
         refs = import_references(load_compendium(DATA_DIRECTORY).references)

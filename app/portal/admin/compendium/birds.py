@@ -8,7 +8,7 @@ from ...models import (
     NestType,
     PayableCost,
 )
-from .references import BirdReferenceAdmin
+from .references import EXTERNAL_REFERENCES_FIELDSET, BirdReferenceAdmin
 
 
 admin.site.register((Habitat, NestType), BirdReferenceAdmin)
@@ -77,6 +77,7 @@ class BirdCardAdmin(admin.ModelAdmin):
         ("Card information", {
             "fields": ("code", "common_name", "scientific_name", "card_set", "flavor_text"),
         }),
+        EXTERNAL_REFERENCES_FIELDSET,
         ("Power", {
             "fields": (
                 "power_color", "power_text", "is_predator", "is_flocking",

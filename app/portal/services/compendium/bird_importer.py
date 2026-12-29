@@ -3,6 +3,16 @@
 from django.db import DatabaseError
 
 from ...models import BirdCard, BirdCardHabitat, BirdCardPowerCategory, PayableCost
+from .compendium_loader import EXTERNAL_REFERENCE_FIELDS
+
+
+def bird_import_fields(record):
+    """Copy a validated bird or hummingbird and normalize only its external references."""
+    fields = record.copy()
+    for key in EXTERNAL_REFERENCE_FIELDS:
+        if fields[key] is None:
+            fields[key] = ""
+    return fields
 
 
 def import_birds(records, references):
@@ -16,7 +26,7 @@ def import_birds(records, references):
 
 
 def _create_bird(record, references):
-    fields = record.copy()
+    fields = bird_import_fields(record)
     habitats = fields.pop("habitats")
     categories = fields.pop("power_categories")
     payments = fields.pop("payable_costs")

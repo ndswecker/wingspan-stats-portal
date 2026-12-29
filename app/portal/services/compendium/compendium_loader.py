@@ -30,7 +30,14 @@ REFERENCE_SCHEMAS = {
     "hummingbird_benefits": REFERENCE_FIELDS,
 }
 
+EXTERNAL_REFERENCE_FIELDS = {
+    "ebird_species_code": str | None,
+    "macaulay_asset_id": str | None,
+    "photographer": str | None,
+}
+
 BIRD_FIELDS = {
+    **EXTERNAL_REFERENCE_FIELDS,
     "code": str,
     "common_name": str,
     "scientific_name": str,
@@ -59,6 +66,7 @@ CARD_SCHEMAS = {
         "condition": str, "scoring_text": str, "explanatory_text": str | None,
     },
     "hummingbird_cards": {
+        **EXTERNAL_REFERENCE_FIELDS,
         "code": str, "common_name": str, "scientific_name": str,
         "hummingbird_group": str, "hummingbird_benefit": str,
         "beak_left": bool, "beak_right": bool,
@@ -69,6 +77,7 @@ CARD_SCHEMAS = {
 }
 
 MAX_LENGTHS = {
+    "ebird_species_code": 30, "macaulay_asset_id": 30, "photographer": 255,
     "code": 150, "name": 100, "activation_timing": 100,
     "common_name": 150, "scientific_name": 150, "title": 255,
 }
@@ -186,7 +195,20 @@ def _validate_reference(record, name, seen_names):
     seen_names.add(record["name"])
 
 
+def _validate_external_references(record):
+    species = record["ebird_species_code"]
+    asset = record["macaulay_asset_id"]
+    if species is not None and not re.fullmatch(r"[a-z0-9]+", species):
+        raise ValueError("ebird_species_code: expected lowercase ASCII letters and digits")
+    if asset is not None and not re.fullmatch(r"[0-9]+", asset):
+        raise ValueError("macaulay_asset_id: expected ASCII digits")
+    if (asset is None) != (record["photographer"] is None):
+        raise ValueError("macaulay_asset_id and photographer must both be populated or both null")
+
+
 def _validate_card(record, references):
+    if "ebird_species_code" in record:
+        _validate_external_references(record)
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", record["code"]):
         raise ValueError("expected a lowercase kebab-case code")
     for field, target in REFERENCE_TARGETS.items():

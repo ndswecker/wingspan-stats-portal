@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from ...models import HummingbirdBenefit, HummingbirdCard, HummingbirdGroup
-from .references import BirdReferenceAdmin
+from .references import EXTERNAL_REFERENCES_FIELDSET, BirdReferenceAdmin
 
 
 @admin.register(HummingbirdGroup, HummingbirdBenefit)
@@ -24,9 +24,14 @@ class HummingbirdCardAdmin(admin.ModelAdmin):
     search_fields = ("code", "common_name", "scientific_name")
     list_select_related = ("hummingbird_group", "hummingbird_benefit")
     ordering = ("common_name",)
-    fields = (
-        "code", "common_name", "scientific_name",
-        "hummingbird_group", "hummingbird_benefit", "beak_left", "beak_right",
+    fieldsets = (
+        ("Card information", {
+            "fields": (
+                "code", "common_name", "scientific_name",
+                "hummingbird_group", "hummingbird_benefit", "beak_left", "beak_right",
+            ),
+        }),
+        EXTERNAL_REFERENCES_FIELDSET,
     )
 
     def get_readonly_fields(self, request, obj=None):
