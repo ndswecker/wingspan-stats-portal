@@ -56,6 +56,21 @@
     --icon-size: 1.75rem;
 }
 
+.bird-card-photo {
+    border-top: var(--card-rule);
+    color: #675b49;
+}
+
+.bird-card-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.bird-card-photo a {
+    color: #265e62;
+}
+
 .bird-card-stats {
     --icon-size: 2rem;
     display: grid;
@@ -92,7 +107,8 @@
 .bird-card-power-teal { background: #76c5bc; }
 .bird-card-power-yellow { background: #f4d568; }
 
-.bird-attributes {
+.bird-attributes,
+.bird-attribution {
     max-width: 48rem;
     overflow-wrap: anywhere;
 }

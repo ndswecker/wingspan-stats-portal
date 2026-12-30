@@ -16,6 +16,19 @@
         </div>
     </header>
 
+    {% if card.photograph %}
+        <figure class="bird-card-photo mb-0">
+            <a href="{{ card.photograph.asset_url }}" target="_blank" rel="noopener noreferrer">
+                <img src="{{ card.photograph.image_url }}" alt="{{ bird.common_name }}" decoding="async">
+            </a>
+            <figcaption class="small px-3 py-2 text-end">
+                <span class="d-block">{{ bird.common_name }} © {{ card.photograph.photographer }}</span>
+                Cornell Lab of Ornithology |
+                <a href="{{ card.photograph.asset_url }}" target="_blank" rel="noopener noreferrer">Macaulay Library</a>
+            </figcaption>
+        </figure>
+    {% endif %}
+
     <dl class="bird-card-stats text-center mb-0">
         <div>
             <dt>Victory Points</dt>
@@ -63,3 +76,10 @@
         </div>
     </footer>
 </article>
+{% if card.ebird_url %}
+    <div class="text-center mt-2">
+        <a href="{{ card.ebird_url }}" target="_blank" rel="noopener noreferrer">
+            View on eBird <span aria-hidden="true">↗</span>
+        </a>
+    </div>
+{% endif %}

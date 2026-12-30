@@ -46,6 +46,9 @@ class BirdCardData:
     scientific_name: str
     card_set: str
     card_set_code: str
+    ebird_species_code: str
+    macaulay_asset_id: str
+    photographer: str
 
     wingspan_cm: int | None
     beak_left: bool

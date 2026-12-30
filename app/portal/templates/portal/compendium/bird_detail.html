@@ -27,4 +27,28 @@
 </div>
 
 {% include "portal/compendium/_bird_attributes.html" with bird=bird only %}
+
+{% if card.photograph %}
+    <footer class="bird-attribution mx-auto border-top mt-4 pt-3 small text-body-secondary">
+        <h2 class="h6">Photography &amp; Attribution</h2>
+        <p class="mb-0">
+            Bird photographs come from the
+            <a href="https://www.macaulaylibrary.org/">Macaulay Library</a>
+            at the <a href="https://www.birds.cornell.edu/">Cornell Lab of Ornithology</a>.
+            Photographers retain copyright in their work. This portal displays the photographs
+            for non-commercial educational and informational purposes.
+        </p>
+        {% if card.ebird_url %}
+            <p class="mt-2 mb-0">
+                Explore this species on <a href="{{ card.ebird_url }}">eBird</a>.
+            </p>
+        {% endif %}
+    </footer>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+    {% if card.photograph %}
+        <script type="module" src="{% static 'portal/js/compendium/bird_photo.js' %}"></script>
+    {% endif %}
 {% endblock %}

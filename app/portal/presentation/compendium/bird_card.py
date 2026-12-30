@@ -20,8 +20,17 @@ class PaymentOptionPresentation:
 
 
 @dataclass(frozen=True, slots=True)
+class BirdPhotograph:
+    image_url: str
+    asset_url: str
+    photographer: str
+
+
+@dataclass(frozen=True, slots=True)
 class BirdCardPresentation:
     bird: BirdCardData
+    photograph: BirdPhotograph | None
+    ebird_url: str | None
     habitat_icon: IconData
     payment_options: tuple[PaymentOptionPresentation, ...]
     nest_icon: IconData | None
@@ -45,8 +54,23 @@ def build_payment_options(
 
 def build_bird_card_presentation(bird: BirdCardData) -> BirdCardPresentation:
     """Attach display components while retaining the original bird data."""
+    photograph = None
+    if bird.macaulay_asset_id and bird.photographer:
+        asset_id = bird.macaulay_asset_id
+        photograph = BirdPhotograph(
+            image_url=f"https://cdn.download.ams.birds.cornell.edu/api/v2/asset/{asset_id}/480",
+            asset_url=f"https://macaulaylibrary.org/asset/{asset_id}",
+            photographer=bird.photographer,
+        )
+
+    ebird_url = None
+    if bird.ebird_species_code:
+        ebird_url = f"https://ebird.org/species/{bird.ebird_species_code}"
+
     return BirdCardPresentation(
         bird=bird,
+        photograph=photograph,
+        ebird_url=ebird_url,
         habitat_icon=build_habitat_icon(bird.habitats),
         payment_options=build_payment_options(bird.payable_costs),
         nest_icon=build_nest_icon(bird.nest_type),
