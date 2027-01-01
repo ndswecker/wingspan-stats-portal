@@ -1,6 +1,6 @@
 # Bird Compendium — Browse Birds by Attribute
 
-*Design agreed for hybrid browsing. Implementation is divided into six reviewable stages.*
+*Browse Birds supports detailed collections, numeric ranges, editions, power colors, habitats, food, beak directions and nest types. Power categories, designations and text search remain planned.*
 
 ## Goal
 
@@ -32,7 +32,7 @@ Send one record per permanent bird code. Load all 19 fields from the first imple
 
 Supply shared labels and activation timing once per page. Keep habitats and categories as lists. Preserve each payment alternative as a separate object, omitting zero quantities and retaining an empty object for a free option. Preserve nulls for wildcard wingspan and no nest. Exclude flavor text, external references, photo credits, and images from the initial dataset.
 
-Use a JSON array of records with consistent keys. Use strings for names, text and reference codes, booleans for flags and directions, and integers for quantities and measurements. Use an empty string for blank powers and an empty list for unassigned categories. Use the same identifiers in records and shared reference labels. Where a model stores only a reference name, map it to the corresponding catalog code during serialization.
+The embedded catalog contains an ordered `birds` array and shared `editions` and `power_colors` dictionaries keyed by code. Use strings for names, text and reference codes, booleans for flags and directions, and integers for quantities and measurements. Use an empty string for blank powers and an empty list for unassigned categories. Use the same identifiers in records and shared reference labels. Where a model stores only a reference name, map it to the corresponding catalog code during serialization.
 
 Example from the [European catalog](../../../data/compendium/birds/european.json) with only the 19 browsing fields retained.
 
@@ -81,6 +81,8 @@ Example from the [European catalog](../../../data/compendium/birds/european.json
 
 Open **Browse Birds** alongside [Find a Bird](bird-card-search.md) on the Compendium landing page. Start with **Filters** and **Matching Birds** expanded. Each section collapses independently. Keep the match count, active filters, reset action, and **View Bird Card Details** accessible outside the scrolling grid.
 
+Display the same live total in the accordion heading, for example **Filters (97 of 707 birds)**, and in the summary below the controls. Keep the heading count visible when Filters is collapsed. Update both from the same matches on initial load, every selection change and reset. Only the summary announces changes through a polite live region.
+
 Show every match in common-name order, breaking ties by permanent code. Use a dense, responsive grid without pagination or individual selection. Start with a bounded, scrollable region on desktop so hundreds of matches do not push the action out of reach.
 
 Keep filter selections in JavaScript memory only. Collapsing a section or paging through details preserves selections on the current page. Filtering leaves the URL unchanged and creates no browser history entries. Opening or refreshing Browse Birds always starts with the unrestricted catalog.
@@ -89,7 +91,7 @@ Recompute from the complete catalog on each valid change. Selecting Pink narrows
 
 ### Compact mini-cards
 
-Use five fields from the initial catalog. No extra bird data or image requests are needed.
+Display five fields and use the permanent `code` for a full-card link to the dedicated profile. Left and right arrows move between visible cards, Enter follows the link and Escape returns focus to the grid. Mini-cards require no photograph requests.
 
 | Field | Presentation |
 |---|---|
@@ -99,7 +101,7 @@ Use five fields from the initial catalog. No extra bird data or image requests a
 | `power_color` | Tint the entire background using the corresponding brown, pink, white, teal, or yellow power palette. Maintain strong text contrast. |
 | `card_set` | Identify the edition with the shared corner ribbon described below. |
 
-Keep the default text to the name, points, and wingspan. Expose the full edition and power color to screen readers and in a tooltip available on hover and keyboard focus. Make the same information accessible on touch devices.
+Keep the default text to the name, points, and wingspan. Expose the full edition and power color to screen readers and in a tooltip available on hover and keyboard focus. The **Show edition and power labels** checkbox reveals both labels across the grid, including on touch devices.
 
 Start with a responsive width of 140–160 px, a typical two-line height of 40–46 px, 3–4 px padding, and a 3 px grid gap. Use no shadow. Treat these as density targets and allow cards to grow for long names and text zoom.
 
@@ -121,51 +123,93 @@ The action applies to the entire matching collection. Set the collection limit t
 
 On success, collapse both sections and show a full-card grid below them on the same page. Keep a summary of the active filters visible. Start with **12 full cards per page** and show the current range and collection total. The full Core edition spans 15 pages. Paging replaces only the detail region. Preserve filter values and allow visitors to reopen either section without losing results.
 
+Each full card in the collection links its common name to the dedicated profile. The profile itself uses a plain heading. Lazy-load photographs with credits and preserve the source link if an image fails. Show pagination above and below multi-page results.
+
 Changing criteria or resetting clears previous details, resets detail pagination, and reopens Matching Birds. Require a fresh button click to load the new collection. Ignore late responses for superseded searches or pages. On failure, preserve the current selections and provide a retry action. Show loading and error feedback in the detail region.
 
 Support keyboard navigation, readable labels, and narrow screens. If JavaScript is unavailable, explain the limitation and link to the Compendium home.
 
-## Filter layout
+## Filter layout and matching
 
-Place a single text search above the full-width, collapsible Filters panel. On desktop, arrange the five groups above Matching Birds as follows. On narrow screens stack the groups and allow each to collapse independently. Collapsing a group preserves its selections.
+All active groups must match (**AND**). An empty group imposes no restriction. Recompute from the full catalog, toggle the existing mini-cards and count each qualifying bird once. Keep zero-count options selectable. Preserve keyboard focus and announce the updated total politely.
 
-| Position | Group | Controls |
+| Order | Controls | Behavior |
 |---|---|---|
-| Top, full width | Editions | Ribbon buttons in two rows, one for Base Game and expansions, one for promotional packs |
-| Middle, left | Powers | Tinted power colors with activation timing, designation controls and an expandable category checklist with selected count |
-| Middle, center | Habitat & Nesting | Habitat and nest icons with labels, egg capacity range |
-| Middle, right | Food | Resource cost range, food icons and alternative payments from hand or board |
-| Bottom, full width | Bird Characteristics | Victory point range, wingspan range and wildcard options, beak direction |
+| Editions | Five Base Game and expansion buttons, then six promo buttons. Use compact labels, edition ribbons and full accessible names. | Match any selected edition (**OR**). All expansions excludes Base Game. Each bulk action preserves selections outside its subgroup. |
+| Power color | Five tinted buttons with color names and counts. Expose activation timing in tooltips and accessible text. | Match any selected color (**OR**). Pink with Base Game and European returns 17 birds. |
+| Habitat and food | Three habitat icons beside eight food dice. | Require all selected attributes in each group, with optional exact matching. |
+| Beak direction | Right, Left and Neither. | Each direction includes birds facing both ways unless Only is active. Selecting both requires both directions. Neither is exclusive. |
+| Nest type | Six independent toggles. | Match any selected printed type (**OR**), including explicit choices for Wild and No Nest. |
+| Numeric ranges | Victory points, egg capacity, resource cost and wingspan. | Apply each inclusive interval independently. |
 
-Use the same ribbon styles and power tints as the mini-cards. Mark selections with a check and outline in addition to color. Keep removable active-filter labels, the live match count, **Reset All Filters** and the detail action visible when Filters is collapsed. Allow clearing a single attribute or group. Reset all restores unrestricted ranges, default modes and the full catalog.
+Toggle individual editions and colors off by selecting them again. Retain **All expansions** and **All promo packs**. Omit group Clear buttons. Keep the count, removable labels, **Reset All Filters** and **View Bird Card Details** outside the collapsible panels. Reset all reopens Filters, clears selections and exact modes, resets ranges and wildcard choices, and restores the full catalog.
 
-## Matching and feedback
+### Responsive layout
 
-Start unrestricted. Apply every active attribute together (**AND**). Within editions, power colors or printed nest types, match any selected value (**OR**). Clicking a selected option removes it. Clearing the last choice removes that restriction. Pink plus Base Game and European therefore returns 17 pink birds in the source snapshot.
+- Below 54rem of available filter panel width, stack editions and promo packs, power colors, the icon grid, **Filter help** and the numeric ranges in that order.
+- At 54rem or wider, split the upper area into 60% and 40% columns with a subtle vertical divider. Keep editions, promos and colors on the left. Place the icon grid and help on the right. Adapt abbreviated edition labels to the width of their own column.
+- Keep the ranges below both columns. At viewport widths below 48rem use one column, from 48rem to below 75rem use two, and from 75rem use four. Top-align each range at its natural height so the wingspan presets do not stretch shorter controls.
+- Keep **Filter help** collapsed initially. Use a native disclosure beneath the nests to explain icon selection and exact matching. Associate the relevant guidance with each icon group for assistive technology.
 
-| Filter | Behavior |
+### Icon grid
+
+Center the grid within a maximum width of 23rem. Keep these three rows together on desktop and mobile. Vertical dividers separate the habitat and beak columns from the food dice. Row alignment has no effect on matching.
+
+| Habitat | Food | Food | Food | Beak |
+|---|---|---|---|---|
+| Forest | Invertebrate | Seed | Fruit | Right |
+| Grassland | Fish | Rodent | Nectar | Left |
+| Wetland | Wild | No Food | Empty | Neither |
+
+Place all six nests in a separate, equally spaced row spanning the grid, with horizontal dividers above and below. Keep the row intact on mobile.
+
+Use existing artwork with accessible group names and icon labels. Omit visible group headings and the Any/All switch. Style the food dice with CSS wood grain, bevels, shadows and lift and press feedback. Respect reduced motion. Use teal highlights and checkmarks for included icons and an amber ONLY badge for exact selections.
+
+### Beak direction
+
+Use the existing `beak_right` and `beak_left` flags. With no selection, accept all birds. A single directional button cycles through Include, Only and unselected on successive activations.
+
+| Selection | Required flags |
 |---|---|
-| Editions | Select individual sets. Bulk controls select all expansions or all promotional packs in their respective rows. Base Game is separate from the expansions. |
-| Power colors | Select one or more colors. Show the timing alongside each label. |
-| Power designations | For Predator, Flocking and Bonus Card independently, offer explicit Any, Include and Exclude states using the stored flags. |
-| Power categories | Offer the catalog categories (currently 15) with Any/All matching and a separate option for no assigned categories. |
-| Habitat | Offer Forest, Grassland and Wetland with Any/All matching. |
-| Nest type | Match printed types. Star and No nest are distinct choices. |
-| Beak direction | Choose Any, Left, Right, Both or Neither. Left and Right each include birds facing both ways. |
-| Food | Combine the resource range and Any/All ingredient choices within one payment option as described below. |
-| Text | After a short typing pause, match a partial common name, scientific name, permanent code or power phrase, case-insensitively. Preserve Find a Bird’s accent handling for common names. Offer a separate blank-power filter. |
+| Right | Right is true, regardless of Left |
+| Right ONLY | Right is true and Left is false |
+| Left | Left is true, regardless of Right |
+| Left ONLY | Left is true and Right is false |
+| Right and Left | Both are true |
+| Neither | Both are false |
 
-For multi-valued attributes default to **Any**. With more than one choice, **All** requires every selected value and permits additional values. A three-habitat bird qualifies for Forest and Wetland together. Always count a bird once.
+Selecting the opposite direction, even from Only, requires both flags. Selecting either active direction in that pair removes it immediately and leaves the other in Include. Neither clears both directions and any exact mode. Selecting Neither again clears it. Selecting a direction replaces Neither. Neither and the pair have no additional Only step.
+
+### Nest types
+
+Order the buttons **Bowl, Cavity, Ground, Platform, Wild, No Nest**. Each toggles on and off. A bird has one printed nest type, so adding a type broadens the selection. Clearing the last type removes the restriction.
+
+Wild matches only `nest_type = "star"`. For example, select Bowl and Wild to include both. No Nest matches only a null `nest_type`, independently of egg capacity. Reuse the slashed-circle No Food artwork without the wooden die and label it **No nest**. The two controls operate independently.
+
+### Habitat and food three-state buttons and exact sets
+
+Each group has an independent selection and exact-match flag. Each activation counts separately, with no double-click timing requirement. Support click, tap and keyboard activation.
+
+| Action | Result for that group | Indicator |
+|---|---|---|
+| Activate an unselected icon | Add it and enter **Include**. The bird must have every selected attribute. Extras are allowed. | Teal highlights and checks |
+| Activate any selected icon in Include | Enter **Only** for the entire selected set. The bird must have exactly those attributes. | Amber highlight and ONLY badge on every selected icon |
+| Activate any selected icon in Only | Remove that icon. Remaining selections return to Include. Removing the last icon restores Neutral. | Removed icon returns to its resting appearance |
+
+Adding a new icon during Only also returns that group to Include. Removing a summary label removes its icon immediately and clears exact mode for that group. Other groups retain their state. Show ONLY in the active labels. Use `aria-pressed` for selection and describe the current state, count and next action in accessible labels and tooltips.
+
+For example, selecting Forest and Wetland includes birds eligible for all three habitats. Activating Forest again requires exactly Forest and Wetland. Activating Forest once more leaves Wetland in Include mode. Forest ONLY corresponds to the Forester bonus.
 
 ### Contextual counts
 
-Show a count beside each categorical option. Apply all other attributes and evaluate that option on its own, ignoring the current selection for its attribute. For example, with Pink and Base Game selected, European still shows 5. Adding it brings the total from 12 to 17. For Pink and Base Game, Forest shows 4, Grassland 7 and Wetland 6. These counts overlap. They describe membership, not the predicted total after a click.
-
-Recompute from the full catalog on valid changes. Create mini-cards once and toggle their visibility. Keep keyboard focus on the control being adjusted. Preserve valid selections and report invalid choices, conflicting modes or bounds inline. Keep the last valid results while an entry is incomplete.
+- Edition, power color and nest controls report membership under all other restrictions, ignoring their own group. With Pink and Base Game selected, European shows 5. Adding it changes the total from 12 to 17.
+- Selected habitat and food icons report the current matching total. Unselected icons report how many birds would match after adding that icon. Include the other selections in its group and relax Only for that group, as the click would. Keep every other restriction active.
+- Selected beak icons report the matching total. An unselected opposite direction previews the intersection, even from Only. Neither previews replacing all directions, and a direction selected from Neither previews replacing it. Keep other groups active.
+- Counts overlap. Among the 12 pink Base Game birds, Forest shows 4, Grassland 7 and Wetland 6 before any habitat selection.
 
 ## Shared range control
 
-Use one reusable template, CSS treatment and JavaScript controller. The left stepper edits the minimum and the right edits the maximum. Between them, highlight the included interval on a horizontal track with two draggable handles. Show units and a short description such as **At least 5 VP**, **30–65 cm** or **Exactly 2 eggs**.
+Use one reusable template, CSS treatment and JavaScript controller. On wide screens show four controls across, reducing to two and then one on narrower screens. Place the heading and Reset above the track and the description below it, between the two steppers. The left stepper edits the minimum and the right edits the maximum. Between them, highlight the included interval on a horizontal track with two draggable handles. Show units and a short description such as **At least 5 VP**, **30–65 cm** or **Exactly 2 eggs**.
 
 | Attribute | Current bounds | Source |
 |---|---|---|
@@ -186,65 +230,80 @@ Derive bounds once from the complete catalog. Start each endpoint at its outer l
 
 An unrestricted wingspan includes numeric values and printed wildcards. Restricting either bound excludes wildcards unless **Include wildcards** is selected. **Wildcards only** temporarily disables the numeric controls and matches only null wingspans (12 in the current catalog). Restore the previous interval when leaving this mode. Clearing wingspan resets both options.
 
-## Resource cost and payment ingredients
+### Wingspan bonus presets
 
-Keep `food_cost` as the inherent printed cost for statistics per the [database design](database-design.md). Label the range **Resource Cost** and explain that each food token, card from hand or bird replaced on the board counts as one resource.
+Offer two mutually exclusive shortcuts from the [bonus cards](../../../data/compendium/bonus_cards.json). **Passerine Specialist** sets the upper bound to 30 cm inclusive. **Large Bird Specialist** sets the lower bound to 66 cm because the condition is strictly over 65 cm. Keep the opposite endpoint at the catalog limit. Both presets include wildcards by default under the [flightless bird rule](../../../data/compendium/rules/americas-standard.md#flightless-birds). Selecting the active preset again resets only wingspan. Manual edits update the selected preset indicator.
 
-On initial load, JavaScript sums the quantities in each `payable_costs` object once. Keep each derived total paired with its ingredients in memory. No extra JSON field is required. A bird matches if **one complete payment option satisfies both the inclusive range and the ingredient filter**.
+## Food symbols, None and resource cost
 
-Offer invertebrate, seed, fruit, fish, rodent, nectar, wild, card from hand and bird on board. Match positive quantities only. Wild matches an explicit wild ingredient. Offer Free for a zero-total option (`{}`). For example, separate seed-only and fish-only options cannot satisfy All with seed and fish.
+Keep `food_cost` as the inherent cost for statistics per the [database design](database-design.md). At page initialization [bird_filters.js](../../../app/portal/static/portal/js/compendium/bird_filters.js) derives three independent properties from the original `payable_costs` without adding fields to the server response.
 
-| Bird | Complete payment options | Matching exact costs |
+| Property | Derivation | Matching rule |
 |---|---|---|
-| Eastern Imperial Eagle | Three rodents, or replace any number of them one-for-one with cards from hand | 3 only |
-| Red Kite | One rodent plus one wild food, or one bird on the board | 1 or 2 |
+| Printed food symbols | Union of positive invertebrate, seed, fruit, fish, rodent, nectar and wild quantities across all alternatives. Count each type once. | Include requires containment. Only requires set equality. Wild represents an explicit wild symbol and never substitutes for a selected type. |
+| No food (`none`) | True if at least one option uses no food tokens, including a free option or payment entirely in cards. | When selected, require this flag in addition to the printed-symbol test. When unselected, ignore the flag even in Only mode. |
+| Resource totals | Sum quantities separately for each option. Each food token, card from hand or bird replaced on the board counts as one resource. A free option totals zero. | Any one total within the inclusive range qualifies. The total may come from a different alternative than the selected symbols. |
 
-Red Kite matches exactly 1 with Bird on board and exactly 2 with Rodent. It fails exactly 1 with Rodent and exactly 2 with Bird on board. Count it once when both alternatives qualify.
+**None ONLY** requires a no-food option and an empty printed food set. **Rodent + None ONLY** requires exactly Rodent as the printed food set and at least one no-food option. Invertebrate ONLY corresponds to Food Web Expert, regardless of how many invertebrates the card costs.
+
+| Bird | Alternatives | Expected searches |
+|---|---|---|
+| American Robin | One invertebrate or one fruit | Matches Invertebrate + Fruit, including Only, at exactly 1 resource. Fails exactly 2. |
+| Eastern Imperial Eagle | Three rodents with any number replaced one-for-one by cards from hand | Matches Rodent ONLY and Rodent + None ONLY. Every alternative costs 3. |
+| Red Kite | Rodent plus Wild, or one bird on the board | Matches Rodent + None in Include at exactly 1 or 2 resources. Fails Rodent ONLY because Wild is also printed. Matches Rodent + Wild ONLY even with the no-food alternative. |
+| Griffon Vulture | Free | Matches None ONLY and exactly 0 resources. |
 
 ## Fit with the application
 
-- Add a public browse route at `/compendium/birds/` and a same-page detail request endpoint in `portal/urls.py`. Keep HTTP handling in `portal/views/compendium.py`. Preserve existing search and profile routes.
-- Use a dedicated service function such as `get_bird_filter_options()` to prepare the ordered catalog in `portal/services/compendium/` from the [bird models](../../../app/portal/models/compendium/birds.py). Avoid per-bird queries. Embed data with Django’s `json_script` and derive the collection limit in JavaScript by counting Core birds once at initialization.
-- Keep matching separate from rendering in `portal/static/portal/js/compendium/`. Starting in Stage 3, use the Fetch API to submit the ordered matching codes and requested page. Keep the full collection in the browser between requests. Django validates and retrieves the submitted codes without reimplementing filter predicates.
-- Validate the collection and page in a Django form in `portal/forms/compendium.py`. Enforce the Core limit independently on the server. Reject empty, oversized, duplicate, or unknown codes and invalid pages. Validate membership with a lightweight code query. Slice the validated codes before calling [get_bird_cards()](../../../app/portal/services/compendium/bird_lookup.py) so only one page receives full relationship loading and presentation.
+- Serve `/compendium/birds/` publicly and accept CSRF-protected POST requests at `/compendium/birds/details/` for the same-page detail grid. Keep HTTP handling in `portal/views/compendium.py`. Preserve existing search and profile routes.
+- Use `get_bird_filter_options()` to prepare the ordered catalog in `portal/services/compendium/` from the [bird models](../../../app/portal/models/compendium/birds.py). Avoid per-bird queries. Embed data with Django’s `json_script` and derive the collection limit in JavaScript by counting Core birds once at initialization.
+- Keep matching separate from rendering in `portal/static/portal/js/compendium/`. Use the Fetch API to submit the ordered matching codes and requested page. Keep the full collection in the browser between requests. Django validates and retrieves the submitted codes without reimplementing filter predicates.
+- Validate the collection and page in `BirdCollectionForm` in `portal/forms/compendium.py`. Enforce the Core limit independently on the server. Reject empty, oversized, duplicate, or unknown codes and invalid pages. Validate membership with a lightweight code query. Slice the validated codes before calling [get_bird_cards()](../../../app/portal/services/compendium/bird_lookup.py) so only one page receives full relationship loading and presentation.
 - Return a Django-rendered HTML fragment with the grid and pagination. Reuse the presentation builder and adapt the [bird card template](../../../app/portal/templates/portal/compendium/_bird_card.html) for multiple cards, including appropriate headings and [photograph credits and failure handling](bird-card-photographs.md) for dynamically inserted images. Confirm gallery display permissions before publication.
 
 No schema changes or new dependencies are anticipated.
 
-## Implementation stages and acceptance checks
+## Implementation status and acceptance checks
 
-1. **Browsing foundation.** Deliver the 19-field catalog, landing-page link, compact grid, shared CSS ribbon component, and independently collapsible sections. Verify one mini-card per bird, all five power tints, unmarked Core cards, distinct expansion and promo ribbons, zero points, and wildcard wingspans. Check that ribbons clear long names at increased zoom, edition and power labels are accessible, and no photos load initially.
-2. **Interactive filtering.** Build the responsive panel, edition and color toggles, contextual counts, removable labels, reset and collection eligibility. Follow the Stage 2 plan below.
-3. **Detailed collection.** Connect View Bird Card Details to validated, paginated Django fragments. Verify same-page transitions, ordering, a partial last page, the complete Core collection, rejected requests, retries, stale responses, and clearing details after filter changes.
-4. **Categorical filters.** Add habitat, nest type, beak direction, power categories and designations. Check Any/All, inclusion and exclusion, overlapping counts, both-facing birds, and Star versus No nest.
-5. **Reusable numeric ranges.** Add egg capacity, victory points and wingspan. Check exact values including zero, coincident handles, blocked crossing, held buttons, direct entry, keyboard and touch dragging, wildcard modes and resets.
-6. **Payments and text.** Reuse the range for resource cost. Check the Eagle and Kite examples, free and wild payments, Any/All ingredients, accented names, blank powers and text combined with other criteria.
+The original stage numbers remain useful for tracking scope. Numeric ranges and food matching were implemented ahead of the remaining categorical controls. Status describes the code, without implying runtime verification.
 
-Use Django tests for serialization, validation, views, and page-sized retrieval. Check browser matching with controlled fixtures. Verify keyboard and mobile use, refresh behavior and existing Find a Bird behavior. Treat catalog counts as snapshot checks.
+| Stage | Status | Scope |
+|---|---|---|
+| 1. Browsing foundation | Implemented | Landing page, JSON catalog, compact linked cards, ribbons and collapsible sections |
+| 2. Interactive filtering | Implemented | Responsive panel, editions, colors, synchronized heading and summary counts, removable labels, reset and collection eligibility |
+| 3. Detailed collection | Implemented | Validated requests, paginated fragments, profile links, photo handling, retries and stale response protection |
+| 4. Categorical filters | Partial | Habitat, beak direction and nest filters implemented. Power categories and designations remain planned. |
+| 5. Numeric ranges | Implemented | Shared controls for points, eggs and wingspan, including wildcard handling and bonus presets |
+| 6. Payments and text | Partial | Independent resource cost and three-state food filtering implemented. Text search remains planned. |
 
-## Stage 2 implementation plan
+### Verification
 
-Activate the existing Filters section with editions and power colors only. Use the Stage 1 catalog and mini-card elements. No backend changes or additional requests are needed. Calculate whether the matching collection contains at least one bird and at most the Core count. Stage 3 adds the **View Bird Card Details** button and retrieval.
+Use [browse tests](../../../app/portal/tests/test_bird_browse.py) and [collection tests](../../../app/portal/tests/test_bird_collection.py) for Django coverage. Check browser interactions separately. The following counts come from the current source snapshot and assume all unrelated filters are clear.
 
-Use labeled toggle buttons with `aria-pressed`. Bulk selections preserve choices outside their subgroup. Keep zero-count choices visible and selectable. Show a clear empty-result message while retaining the controls. Announce the live total politely and keep the active labels and reset action available when the panel is collapsed.
+| Icon | First activation (Include) | Second (Only) | Third (Neutral) |
+|---|---:|---:|---:|
+| Invertebrate | 450 | 87 | 707 |
+| Forest | 363 | 177 | 707 |
+| No Food | 15 | 7 | 707 |
+| Right | 390 | 387 | 707 |
+| Left | 291 | 288 | 707 |
 
-### Planned files under `app/portal/`
+- Select Right ONLY and add Left. Expect Great Spotted Kiwi, Common Loon and Little Grebe. Remove Right to recover 291. Select Neither for 29, then Right for 390. Check that removed selections disappear from the summary.
+- Check Bowl (153), Cavity (151), Ground (173), Platform (134), Wild (88) and No Nest (8). Bowl plus Wild gives 241. Wild plus No Nest gives 96. Confirm that removing the last nest restores 707. With No Food selected, toggling No Nest on and off should restore 15.
+- Check the stacked and split layouts on either side of the 54rem panel breakpoint. Verify the six nests stay together, the range panels have natural heights and opening or closing Filter help preserves selections.
+- Compare the two live counts after filtering, collapsing Filters, removing a label and resetting. Check that a screen reader announces the result once.
 
-| File | Change |
-|---|---|
-| `templates/portal/compendium/_bird_filters.html` | Create the edition and power color controls with bulk and group actions. |
-| `static/portal/js/compendium/bird_filters.js` | Create a module for in-memory selections, matching, contextual counts and collection eligibility independent of the DOM. |
-| `templates/portal/compendium/bird_browse.html` | Reveal the filter panel, include the controls and add the summary and empty state. |
-| `static/portal/js/compendium/bird_browse.js` | Connect controls to the filtering module and update the existing grid, counts and removable labels. |
-| `static/portal/css/bird_browse.css` | Style responsive controls and selection states using shared power tints and existing edition ribbons. |
-| `tests/test_bird_browse.py` | Extend template and catalog metadata coverage. |
-
-### Stage 2 browser checks
-
-- Select Pink (51), add Base Game (12), then add European (17). Check that European shows 5 before selection. Remove individual labels and clear each group independently.
+- Verify the examples above, including simultaneous exact food and habitat selections. Add and remove icons and confirm that only the edited group returns to Include. Check labels, tooltips, keyboard and touch behavior.
 - Select Base Game and Teal for zero matches. Clear Teal to recover 180 eligible birds. European plus four promo packs gives 181, above the limit.
-- Check that bulk selection preserves Base Game, keyboard navigation skips hidden cards and collapsing either section preserves selections.
-- Verify that filter changes leave the address bar unchanged and issue no requests. Both **Reset All Filters** and a page refresh should show all 707 birds with no active filters.
+- Check that bulk actions preserve Base Game, keyboard navigation skips hidden cards and collapsing either panel preserves selections. Filtering leaves the URL unchanged and issues no catalog requests.
+- Check zero values, coincident handles, blocked crossing, held buttons, invalid typed values, keyboard and touch dragging, and preset boundaries at 30/31 and 65/66 cm.
+- Verify profile links, photo failures, a partial last page, the complete Core collection, rejected requests and retries. Changing filters during retrieval must prevent stale details from appearing. Reset all and refresh should each restore 707 birds.
+
+### Remaining filter design
+
+- **Power designations** — Offer Any, Include and Exclude independently for Predator, Flocking and Bonus Card.
+- **Power categories** — Use an expandable checklist with a selected count, Any/All matching and a separate option for no assigned categories.
+- **Text** — Place a search above Filters. After a short typing pause, match partial common names, scientific names, permanent codes or power phrases case-insensitively. Preserve Find a Bird’s accent handling and offer a blank-power choice.
 
 ## Scope exclusions
 

@@ -75,6 +75,16 @@ Check status:
 docker compose   -f docker-compose.yml   -f docker-compose.dev.yml   ps
 ```
 
+### Refresh static files during development
+
+The Django entrypoint runs `collectstatic` at container startup. Nginx serves the collected copies from the shared `static_data` volume. After editing or adding CSS, JavaScript, images or other static files while the development containers are running, run this command from the project root in a second terminal.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml exec django python manage.py collectstatic --noinput
+```
+
+Refresh the local site in your browser. If cached assets still appear, use a hard refresh (`Ctrl+Shift+R`). No container restart or image rebuild is needed.
+
 ## Environment Configuration
 
 The real `.env` is not committed to Git.

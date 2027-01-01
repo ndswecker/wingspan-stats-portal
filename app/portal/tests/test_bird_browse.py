@@ -66,6 +66,18 @@ class BirdBrowseTests(TestCase):
         self.assertEqual(catalog["editions"]["european"], "European Expansion")
         self.assertEqual(catalog["power_colors"]["white"]["activation_timing"], "When Played")
 
+    def test_power_category_controls_and_full_labels(self):
+        response = self.client.get(reverse("portal:bird-browse"))
+        self.assertContains(response, '<details class="bird-power-categories mt-2">', count=1)
+        self.assertContains(response, 'id="category-selection"', count=1)
+        self.assertContains(response, 'id="category-options"', count=1)
+        self.assertContains(response, 'name="category-mode" value="any" checked', count=1)
+        self.assertContains(response, 'name="category-mode" value="all"', count=1)
+        self.assertEqual(response.context["catalog"]["power_categories"], {
+            "tucking": "Tucking",
+            "alternative_payment": "Alternative Payment",
+        })
+
     def test_filter_record_matches_source_without_profile_fields(self):
         excluded = {"flavor_text", "ebird_species_code", "macaulay_asset_id", "photographer"}
         expected = {k: v for k, v in self.kite.items() if k not in excluded}
@@ -105,20 +117,103 @@ class BirdBrowseTests(TestCase):
         self.assertEqual(len(catalog["birds"]), 3)
         self.assertEqual(catalog["birds"][-1]["power_text"], text)
 
+    def test_search_precedes_filters_and_has_all_searchable_fields(self):
+        response = self.client.get(reverse("portal:bird-browse"))
+        self.assertContains(response, 'type="search" id="bird-browse-search"', count=1)
+        self.assertContains(response, 'for="bird-browse-search"', count=1)
+        self.assertLess(
+            response.content.index(b'id="bird-browse-search"'),
+            response.content.index(b'aria-controls="bird-filters"'),
+        )
+        for bird in response.context["catalog"]["birds"]:
+            for field in ("common_name", "scientific_name", "code", "power_text"):
+                self.assertIsInstance(bird[field], str)
+
     def test_filter_panel_and_summary(self):
         response = self.client.get(reverse("portal:bird-browse"))
         self.assertTemplateUsed(response, "portal/compendium/_bird_filters.html")
         for element in (
             "edition-options", "promo-options", "power-options", "bird-filter-option",
             "select-expansions", "select-promos", "active-bird-filters",
-            "reset-bird-filters", "bird-filter-message", "bird-count",
+            "reset-bird-filters", "bird-filter-message", "bird-count", "bird-filter-count",
         ):
             with self.subTest(element=element):
                 self.assertContains(response, f'id="{element}"', count=1)
         self.assertContains(response, 'aria-pressed="false"')
         self.assertContains(response, 'aria-live="polite"')
-        self.assertContains(response, 'data-clear="editions"')
-        self.assertContains(response, 'data-clear="powerColors"')
+        self.assertNotContains(response, 'data-clear="editions"')
+        self.assertNotContains(response, 'data-clear="powerColors"')
+
+    def test_filter_help_starts_collapsed_and_describes_icon_groups(self):
+        response = self.client.get(reverse("portal:bird-browse"))
+        self.assertContains(response, '<details class="bird-filter-help">', count=1)
+        self.assertContains(response, '<summary>Filter help</summary>', count=1)
+        self.assertContains(response, 'aria-describedby="nest-guide"', count=1)
+        self.assertContains(response, 'id="nest-guide"', count=1)
+        self.assertContains(response, 'id="attribute-guide"', count=1)
+        self.assertContains(response, 'aria-describedby="attribute-guide"', count=3)
+        self.assertContains(response, "ONLY that set")
+
+    def test_power_designation_controls(self):
+        response = self.client.get(reverse("portal:bird-browse"))
+        self.assertContains(response, 'aria-label="Power designations"', count=1)
+        self.assertContains(response, 'aria-describedby="designation-guide"', count=1)
+        self.assertContains(response, 'id="designation-guide"', count=1)
+        self.assertContains(response, 'data-designation="', count=3)
+        for field, icon, label in (
+            ("is_predator", "predator", "Predator"),
+            ("is_flocking", "flocking", "Flocking"),
+            ("has_bonus_card_power", "bonus-cards", "Bonus Card"),
+        ):
+            with self.subTest(field=field):
+                self.assertContains(response, f'data-designation="{field}" aria-pressed="false"', count=1)
+                self.assertContains(response, f'icons/powers/{icon}.webp" alt="{label}"', count=1)
+
+    def test_nest_filter_controls(self):
+        response = self.client.get(reverse("portal:bird-browse"))
+        self.assertContains(response, 'aria-label="Nest type"')
+        self.assertContains(response, 'data-nest="', count=6)
+        for nest in ("bowl", "cavity", "ground", "platform", "star", "none"):
+            with self.subTest(nest=nest):
+                self.assertContains(response, f'data-nest="{nest}" aria-pressed="false"', count=1)
+                if nest != "none":
+                    self.assertContains(response, f"icons/nests/{nest}.webp", count=1)
+        self.assertContains(response, 'icons/food/free.webp" alt="No nest"')
+
+    def test_beak_filter_controls(self):
+        response = self.client.get(reverse("portal:bird-browse"))
+        self.assertContains(response, 'aria-label="Beak direction"')
+        self.assertContains(response, 'data-beak="', count=3)
+        positions = []
+        for direction in ("right", "left", "neither"):
+            selector = f'data-beak="{direction}" aria-pressed="false"'
+            self.assertContains(response, selector, count=1)
+            self.assertContains(response, f"icons/beaks/{direction}.webp")
+            positions.append(response.content.index(selector.encode()))
+        self.assertEqual(positions, sorted(positions))
+
+    def test_habitat_filter_controls(self):
+        response = self.client.get(reverse("portal:bird-browse"))
+        self.assertNotContains(response, 'data-clear="habitats"')
+        self.assertContains(response, 'role="group" aria-label="Habitat"')
+        self.assertContains(response, 'data-habitat="', count=3)
+        for habitat in ("forest", "grassland", "wetland"):
+            with self.subTest(habitat=habitat):
+                self.assertContains(response, f'data-habitat="{habitat}" aria-pressed="false"')
+                self.assertContains(response, f"icons/habitats/{habitat}.webp")
+        self.assertNotContains(response, 'name="habitat-mode"')
+
+    def test_food_filter_controls(self):
+        response = self.client.get(reverse("portal:bird-browse"))
+        self.assertNotContains(response, 'data-clear="foods"')
+        self.assertContains(response, 'role="group" aria-label="Food types"')
+        self.assertContains(response, 'data-food="', count=8)
+        for food in ("invertebrate", "seed", "fruit", "fish", "rodent", "nectar", "wild", "none"):
+            with self.subTest(food=food):
+                self.assertContains(response, f'data-food="{food}" aria-pressed="false"', count=1)
+                if food != "none":
+                    self.assertContains(response, f"icons/food/{food}.webp", count=1)
+        self.assertContains(response, 'icons/food/free.webp" alt="No food"')
 
     def test_numeric_filter_controls(self):
         response = self.client.get(reverse("portal:bird-browse"))

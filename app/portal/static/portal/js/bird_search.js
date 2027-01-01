@@ -1,3 +1,5 @@
+import { normalizeSearchText } from "./compendium/search_text.js";
+
 const input = document.getElementById("bird-search");
 const code = input.form.elements.namedItem("bird");
 const suggestions = document.getElementById("bird-suggestions");
@@ -8,16 +10,6 @@ const birds = JSON.parse(document.getElementById("bird-options").textContent).ma
     searchCode: normalizeSearchText(bird.code),
 }));
 let activeIndex = -1;
-
-function normalizeSearchText(value) {
-    return value
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/\p{M}/gu, "")
-        .replace(/['’]/g, "")
-        .replace(/[-\s]+/g, " ")
-        .trim();
-}
 
 function closeSuggestions() {
     activeIndex = -1;

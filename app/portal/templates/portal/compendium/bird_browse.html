@@ -23,11 +23,18 @@
     <p>Browsing the catalog requires JavaScript. <a href="{% url 'portal:compendium-home' %}">Return to the Compendium</a>.</p>
 </noscript>
 <div id="bird-browser" class="accordion" hidden>
+    <div class="mb-2" role="search">
+        <label class="visually-hidden" for="bird-browse-search">
+            Search by common name, scientific name, bird code or power text
+        </label>
+        <input type="search" id="bird-browse-search" class="form-control" autocomplete="off"
+               placeholder="Search names, bird codes or power text" aria-controls="bird-grid">
+    </div>
     <section class="accordion-item">
         <h2 class="accordion-header">
             <button class="accordion-button" type="button" data-bs-toggle="collapse"
                     data-bs-target="#bird-filters" aria-expanded="true" aria-controls="bird-filters">
-                Filters
+                Filters <span class="ms-2 small" id="bird-filter-count"></span>
             </button>
         </h2>
         <div id="bird-filters" class="accordion-collapse collapse show">

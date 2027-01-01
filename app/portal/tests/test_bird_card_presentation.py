@@ -12,8 +12,28 @@ class BirdCardPresentationTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         dataset = load_compendium(settings.BASE_DIR.parent / "data" / "compendium")
-        eagle = next(card for card in dataset.bird_cards if card["code"] == "bald-eagle")
-        import_birds([eagle], import_references(dataset.references))
+        codes = {"bald-eagle", "bonellis-eagle", "eurasian-hobby", "american-robin", "black-vulture"}
+        birds = [card for card in dataset.bird_cards if card["code"] in codes]
+        import_birds(birds, import_references(dataset.references))
+
+    def test_header_shows_standard_costs_and_marks_substitutions_once(self):
+        for code, options, total, marked in (
+            ("bonellis-eagle", [["Rodent", "Rodent", "Rodent"]], 4, True),
+            ("eurasian-hobby", [["Invertebrate"], ["Rodent"]], 3, True),
+            ("american-robin", [["Invertebrate"], ["Fruit"]], 2, False),
+            ("black-vulture", [["Free"]], 1, False),
+        ):
+            with self.subTest(code=code):
+                response = self.client.get(reverse("portal:bird-detail", kwargs={"code": code}))
+                card = response.context["card"]
+                self.assertEqual(len(card.bird.payable_costs), total)
+                self.assertEqual(
+                    [[icon.label for icon in option.icons] for option in card.payment_options],
+                    options,
+                )
+                self.assertContains(response, 'class="bird-card-payment-marker"', count=int(marked))
+                if marked:
+                    self.assertContains(response, 'class="visually-hidden">Alternative payment available.')
 
     def test_photograph_and_species_link_are_independent(self):
         url = reverse("portal:bird-detail", kwargs={"code": "bald-eagle"})

@@ -22,6 +22,13 @@ class BirdCollectionTests(TestCase):
         cls.codes = [bird["code"] for bird in reversed(core)]
         cls.url = reverse("portal:bird-collection")
 
+    def test_collection_marks_board_replacement_without_listing_it_in_header(self):
+        response = self.client.post(self.url, {"codes": ["red-kite"], "page": 1})
+        self.assertContains(response, 'class="bird-card-payment-marker"', count=1)
+        self.assertContains(response, 'alt="Rodent"')
+        self.assertContains(response, 'alt="Wild"')
+        self.assertNotContains(response, "Bird on Board")
+
     def test_post_only_and_csrf_protected(self):
         self.assertEqual(self.url, "/compendium/birds/details/")
         self.assertEqual(self.client.get(self.url).status_code, 405)

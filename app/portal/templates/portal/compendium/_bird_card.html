@@ -7,7 +7,7 @@
             </div>
             <div class="bird-card-food">
                 <span class="visually-hidden">Payment options</span>
-                {% include "portal/compendium/_food_cost_icons.html" with payment_options=card.payment_options only %}
+                {% include "portal/compendium/_food_cost_icons.html" with card=card only %}
             </div>
         </div>
         <div class="p-3 text-end">

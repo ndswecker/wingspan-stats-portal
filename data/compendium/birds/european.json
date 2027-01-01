@@ -1135,7 +1135,7 @@
         "beak_left": true,
         "beak_right": false,
         "flavor_text": "This falcon catches insects and birds in flight.",
-        "food_cost": 2,
+        "food_cost": 1,
         "habitats": [
             "forest",
             "grassland",
@@ -1147,7 +1147,9 @@
         ],
         "payable_costs": [
             {
-                "invertebrate": 1,
+                "invertebrate": 1
+            },
+            {
                 "rodent": 1
             },
             {

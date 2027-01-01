@@ -73,15 +73,38 @@
     display: none;
 }
 
-.bird-filter-panel > [role="group"] {
+.bird-filter-panel {
+    padding: 0.75rem;
+    container-type: inline-size;
+}
+
+.bird-filter-top {
     display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
 }
 
-.bird-filter-panel > [role="group"] > div {
-    grid-column: 1 / -1;
+@container (min-width: 54rem) {
+    .bird-filter-top {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 1rem;
+    }
+
+    .bird-filter-attributes {
+        border-inline-start: 1px solid #bdb5a8;
+        padding-inline-start: 1rem;
+    }
+}
+
+.bird-filter-categories {
+    container-type: inline-size;
+}
+
+.bird-filter-categories > [role="group"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 0.25rem;
 }
 
 .bird-filter-bulk {
@@ -94,8 +117,93 @@
 
 .bird-options {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
-    gap: 0.4rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+    gap: 4px;
+}
+
+#edition-options {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+#promo-options {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+#edition-options .bird-option,
+#promo-options .bird-option {
+    --ribbon-size: 1rem;
+    padding-inline: 3px;
+}
+
+.edition-short {
+    display: none;
+}
+
+@container (max-width: 30rem) {
+    #promo-options .edition-long {
+        display: none;
+    }
+
+    #promo-options .edition-short {
+        display: inline;
+    }
+
+    #edition-options .bird-option-name {
+        font-size: 0.75rem;
+    }
+}
+
+@container (max-width: 22rem) {
+    #edition-options .edition-long {
+        display: none;
+    }
+
+    #edition-options .edition-short {
+        display: inline;
+    }
+}
+
+@container (max-width: 17.75rem) {
+    #promo-options {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.bird-power-categories {
+    border-block: 1px solid #bdb5a8;
+    padding-block: 0.5rem;
+}
+
+.bird-power-categories summary {
+    color: #265e62;
+}
+
+#category-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#category-options .bird-option {
+    padding-inline: 0.375rem;
+}
+
+@container (min-width: 36rem) {
+    #category-options {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 60rem) {
+    #category-options {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+}
+
+#power-options {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.5rem), 1fr));
+}
+
+.bird-option[data-power] {
+    padding-inline: 2px;
 }
 
 .bird-option {
@@ -103,13 +211,14 @@
     display: grid;
     justify-items: center;
     align-content: center;
-    gap: 0.15rem;
-    padding: 0.4rem 1.125rem;
+    --ribbon-size: 1.25rem;
+    min-height: 44px;
+    padding: 3px 0.875rem;
     color: #30291f;
     background: var(--power-tint, #fff);
     border: 1px solid #bdb5a8;
     border-radius: 0.35rem;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     line-height: 1.25;
     overflow-wrap: anywhere;
 }
@@ -138,8 +247,9 @@
 .bird-option[aria-pressed="true"]::after {
     content: "✓";
     position: absolute;
-    top: 0.2rem;
-    right: 0.35rem;
+    bottom: 0.125rem;
+    right: 0.2rem;
+    font-size: 0.6875rem;
     font-weight: bold;
 }
 
@@ -191,4 +301,146 @@
 
 .bird-collection-grid .bird-card-power h4 {
     --icon-size: 1.5em;
+}
+
+.bird-icon-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+    max-width: 23rem;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.food-group {
+    border-inline: 1px solid #bdb5a8;
+    padding-inline: min(2%, 0.5rem);
+}
+
+#habitat-options,
+#beak-options,
+#food-options {
+    display: grid;
+    grid-template-rows: repeat(3, 3.5rem);
+    place-items: center;
+    row-gap: 0.5rem;
+}
+
+#food-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#nest-options,
+#designation-options {
+    grid-column: 1 / -1;
+    display: grid;
+    place-items: center;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid #bdb5a8;
+}
+
+#nest-options {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-top: 0.5rem;
+    border-top: 1px solid #bdb5a8;
+}
+
+#designation-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bird-filter-help {
+    max-width: 36rem;
+    margin: 0.5rem auto 0;
+    font-size: 0.875rem;
+}
+
+.bird-filter-help summary {
+    text-align: center;
+    color: #265e62;
+    text-decoration: underline;
+}
+
+.bird-icon-group button {
+    position: relative;
+    width: min(100%, 3.5rem);
+    height: 3.5rem;
+    background: transparent;
+    padding: 0;
+    border: 0;
+}
+
+.bird-icon-group img {
+    max-width: 100%;
+    width: 2.875rem;
+    height: 2.875rem;
+    object-fit: contain;
+    transition: transform 120ms ease;
+}
+
+@media (hover: hover) {
+    .bird-icon-group button:hover img {
+        transform: scale(1.06);
+        filter: drop-shadow(0 2px 2px #30291f52);
+    }
+}
+
+.bird-icon-group button[aria-pressed="true"] img {
+    filter: drop-shadow(0 0 1px white) drop-shadow(0 0 4px #16615e);
+}
+
+.bird-icon-group button[aria-pressed="true"]::after {
+    content: "✓";
+    position: absolute;
+    bottom: 0.125rem;
+    right: 0.125rem;
+    width: 1rem;
+    border-radius: 50%;
+    background: #174448;
+    color: white;
+    font: bold 0.75rem/1rem sans-serif;
+}
+
+.bird-icon-group button.is-excluded img {
+    filter: drop-shadow(0 0 1px white) drop-shadow(0 0 4px #af2929);
+}
+
+.bird-icon-group button.is-excluded::after {
+    content: "✕";
+    background: #a02020;
+}
+
+#active-bird-filters button.is-excluded {
+    background: #fff0ef;
+    color: #841d1d;
+    border-color: #c98989;
+}
+
+.bird-icon-group button:active img {
+    transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bird-icon-group button:is(:hover, :active) img {
+        transition: none;
+        transform: none;
+    }
+}
+
+.bird-icon-group button.is-exact img {
+    filter: drop-shadow(0 0 1px #a85b00) drop-shadow(0 0 4px #e3a12a);
+}
+
+.bird-icon-group button.is-exact::after,
+#food-options .food-die.is-exact .food-die-face::after {
+    content: "ONLY";
+    right: 50%;
+    bottom: -0.2rem;
+    transform: translateX(50%);
+    width: auto;
+    padding: 0 0.2rem;
+    background: #ffca58;
+    color: #452500;
+    border: 1px solid #965000;
+    border-radius: 0.25rem;
+    font: bold 0.625rem/1.2 sans-serif;
 }

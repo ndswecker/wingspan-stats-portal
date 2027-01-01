@@ -1,36 +1,40 @@
 <div class="bird-range" data-range="{{ key }}" data-unit="{{ unit }}">
-    <div class="d-flex align-items-center justify-content-between gap-1">
-        <h3 class="h6 mb-0">{{ label }}</h3>
-        <button type="button" class="range-reset" aria-label="Reset {{ label }}">Reset</button>
+    <div class="range-layout">
+        <div class="range-heading">
+            <h3 class="h6 mb-0">{{ label }}</h3>
+            <button type="button" class="range-reset" aria-label="Reset {{ label }}">Reset</button>
+        </div>
+        <fieldset class="range-controls">
+            <legend class="visually-hidden">{{ label }}</legend>
+            <div class="range-stepper">
+                <button type="button" data-step="1" aria-label="Increase minimum {{ label }}">▲</button>
+                <input type="number" step="1" inputmode="numeric" aria-label="Minimum {{ label }}"
+                       aria-describedby="{{ key }}-error" autocomplete="off">
+                <button type="button" data-step="-1" aria-label="Decrease minimum {{ label }}">▼</button>
+            </div>
+            <div class="range-track">
+                <input type="range" step="1" aria-label="Minimum {{ label }}">
+                <input type="range" step="1" aria-label="Maximum {{ label }}">
+            </div>
+            <div class="range-stepper">
+                <button type="button" data-step="1" aria-label="Increase maximum {{ label }}">▲</button>
+                <input type="number" step="1" inputmode="numeric" aria-label="Maximum {{ label }}"
+                       aria-describedby="{{ key }}-error" autocomplete="off">
+                <button type="button" data-step="-1" aria-label="Decrease maximum {{ label }}">▼</button>
+            </div>
+        </fieldset>
+        <p class="range-description mb-0 text-center"></p>
     </div>
-    <fieldset class="range-controls">
-        <legend class="visually-hidden">{{ label }}</legend>
-        <div class="range-stepper">
-            <button type="button" data-step="1" aria-label="Increase minimum {{ label }}">▲</button>
-            <input type="number" step="1" inputmode="numeric" aria-label="Minimum {{ label }}"
-                   aria-describedby="{{ key }}-error" autocomplete="off">
-            <button type="button" data-step="-1" aria-label="Decrease minimum {{ label }}">▼</button>
-        </div>
-        <div class="range-track">
-            <input type="range" step="1" aria-label="Minimum {{ label }}">
-            <input type="range" step="1" aria-label="Maximum {{ label }}">
-        </div>
-        <div class="range-stepper">
-            <button type="button" data-step="1" aria-label="Increase maximum {{ label }}">▲</button>
-            <input type="number" step="1" inputmode="numeric" aria-label="Maximum {{ label }}"
-                   aria-describedby="{{ key }}-error" autocomplete="off">
-            <button type="button" data-step="-1" aria-label="Decrease maximum {{ label }}">▼</button>
-        </div>
-    </fieldset>
-    <p class="range-description mb-0 text-center"></p>
     <p id="{{ key }}-error" class="range-error text-danger mb-0" role="alert"></p>
     {% if key == "wingspan_cm" %}
         <div class="wingspan-presets" role="group" aria-label="Bonus card wingspans">
             <button type="button" aria-pressed="false" data-max="30">Passerine Specialist (≤ 30 cm)</button>
             <button type="button" aria-pressed="false" data-min="66">Large Bird Specialist (&gt; 65 cm)</button>
         </div>
-        <label><input type="checkbox" id="include-wildcards" autocomplete="off"> Include wildcards (*)</label>
-        <label><input type="checkbox" id="only-wildcards" autocomplete="off"> Wildcards only</label>
+        <div class="wingspan-modes">
+            <label><input type="checkbox" id="include-wildcards" autocomplete="off"> Include wildcards (*)</label>
+            <label><input type="checkbox" id="only-wildcards" autocomplete="off"> Wildcards only</label>
+        </div>
     {% elif key == "resource_cost" %}
         <small>Count each food token, card from hand or bird replaced on the board as one resource.</small>
     {% endif %}

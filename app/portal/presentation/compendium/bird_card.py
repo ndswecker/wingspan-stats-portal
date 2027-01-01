@@ -35,6 +35,7 @@ class BirdCardPresentation:
     ebird_url: str | None
     habitat_icon: IconData
     payment_options: tuple[PaymentOptionPresentation, ...]
+    has_alternative_payment: bool
     nest_icon: IconData | None
     beak_icon: IconData
     power_icons: tuple[IconData, ...]
@@ -71,12 +72,20 @@ def build_bird_card_presentation(bird: BirdCardData) -> BirdCardPresentation:
     if bird.ebird_species_code:
         ebird_url = f"https://ebird.org/species/{bird.ebird_species_code}"
 
+    # Card substitutions belong to the power text. Keep each ordinary food
+    # alternative (including a free payment) intact in the header.
+    standard_costs = tuple(
+        cost for cost in bird.payable_costs
+        if not cost.card_in_hand and not cost.card_on_board
+    )
+
     return BirdCardPresentation(
         bird=bird,
         photograph=photograph,
         ebird_url=ebird_url,
         habitat_icon=build_habitat_icon(bird.habitats),
-        payment_options=build_payment_options(bird.payable_costs),
+        payment_options=build_payment_options(standard_costs),
+        has_alternative_payment=len(standard_costs) < len(bird.payable_costs),
         nest_icon=build_nest_icon(bird.nest_type),
         beak_icon=build_beak_icon(bird.beak_direction),
         power_icons=tuple(POWER_ICONS[label] for label in bird.designations),

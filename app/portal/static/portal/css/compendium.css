@@ -63,6 +63,15 @@
 
 .bird-card-payment-option {
     min-width: 0;
+    flex-wrap: nowrap;
+}
+
+.bird-card-payment-marker {
+    align-self: flex-start;
+    top: 0;
+    margin-inline-start: -0.15rem;
+    font-size: 1.1rem;
+    line-height: 1;
 }
 
 .bird-card-beak {
@@ -184,3 +193,98 @@
 .edition-ribbon[data-edition="promoEurope"] { --edition-mark: "EU"; --edition-color: #295d98; }
 .edition-ribbon[data-edition="promoAsia"] { --edition-mark: "AS"; --edition-color: #a12561; }
 .edition-ribbon[data-edition="promoNZ"] { --edition-mark: "NZ"; --edition-color: #146363; }
+
+/* Keep the hit area still while the wooden face lifts and settles. */
+.food-die {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 3.5rem;
+    min-height: 2.75rem;
+    padding: 4px;
+    border: 0;
+    border-radius: 0.75rem;
+    background: transparent;
+    touch-action: manipulation;
+}
+
+.food-die-face {
+    --die-depth: 4px;
+    --die-shadow: 2px 6px 5px rgb(72 42 14 / 26%);
+    --die-ring: transparent;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid #ae814c;
+    border-radius: 21%;
+    background:
+        repeating-linear-gradient(102deg, #995c1610 0, transparent 1px 5px, #fff7df42 6px 7px),
+        repeating-radial-gradient(ellipse 35% 160% at -10% 80%, transparent 0 12%, #ab692510 14%, transparent 17%),
+        linear-gradient(145deg, #fff2d7, #f4dbaf 60%, #e7c08c);
+    box-shadow:
+        inset 1px 2px 1px #fff9e8,
+        inset -2px -2px 2px #bb854785,
+        0 0 0 2px var(--die-ring),
+        1px calc(var(--die-depth) / 2) 0 #c2965e,
+        2px var(--die-depth) 0 #956634,
+        var(--die-shadow);
+    transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.food-die-face img {
+    position: absolute;
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+}
+
+@media (hover: hover) {
+    .food-die:hover .food-die-face {
+        --die-shadow: 3px 8px 7px rgb(72 42 14 / 30%);
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+    }
+}
+
+.food-die[aria-pressed="true"] .food-die-face {
+    --die-depth: 2px;
+    --die-ring: #16615e;
+    --die-shadow: 0 2px 7px 2px rgb(22 97 94 / 35%);
+    transform: translateY(2px);
+}
+
+.food-die[aria-pressed="true"] .food-die-face::after {
+    content: "✓";
+    position: absolute;
+    bottom: -3px;
+    right: -3px;
+    width: 1rem;
+    border-radius: 50%;
+    background: #174448;
+    color: white;
+    font: bold 0.75rem/1rem sans-serif;
+    text-align: center;
+}
+
+.food-die:active .food-die-face {
+    --die-depth: 1px;
+    --die-shadow: 1px 2px 2px rgb(72 42 14 / 22%);
+    transform: translate(1px, 3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .food-die .food-die-face {
+        transition: none;
+    }
+
+    .food-die:is(:hover, :active, [aria-pressed="true"]) .food-die-face {
+        transform: none;
+    }
+}
+
+.food-die.is-exact .food-die-face {
+    --die-ring: #a85b00;
+    --die-shadow: 0 2px 7px 2px rgb(217 137 12 / 45%);
+}

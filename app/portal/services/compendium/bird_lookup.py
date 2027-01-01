@@ -61,6 +61,7 @@ def get_bird_filter_options() -> dict:
     birds = []
     editions = {}
     colors = {}
+    categories = {}
     queryset = _bird_card_queryset().defer(
         "flavor_text", "photographer", "macaulay_asset_id", "ebird_species_code",
     ).order_by("common_name", "code")
@@ -71,11 +72,21 @@ def get_bird_filter_options() -> dict:
             "name": bird.power_color.name,
             "activation_timing": bird.power_color.activation_timing,
         }
-        birds.append(_build_bird_filter_option(bird, color))
-    return {"birds": birds, "editions": editions, "power_colors": colors}
+        bird_categories = {
+            _reference_code(category.name): category.name
+            for category in bird.power_categories.all()
+        }
+        categories.update(bird_categories)
+        birds.append(_build_bird_filter_option(bird, color, list(bird_categories)))
+    return {
+        "birds": birds,
+        "editions": editions,
+        "power_colors": colors,
+        "power_categories": categories,
+    }
 
 
-def _build_bird_filter_option(bird: BirdCard, color: str) -> dict:
+def _build_bird_filter_option(bird: BirdCard, color: str, categories: list[str]) -> dict:
     """Keep payment alternatives intact, including an empty object for free."""
     return {
         "code": bird.code,
@@ -95,9 +106,7 @@ def _build_bird_filter_option(bird: BirdCard, color: str) -> dict:
         "beak_right": bird.beak_right,
         "food_cost": bird.food_cost,
         "habitats": [_reference_code(h.name) for h in bird.habitats.all()],
-        "power_categories": [
-            _reference_code(category.name) for category in bird.power_categories.all()
-        ],
+        "power_categories": categories,
         "payable_costs": [
             {key: getattr(cost, key) for key in PAYMENT_FIELDS if getattr(cost, key)}
             for cost in bird.payable_costs.all()
