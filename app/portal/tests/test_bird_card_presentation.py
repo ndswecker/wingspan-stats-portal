@@ -49,3 +49,19 @@ class BirdCardPresentationTests(TestCase):
                     self.assertContains(response, 'href="https://ebird.org/species/baleag"')
                 else:
                     self.assertNotContains(response, "View on eBird")
+
+    def test_power_designations_are_independent_of_inline_icons(self):
+        text = "After [predator], draw 1 [card]. <example> [bee]"
+        BirdCard.objects.filter(code="bald-eagle").update(
+            power_text=text, is_predator=False, is_flocking=True, has_bonus_card_power=True,
+        )
+        response = self.client.get(reverse("portal:bird-detail", kwargs={"code": "bald-eagle"}))
+        card = response.context["card"]
+        self.assertEqual(card.bird.power_text, text)
+        self.assertEqual([icon.label for icon in card.power_icons], ["Flocking", "Bonus Card"])
+        self.assertContains(response, 'alt="Flocking"')
+        self.assertContains(response, 'alt="Bonus Card"')
+        self.assertContains(response, 'alt="Predator"', count=1)
+        self.assertContains(response, "After <img")
+        self.assertContains(response, ">, draw 1 <img")
+        self.assertContains(response, ">. &lt;example&gt; [bee]")

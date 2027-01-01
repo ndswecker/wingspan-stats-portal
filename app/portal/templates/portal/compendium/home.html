@@ -11,7 +11,7 @@
 </div>
 
 <div class="row g-4">
-    <div class="col-12 col-md-6">
+    <div class="col-12 col-md-4">
         <div class="card h-100 shadow-sm">
             <div class="card-body d-flex flex-column">
                 <h2 class="card-title h5">Find a Bird</h2>
@@ -27,7 +27,23 @@
             </div>
         </div>
     </div>
-    <div class="col-12 col-md-6">
+    <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h2 class="card-title h5">Browse Birds</h2>
+                <p class="card-text">
+                    Explore the full catalog and compare points, wingspans,
+                    power colors and editions at a glance.
+                </p>
+                <div class="mt-auto">
+                    <a class="btn btn-primary" href="{% url 'portal:bird-browse' %}">
+                        Browse Birds
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
         <div class="card h-100 shadow-sm">
             <div class="card-body d-flex flex-column">
                 <h2 class="card-title h5">Rules</h2>

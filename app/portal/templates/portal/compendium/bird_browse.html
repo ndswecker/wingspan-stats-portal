@@ -1,0 +1,87 @@
+{% extends "portal/base.html" %}
+{% load static %}
+
+{% block title %}Browse Birds | Wingspan Stats Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'portal/css/compendium.css' %}">
+<link rel="stylesheet" href="{% static 'portal/css/bird_browse.css' %}">
+<link rel="stylesheet" href="{% static 'portal/css/range_filter.css' %}">
+{% endblock %}
+
+{% block content %}
+<nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'portal:compendium-home' %}">Compendium</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Browse Birds</li>
+    </ol>
+</nav>
+
+<h1>Browse Birds</h1>
+{% if catalog.birds %}
+<noscript>
+    <p>Browsing the catalog requires JavaScript. <a href="{% url 'portal:compendium-home' %}">Return to the Compendium</a>.</p>
+</noscript>
+<div id="bird-browser" class="accordion" hidden>
+    <section class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#bird-filters" aria-expanded="true" aria-controls="bird-filters">
+                Filters
+            </button>
+        </h2>
+        <div id="bird-filters" class="accordion-collapse collapse show">
+            {% include "portal/compendium/_bird_filters.html" %}
+        </div>
+    </section>
+    <div class="bird-filter-summary">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <strong id="bird-count" role="status" aria-live="polite" aria-atomic="true"></strong>
+            <div id="active-bird-filters" role="group" aria-label="Active filters"></div>
+            <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" id="reset-bird-filters">
+                Reset All Filters
+            </button>
+            <form id="bird-collection-form" method="post" action="{% url 'portal:bird-collection' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary" disabled>View Bird Card Details</button>
+            </form>
+        </div>
+        <p class="small mt-2 mb-0" id="bird-filter-message" hidden></p>
+    </div>
+    <section class="accordion-item" id="bird-results">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#matching-birds" aria-expanded="true" aria-controls="matching-birds">
+                Matching Birds
+            </button>
+        </h2>
+        <div id="matching-birds" class="accordion-collapse collapse show">
+            <div class="p-2">
+                <p class="small text-muted mb-2">
+                    Backgrounds show power colors. Ribbons mark expansions and promo packs.
+                    Select a bird to open its profile. Use the left and right arrow keys to browse and Enter to open.
+                </p>
+                <input type="checkbox" id="bird-labels" class="form-check-input">
+                <label for="bird-labels" class="small mb-2">Show edition and power labels</label>
+                <ul id="bird-grid" class="bird-grid" aria-label="Bird catalog" tabindex="0"></ul>
+            </div>
+        </div>
+    </section>
+</div>
+<div id="collection-feedback" class="mt-3" hidden>
+    <span role="status" id="collection-status"></span>
+    <button type="button" id="collection-retry" class="btn btn-outline-primary btn-sm" hidden>Retry</button>
+</div>
+<section id="bird-collection" aria-labelledby="collection-heading" class="mt-4" hidden></section>
+{% include "portal/compendium/_bird_mini_card.html" %}
+{{ catalog|json_script:"bird-catalog" }}
+{% else %}
+<p>No birds are available in the catalog yet.</p>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{% if catalog.birds %}
+<script type="module" src="{% static 'portal/js/compendium/bird_browse.js' %}"></script>
+{% endif %}
+{% endblock %}

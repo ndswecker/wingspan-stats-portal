@@ -1,0 +1,37 @@
+<div class="accordion-body bird-filter-panel">
+    <div role="group" aria-labelledby="edition-heading">
+        <h3 class="h5" id="edition-heading">Editions</h3>
+        <button type="button" class="btn btn-sm btn-outline-secondary bird-filter-clear"
+                data-clear="editions">Clear editions</button>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <h4 class="h6 mb-0" id="expansions-heading">Base Game &amp; expansions</h4>
+            <button type="button" class="bird-filter-bulk" id="select-expansions">All expansions</button>
+        </div>
+        <div class="bird-options" id="edition-options" role="group" aria-labelledby="expansions-heading"></div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mb-2">
+            <h4 class="h6 mb-0" id="promos-heading">Promotional packs</h4>
+            <button type="button" class="bird-filter-bulk" id="select-promos">All promo packs</button>
+        </div>
+        <div class="bird-options" id="promo-options" role="group" aria-labelledby="promos-heading"></div>
+    </div>
+    <div class="mt-3" role="group" aria-labelledby="power-heading">
+        <h3 class="h5" id="power-heading">Power color</h3>
+        <button type="button" class="btn btn-sm btn-outline-secondary bird-filter-clear"
+                data-clear="powerColors">Clear colors</button>
+        <div class="bird-options" id="power-options"></div>
+    </div>
+    <div class="bird-ranges mt-3">
+        {% include "portal/compendium/_range_filter.html" with key="victory_points" label="Victory points" unit="VP" only %}
+        {% include "portal/compendium/_range_filter.html" with key="egg_capacity" label="Egg capacity" unit="eggs" only %}
+        {% include "portal/compendium/_range_filter.html" with key="resource_cost" label="Resource cost" unit="resources" only %}
+        {% include "portal/compendium/_range_filter.html" with key="wingspan_cm" label="Wingspan (cm)" unit="cm" only %}
+    </div>
+</div>
+<template id="bird-filter-option">
+    <button type="button" class="bird-option" aria-pressed="false">
+        <span class="edition-ribbon" aria-hidden="true"></span>
+        <span class="bird-option-name"></span>
+        <small class="bird-option-timing"></small>
+        <span class="bird-option-count"></span>
+    </button>
+</template>

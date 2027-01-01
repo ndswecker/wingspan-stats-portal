@@ -1,0 +1,20 @@
+{% if page.has_other_pages %}
+    <nav aria-label="Pagination {{ position }} bird cards" class="d-flex flex-wrap justify-content-center gap-1">
+        <button type="button" class="btn btn-sm btn-outline-secondary"
+                {% if page.has_previous %}data-page="{{ page.previous_page_number }}"{% else %}disabled{% endif %}>
+            Previous
+        </button>
+        {% for number in page.paginator.page_range %}
+            {% if number == page.number %}
+                <span class="btn btn-sm btn-primary" aria-current="page">{{ number }}</span>
+            {% else %}
+                <button type="button" class="btn btn-sm btn-outline-secondary"
+                        aria-label="Page {{ number }}" data-page="{{ number }}">{{ number }}</button>
+            {% endif %}
+        {% endfor %}
+        <button type="button" class="btn btn-sm btn-outline-secondary"
+                {% if page.has_next %}data-page="{{ page.next_page_number }}"{% else %}disabled{% endif %}>
+            Next
+        </button>
+    </nav>
+{% endif %}

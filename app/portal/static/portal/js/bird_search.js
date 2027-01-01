@@ -2,8 +2,22 @@ const input = document.getElementById("bird-search");
 const code = input.form.elements.namedItem("bird");
 const suggestions = document.getElementById("bird-suggestions");
 const status = document.getElementById("bird-search-status");
-const birds = JSON.parse(document.getElementById("bird-options").textContent);
+const birds = JSON.parse(document.getElementById("bird-options").textContent).map((bird) => ({
+    ...bird,
+    searchName: normalizeSearchText(bird.common_name),
+    searchCode: normalizeSearchText(bird.code),
+}));
 let activeIndex = -1;
+
+function normalizeSearchText(value) {
+    return value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "")
+        .replace(/['’]/g, "")
+        .replace(/[-\s]+/g, " ")
+        .trim();
+}
 
 function closeSuggestions() {
     activeIndex = -1;
@@ -23,10 +37,12 @@ function selectBird(bird) {
 
 function showSuggestions() {
     closeSuggestions();
-    const query = input.value.trim().toLowerCase();
+    const query = normalizeSearchText(input.value);
     if (!query) return;
 
-    const matches = birds.filter((bird) => bird.common_name.toLowerCase().includes(query));
+    const matches = birds.filter((bird) =>
+        bird.searchName.includes(query) || bird.searchCode.includes(query)
+    );
     if (!matches.length) {
         status.textContent = "No birds found. Try another name.";
         return;

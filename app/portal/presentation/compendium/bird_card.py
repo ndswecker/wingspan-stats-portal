@@ -4,12 +4,14 @@ from dataclasses import dataclass
 
 from ...services.compendium.bird_card_data import BirdCardData, PayableCostData
 from .icons import (
+    POWER_ICONS,
     IconData,
     build_beak_icon,
     build_food_icon,
     build_habitat_icon,
     build_nest_icon,
 )
+from .power_text import PowerSegment, parse_power_text
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,6 +37,8 @@ class BirdCardPresentation:
     payment_options: tuple[PaymentOptionPresentation, ...]
     nest_icon: IconData | None
     beak_icon: IconData
+    power_icons: tuple[IconData, ...]
+    power_segments: tuple[PowerSegment, ...]
 
 
 def build_payment_options(
@@ -75,4 +79,6 @@ def build_bird_card_presentation(bird: BirdCardData) -> BirdCardPresentation:
         payment_options=build_payment_options(bird.payable_costs),
         nest_icon=build_nest_icon(bird.nest_type),
         beak_icon=build_beak_icon(bird.beak_direction),
+        power_icons=tuple(POWER_ICONS[label] for label in bird.designations),
+        power_segments=parse_power_text(bird.power_text),
     )

@@ -26,9 +26,19 @@ urlpatterns = [
         name="compendium-rules-mode",
     ),
     path(
+        "compendium/birds/",
+        views.bird_browse,
+        name="bird-browse",
+    ),
+    path(
         "compendium/birds/search/",
         views.bird_search,
         name="bird-search",
+    ),
+    path(
+        "compendium/birds/details/",
+        views.bird_collection,
+        name="bird-collection",
     ),
     path(
         "compendium/birds/<slug:code>/",

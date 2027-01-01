@@ -11,7 +11,13 @@
             </div>
         </div>
         <div class="p-3 text-end">
-            <h1 class="h4 mb-1">{{ bird.common_name }}</h1>
+            {% if collection %}
+                <h3 class="h4 mb-1">
+                    <a class="bird-card-name-link" href="{% url 'portal:bird-detail' code=bird.code %}">{{ bird.common_name }}</a>
+                </h3>
+            {% else %}
+                <h1 class="h4 mb-1">{{ bird.common_name }}</h1>
+            {% endif %}
             <i>{{ bird.scientific_name }}</i>
         </div>
     </header>
@@ -19,7 +25,7 @@
     {% if card.photograph %}
         <figure class="bird-card-photo mb-0">
             <a href="{{ card.photograph.asset_url }}" target="_blank" rel="noopener noreferrer">
-                <img src="{{ card.photograph.image_url }}" alt="{{ bird.common_name }}" decoding="async">
+                <img src="{{ card.photograph.image_url }}" alt="{{ bird.common_name }}" decoding="async"{% if collection %} loading="lazy"{% endif %}>
             </a>
             <figcaption class="small px-3 py-2 text-end">
                 <span class="d-block">{{ bird.common_name }} © {{ card.photograph.photographer }}</span>
@@ -56,8 +62,18 @@
 
     <div class="bird-card-power bird-card-power-{{ bird.power_color|slugify }} p-3">
         {% if bird.power_text %}
-            <h2 class="h6 text-uppercase fw-bold mb-1">{{ bird.activation_timing }}</h2>
-            <p class="mb-0">{{ bird.power_text }}</p>
+            {% with level=collection|yesno:"4,2,2" %}
+            <h{{ level }} class="h6 text-uppercase fw-bold mb-1 d-flex align-items-center gap-1">
+                {% for icon in card.power_icons %}
+                    {% include "portal/compendium/_icon.html" with icon=icon only %}
+                {% endfor %}
+                {{ bird.activation_timing }}
+            </h{{ level }}>
+            {% endwith %}
+            {# Strip only the icon partial's whitespace, preserving spaces in the power text. #}
+            <p class="mb-0">{% for segment in card.power_segments %}{% if segment.icon %}{% spaceless %}
+                {% include "portal/compendium/_icon.html" with icon=segment.icon only %}
+            {% endspaceless %}{% else %}{{ segment.text }}{% endif %}{% endfor %}</p>
         {% else %}
             <p class="mb-0 fw-semibold">No Power</p>
         {% endif %}

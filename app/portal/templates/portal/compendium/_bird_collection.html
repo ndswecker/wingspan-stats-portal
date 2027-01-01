@@ -1,0 +1,22 @@
+<div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+    <h2 id="collection-heading" class="h4 mb-0" tabindex="-1" aria-describedby="collection-range">Bird Card Details</h2>
+    <span id="collection-range">Showing {{ page.start_index }}–{{ page.end_index }} of {{ page.paginator.count }}</span>
+</div>
+{% include "portal/compendium/_bird_pagination.html" with page=page position="above" only %}
+<div class="bird-collection-grid my-3">
+    {% for card in cards %}
+        <div>
+            {% include "portal/compendium/_bird_card.html" with card=card bird=card.bird collection=True only %}
+        </div>
+    {% endfor %}
+</div>
+{% include "portal/compendium/_bird_pagination.html" with page=page position="below" only %}
+{% if has_photos %}
+    <footer class="bird-attribution mx-auto border-top mt-4 pt-3 small text-body-secondary">
+        <h3 class="h6">Photography &amp; Attribution</h3>
+        <p>Photographs come from the <a href="https://www.macaulaylibrary.org/">Macaulay Library</a>
+            at the <a href="https://www.birds.cornell.edu/">Cornell Lab of Ornithology</a>.
+            Photographers retain copyright. The portal displays their work for non-commercial
+            educational and informational purposes.</p>
+    </footer>
+{% endif %}

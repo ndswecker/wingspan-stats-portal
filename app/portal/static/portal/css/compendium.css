@@ -13,6 +13,19 @@
     align-items: center;
 }
 
+.bird-card-name-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
+.bird-card-name-link:hover,
+.bird-card-name-link:focus-visible {
+    color: #265e62;
+    text-decoration-thickness: 2px;
+}
+
 .bird-card-cost {
     align-self: stretch;
     display: grid;
@@ -98,7 +111,16 @@
 }
 
 .bird-card-power {
+    --icon-size: 1.25em;
     border-block: var(--card-rule);
+}
+
+.bird-card-power h2 {
+    --icon-size: 1.5em;
+}
+
+.bird-card-power .compendium-icon {
+    width: auto;
 }
 
 .bird-card-power-white { background: #fff; }
@@ -128,3 +150,37 @@
         border-right: 0;
     }
 }
+
+/* Place inside a positioned card. Override --ribbon-size for larger cards. */
+.edition-ribbon {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--ribbon-size, 1.5rem);
+    aspect-ratio: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.edition-ribbon::before {
+    content: var(--edition-mark);
+    position: absolute;
+    width: 142%;
+    left: -39%;
+    top: 15%;
+    transform: rotate(-45deg);
+    background: var(--edition-color);
+    color: white;
+    text-align: center;
+    font: bold calc(var(--ribbon-size, 1.5rem) / 3) / 1.25 sans-serif;
+}
+
+.edition-ribbon[data-edition="european"] { --edition-mark: "EE"; --edition-color: #69438b; }
+.edition-ribbon[data-edition="oceania"] { --edition-mark: "OE"; --edition-color: #9d5109; }
+.edition-ribbon[data-edition="asia"] { --edition-mark: "A"; --edition-color: #ae3937; }
+.edition-ribbon[data-edition="americas"] { --edition-mark: "AM"; --edition-color: #316638; }
+.edition-ribbon[data-edition="promoUS"] { --edition-mark: "US"; --edition-color: #273c58; }
+.edition-ribbon[data-edition="promoCA"] { --edition-mark: "CA"; --edition-color: #bd1830; }
+.edition-ribbon[data-edition="promoUK"] { --edition-mark: "GB"; --edition-color: #762640; }
+.edition-ribbon[data-edition="promoEurope"] { --edition-mark: "EU"; --edition-color: #295d98; }
+.edition-ribbon[data-edition="promoAsia"] { --edition-mark: "AS"; --edition-color: #a12561; }
+.edition-ribbon[data-edition="promoNZ"] { --edition-mark: "NZ"; --edition-color: #146363; }

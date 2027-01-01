@@ -74,3 +74,27 @@ def build_nest_icon(nest_type: str | None) -> IconData | None:
 
 def build_beak_icon(direction: str) -> IconData:
     return _icon("beaks", BEAK_ICONS.get(direction), direction)
+
+
+POWER_ICONS = {
+    "Predator": _icon("powers", "predator", "Predator"),
+    "Flocking": _icon("powers", "flocking", "Flocking"),
+    "Bonus Card": _icon("powers", "bonus-cards", "Bonus Card"),
+}
+
+# Only registered tokens may resolve to static assets.
+POWER_TEXT_ICONS = {
+    "card": _icon("cards", "card", "Bird card"),
+    "egg": _icon("components", "egg", "Egg"),
+    "die": _icon("components", "die", "Food die"),
+    "predator": POWER_ICONS["Predator"],
+    "flocking": POWER_ICONS["Flocking"],
+    "bonus_cards": POWER_ICONS["Bonus Card"],
+    **{token: build_food_icon(label) for label, token in FOOD_ICONS.items()},
+    **{token: build_nest_icon(label) for label, token in NEST_ICONS.items()},
+    **{
+        token: build_habitat_icon(tuple(habitats))
+        for habitats, token in HABITAT_ICONS.items()
+        if len(habitats) == 1
+    },
+}

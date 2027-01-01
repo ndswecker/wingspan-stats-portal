@@ -1,0 +1,194 @@
+.bird-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.75rem), 1fr));
+    gap: 3px;
+    max-height: min(60vh, 28rem);
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: 2px;
+}
+
+.bird-mini-card {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 2px;
+    min-height: 2.75rem;
+    padding: 3px;
+    border: 1px solid #30291f40;
+    border-radius: 4px;
+    background: var(--power-tint, #fff);
+    color: #30291f;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#bird-browser [data-power="brown"] { --power-tint: #efd6bc; }
+#bird-browser [data-power="pink"] { --power-tint: #f8d8db; }
+#bird-browser [data-power="teal"] { --power-tint: #c5e8e4; }
+#bird-browser [data-power="yellow"] { --power-tint: #faecbf; }
+
+.bird-mini-card:hover,
+.bird-mini-card:focus-within {
+    border-color: #265e62;
+    box-shadow: inset 0 0 0 1px #265e62;
+}
+
+.bird-mini-card:hover .bird-mini-name,
+.bird-mini-name:focus-visible {
+    text-decoration: underline;
+}
+
+.bird-mini-name {
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.edition-ribbon + .bird-mini-name {
+    padding-inline: 0.875rem;
+}
+
+.bird-mini-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+}
+
+/* Keep the labels accessible even when the compact layout hides them. */
+#bird-labels:not(:checked) ~ .bird-grid .bird-mini-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.bird-mini-card[hidden] {
+    display: none;
+}
+
+.bird-filter-panel > [role="group"] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.bird-filter-panel > [role="group"] > div {
+    grid-column: 1 / -1;
+}
+
+.bird-filter-bulk {
+    background: transparent;
+    border: 0;
+    text-decoration: underline;
+    font-size: 0.875rem;
+    color: #265e62;
+}
+
+.bird-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: 0.4rem;
+}
+
+.bird-option {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.15rem;
+    padding: 0.4rem 1.125rem;
+    color: #30291f;
+    background: var(--power-tint, #fff);
+    border: 1px solid #bdb5a8;
+    border-radius: 0.35rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.bird-option-name {
+    font-weight: 600;
+}
+
+.bird-option-count {
+    font-variant-numeric: tabular-nums;
+}
+
+.bird-option.is-empty .bird-option-count {
+    opacity: 0.7;
+}
+
+.bird-option:hover {
+    border-color: #265e62;
+}
+
+.bird-option[aria-pressed="true"] {
+    border-color: #174448;
+    box-shadow: inset 0 0 0 2px #174448;
+}
+
+.bird-option[aria-pressed="true"]::after {
+    content: "✓";
+    position: absolute;
+    top: 0.2rem;
+    right: 0.35rem;
+    font-weight: bold;
+}
+
+.bird-filter-summary {
+    padding: 0.75rem 1rem;
+    border-inline: 1px solid var(--bs-border-color);
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+#active-bird-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+#active-bird-filters button {
+    border: 1px solid #a4c4c4;
+    border-radius: 1rem;
+    padding: 0.2rem 0.65rem;
+    background: #edf6f5;
+    color: #174448;
+    font-size: 0.875rem;
+}
+
+#active-bird-filters button:hover {
+    background: #d7ebe9;
+}
+
+.bird-filter-panel button:focus-visible,
+#active-bird-filters button:focus-visible {
+    outline: 3px solid #155c99;
+    outline-offset: 2px;
+}
+
+.bird-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+}
+
+.bird-collection-grid .bird-card {
+    width: 100%;
+}
+
+#collection-heading,
+#collection-feedback {
+    scroll-margin-top: 1rem;
+}
+
+.bird-collection-grid .bird-card-power h4 {
+    --icon-size: 1.5em;
+}

@@ -1,10 +1,16 @@
-from django.http import Http404
+from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
 
-from ..forms import BirdSearchForm
+from ..forms import BirdCollectionForm, BirdSearchForm
 from ..models import BirdCard
 from ..presentation.compendium import build_bird_card_presentation
-from ..services.compendium.bird_lookup import get_bird_card, get_bird_search_options
+from ..services.compendium.bird_lookup import (
+    get_bird_card,
+    get_bird_cards,
+    get_bird_filter_options,
+    get_bird_search_options,
+)
 from ..services.compendium.rules import RULE_EDITIONS, render_rulebook
 
 
@@ -34,6 +40,35 @@ def compendium_rules(request, edition, mode=None):
         "edition_name": edition_name,
     }
     return render(request, "portal/compendium/rules.html", context)
+
+
+def bird_browse(request):
+    """Supply the public mini-card catalog for client-side browsing."""
+    context = {"catalog": get_bird_filter_options()}
+    return render(request, "portal/compendium/bird_browse.html", context)
+
+
+@require_POST
+def bird_collection(request):
+    """Render only the requested page of the browser's ordered selection."""
+    form = BirdCollectionForm(request.POST)
+    if not form.is_valid():
+        return HttpResponseBadRequest("Invalid bird collection or page.")
+
+    page = form.cleaned_data["collection_page"]
+    try:
+        birds = get_bird_cards(codes=page.object_list)
+    except BirdCard.DoesNotExist:
+        # The catalog can be refreshed between validation and retrieval.
+        return HttpResponseBadRequest("The bird catalog has changed.")
+
+    cards = [build_bird_card_presentation(bird) for bird in birds]
+    context = {
+        "page": page,
+        "cards": cards,
+        "has_photos": any(card.photograph for card in cards),
+    }
+    return render(request, "portal/compendium/_bird_collection.html", context)
 
 
 def bird_search(request):

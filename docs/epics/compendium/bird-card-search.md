@@ -15,7 +15,7 @@ The landing page introduces the Compendium and offers a navigation card for each
 ## Finding a bird by name
 
 1. Choose **Find a Bird** on the Compendium landing page.
-2. Type part of a common name. For example, `tit` should suggest the Eurasian Blue Tit.
+2. Type part of a common name or permanent bird code. For example, `kakapo` should suggest Kākāpō.
 3. Review matches sorted by common name. Scientific names and card sets help distinguish results.
 4. Select a suggestion with the mouse or keyboard. The selection stays on the current page until submission.
 5. Press **Search** to open the bird's profile. The profile provides a fresh search control to find another bird.
@@ -58,7 +58,9 @@ The partial will embed the list with `{{ bird_options|json_script:"bird-options"
 
 ### Filter and select in the browser
 
-- Trim the query and match it as a case-insensitive substring of the common name only. Show a message when no names match. Hide suggestions for an empty query and preserve the supplied ordering for matches.
+- Prepare searchable copies of each common name and permanent code once per page load. Preserve the original values for display and submission.
+- Apply the same normalization to those copies and to the query on each edit. Lowercase the text, apply Unicode NFD decomposition, remove combining marks and straight or curly apostrophes (`'`, `’`), collapse runs of hyphens and whitespace to one space, and trim surrounding spaces.
+- Immediately suggest each bird once if either normalized field contains the normalized query. Preserve the supplied ordering and exclude scientific names from matching. Hide suggestions if the normalized query is empty. Show a message if a nonempty query has no matches.
 - Show each match's common name, scientific name, and card set. Support keyboard and mouse selection.
 - On selection, populate the visible query field with the common name and the hidden `bird` field with the permanent code. Wait for the visitor to submit the form.
 - Clear the hidden code whenever the visitor edits the visible text. Typing an exact name alone does not select a bird.
@@ -161,6 +163,8 @@ For a supplied list of codes:
 - If any codes are missing, raise `BirdCard.DoesNotExist` identifying all missing codes. This makes incomplete comparisons visible to the caller.
 
 ### Verification targets
+
+Check that `kakapo`, `Kākāpō`, and `KAKA` each suggest Kākāpō once. Verify that `goulds finch` and `Gould's Finch` find Gould’s Finch, and that `south-island-takahe` and `south  island takahe` find South Island Takahē. A query containing only spaces and hyphens should hide suggestions.
 
 Check that typing `tit` suggests the Eurasian Blue Tit and that a substring found only in a scientific name does not produce a match. Verify in the browser's network panel that typing and selecting make no requests. From both pages, check keyboard selection, editing after selection, submission with an empty or invalid code, and redirection to the chosen profile.
 

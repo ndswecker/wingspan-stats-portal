@@ -1,0 +1,179 @@
+.bird-ranges {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+@media (max-width: 74.99rem) {
+    .bird-ranges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 47.99rem) {
+    .bird-ranges { grid-template-columns: minmax(0, 1fr); }
+}
+
+.bird-range {
+    --range-accent: #265e62;
+    padding: 0.75rem;
+    border: 1px solid #bdb5a8;
+    border-radius: 0.4rem;
+    font-size: 0.875rem;
+}
+
+.range-reset {
+    border: none;
+    background: transparent;
+    text-decoration: underline;
+    color: var(--range-accent);
+}
+
+.range-controls {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.4rem 0;
+}
+
+.range-controls:disabled {
+    opacity: 0.5;
+}
+
+.range-stepper {
+    display: grid;
+    grid-template-columns: 100%;
+    border: 1px solid #bdb5a8;
+    border-radius: 0.35rem;
+    overflow: hidden;
+}
+
+.range-stepper button {
+    background: #edf6f5;
+    color: var(--range-accent);
+    border: 0;
+    min-height: 1.65rem;
+    font-size: 0.7rem;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.range-stepper button:disabled {
+    background: #f6f5f2;
+    color: #aaa;
+}
+
+.range-stepper button:enabled:hover {
+    background: #d7ebe9;
+}
+
+.range-stepper input {
+    appearance: textfield;
+    min-width: 0;
+    border: 0;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.range-stepper input::-webkit-inner-spin-button,
+.range-stepper input::-webkit-outer-spin-button {
+    appearance: none;
+}
+
+.range-stepper :focus-visible {
+    outline: 2px solid var(--range-accent);
+    outline-offset: -2px;
+}
+
+.range-track {
+    position: relative;
+    height: 2.75rem;
+    touch-action: none;
+    cursor: ew-resize;
+    user-select: none;
+}
+
+.range-track::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 3px) 0;
+    border-radius: 3px;
+    background: linear-gradient(to right, #dad6ce var(--low),
+        var(--range-accent) var(--low) var(--high), #dad6ce var(--high));
+}
+
+/* Extend native tracks by one thumb diameter to align centers with the fill. */
+.range-track input {
+    appearance: none;
+    background: transparent;
+    position: absolute;
+    inset: 0 auto 0 -0.625rem;
+    margin: 0;
+    width: calc(100% + 1.25rem);
+    height: 100%;
+    pointer-events: none;
+}
+
+.range-track input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--range-accent);
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--range-accent);
+}
+
+.range-track input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--range-accent);
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--range-accent);
+}
+
+.range-track input:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--range-accent);
+}
+
+.range-description {
+    color: var(--range-accent);
+    font-weight: 600;
+}
+
+.bird-range > label,
+.bird-range > small {
+    display: block;
+    margin-top: 0.4rem;
+}
+
+.wingspan-presets {
+    display: grid;
+    gap: 0.25rem;
+    margin-block: 0.5rem;
+}
+
+.wingspan-presets button {
+    background: white;
+    color: var(--range-accent);
+    border: 1px solid var(--range-accent);
+    border-radius: 0.35rem;
+    padding: 0.35rem;
+    font-size: 0.8125rem;
+}
+
+.wingspan-presets button:hover {
+    background: #edf6f5;
+}
+
+.wingspan-presets button[aria-pressed="true"] {
+    background: var(--range-accent);
+    color: white;
+}
+
+.wingspan-presets button[aria-pressed="true"]::before {
+    content: "✓ ";
+}

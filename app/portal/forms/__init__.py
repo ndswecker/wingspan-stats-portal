@@ -2,7 +2,7 @@ from .account import (
     RegistrationForm,
     PlayerPrivacyForm,
 )
-from .compendium import BirdSearchForm
+from .compendium import BirdCollectionForm, BirdSearchForm
 from .feathered_foe import FeatheredFoeForm
 from .games import (
     GameForm,
@@ -21,6 +21,7 @@ from .research import TurnOrderResearchFilterForm
 __all__ = [
     "RegistrationForm",
     "PlayerPrivacyForm",
+    "BirdCollectionForm",
     "BirdSearchForm",
     "FeatheredFoeForm",
     "GameForm",
