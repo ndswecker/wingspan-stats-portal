@@ -22,6 +22,15 @@ class Habitat(models.Model):
         return self.name
 
 
+class GeographicRegion(models.Model):
+    code = models.SlugField(max_length=50, unique=True)
+    name = models.CharField(max_length=100, unique=True)
+    description = models.TextField(null=True, blank=True)
+
+    def __str__(self):
+        return self.name
+
+
 class BirdCard(BirdExternalReferences):
     card_set = models.ForeignKey(
         CardSet,
@@ -73,6 +82,11 @@ class BirdCard(BirdExternalReferences):
         through="BirdCardHabitat",
         related_name="bird_cards",
     )
+    geographic_regions = models.ManyToManyField(
+        GeographicRegion,
+        through="BirdCardGeographicRegion",
+        related_name="bird_cards",
+    )
     power_categories = models.ManyToManyField(
         PowerCategory,
         through=BirdCardPowerCategory,
@@ -106,6 +120,30 @@ class BirdCardHabitat(models.Model):
 
     def __str__(self):
         return f"{self.bird_card} - {self.habitat}"
+
+
+class BirdCardGeographicRegion(models.Model):
+    bird_card = models.ForeignKey(
+        BirdCard,
+        on_delete=models.CASCADE,
+        related_name="geographic_region_links",
+    )
+    geographic_region = models.ForeignKey(
+        GeographicRegion,
+        on_delete=models.PROTECT,
+        related_name="bird_card_links",
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["bird_card", "geographic_region"],
+                name="unique_bird_card_geographic_region",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.bird_card} - {self.geographic_region}"
 
 
 class PayableCost(models.Model):

@@ -4,6 +4,7 @@ from ...models import (
     BirdCard,
     BirdCardHabitat,
     BirdCardPowerCategory,
+    GeographicRegion,
     Habitat,
     NestType,
     PayableCost,
@@ -12,6 +13,21 @@ from .references import EXTERNAL_REFERENCES_FIELDSET, BirdReferenceAdmin
 
 
 admin.site.register((Habitat, NestType), BirdReferenceAdmin)
+
+
+@admin.register(GeographicRegion)
+class GeographicRegionAdmin(BirdReferenceAdmin):
+    list_display = ("id", "name", "code", "description", "bird_count")
+    search_fields = ("code", "name", "description")
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 class BirdCardHabitatInline(admin.TabularInline):
@@ -63,6 +79,7 @@ class BirdCardAdmin(admin.ModelAdmin):
         "power_color",
         "nest_type",
         "habitats",
+        "geographic_regions",
         "power_categories",
         "is_predator",
         "is_flocking",
@@ -73,9 +90,12 @@ class BirdCardAdmin(admin.ModelAdmin):
     )
     list_select_related = ("card_set", "power_color", "nest_type")
     ordering = ("common_name",)
+    readonly_fields = ("region_names",)
     fieldsets = (
         ("Card information", {
-            "fields": ("code", "common_name", "scientific_name", "card_set", "flavor_text"),
+            "fields": (
+                "code", "common_name", "scientific_name", "card_set", "region_names", "flavor_text",
+            ),
         }),
         EXTERNAL_REFERENCES_FIELDSET,
         ("Power", {
@@ -99,6 +119,12 @@ class BirdCardAdmin(admin.ModelAdmin):
         if obj is not None:
             return (*fields, "code")
         return fields
+
+    @admin.display(description="Geographic regions")
+    def region_names(self, obj):
+        if not obj.pk:
+            return None
+        return ", ".join(obj.geographic_regions.order_by("name").values_list("name", flat=True)) or None
 
     @admin.display(description="Wingspan (cm)", ordering="wingspan_cm", empty_value="*")
     def wingspan(self, obj):

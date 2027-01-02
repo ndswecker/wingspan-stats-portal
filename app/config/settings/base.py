@@ -35,7 +35,7 @@ CSRF_TRUSTED_ORIGINS = env.list(
 )
 
 APPLICATION_NAME = "Wingspan Stats Portal"
-APPLICATION_VERSION = "0.11.1"
+APPLICATION_VERSION = "0.12.0"
 
 # Application definition
 

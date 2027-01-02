@@ -84,9 +84,32 @@ const reset = document.getElementById("reset-bird-filters");
 const message = document.getElementById("bird-filter-message");
 const options = [];
 const search = document.getElementById("bird-browse-search");
+const clearSearch = document.getElementById("clear-bird-search");
+const searchChip = document.getElementById("bird-search-chip");
+const searchLabel = searchChip.querySelector(".text-truncate");
 let searchTimer;
 
+function syncSearchBox() {
+    clearSearch.hidden = !search.value;
+    search.closest(".bird-search-box").classList.toggle("is-active", Boolean(search.value.trim()));
+}
+
+function removeSearch() {
+    search.value = "";
+    updateResults();
+}
+
+clearSearch.addEventListener("click", () => {
+    removeSearch();
+    search.focus();
+});
+searchChip.addEventListener("click", () => {
+    removeSearch();
+    focusActiveFilter();
+});
+
 search.addEventListener("input", () => {
+    syncSearchBox();
     clearTimeout(searchTimer);
     if (!search.value.trim()) {
         updateResults();
@@ -260,9 +283,31 @@ function updateDesignation(button, chip, code, name, matches) {
     chip.setAttribute("aria-label", `Remove ${name} ${excluded ? "exclusion" : "filter"}`);
 }
 
+function updateGroupCounts() {
+    const attributes = filters.powerColors.size + filters.habitats.size + filters.foods.size
+        + filters.beaks.size + filters.nests.size + filters.designations.size;
+    // Each visible range chip represents one restriction, including wildcards only.
+    const ranges = rangeControls.filter(({ chip }) => !chip.hidden).length;
+    for (const [id, count] of [
+        ["edition-selection", filters.editions.size],
+        ["attribute-selection", attributes],
+        ["category-selection", filters.powerCategories.size],
+        ["range-selection", ranges],
+    ]) {
+        const label = id === "range-selection" ? "active" : "selected";
+        document.getElementById(id).textContent = count ? `${count} ${label}` : "";
+    }
+}
+
 function updateResults() {
     clearTimeout(searchTimer);
-    filters.query = normalizeSearchText(search.value);
+    syncSearchBox();
+    const term = search.value.trim();
+    filters.query = normalizeSearchText(term);
+    searchChip.hidden = !filters.query;
+    searchLabel.textContent = `Search: ${term}`;
+    searchChip.title = searchLabel.textContent;
+    searchChip.setAttribute("aria-label", `Remove search: ${term}`);
     syncRanges();
     const { matches, counts, eligible } = filterBirds(catalog.birds, filters, collectionLimit);
     const codes = new Set(matches.map(bird => bird.code));
@@ -300,9 +345,7 @@ function updateResults() {
         button.classList.toggle("is-empty", available === 0);
     }
 
-    const selectedCount = filters.powerCategories.size;
-    document.getElementById("category-selection").textContent = selectedCount
-        ? `(${selectedCount} selected)` : "";
+    updateGroupCounts();
     const countLabel = `${matches.length} of ${catalog.birds.length} birds`;
     document.getElementById("bird-count").textContent = countLabel;
     document.getElementById("bird-filter-count").textContent = `(${countLabel})`;
@@ -429,3 +472,10 @@ reset.addEventListener("click", () => {
 
 updateResults();
 document.getElementById("bird-browser").hidden = false;
+
+// Read the container layout once after revealing the panel. Resizing and
+// resetting filters must preserve the visitor's disclosure choices.
+const upperGroups = document.querySelector(".bird-filter-top");
+if (getComputedStyle(upperGroups).display === "grid") {
+    document.getElementById("edition-selection").closest("details").open = true;
+}

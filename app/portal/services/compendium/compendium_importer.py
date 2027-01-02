@@ -6,6 +6,7 @@ from django.db import transaction
 
 from ...models import (
     BirdCard,
+    BirdCardGeographicRegion,
     BirdCardHabitat,
     BirdCardPowerCategory,
     BonusCard,
@@ -24,7 +25,7 @@ class IncompleteRefreshError(RuntimeError):
 
 
 def _clear_compendium():
-    # Bird deletion cascades to habitat links, power category links and payments.
+    # Bird deletion cascades to habitat, region and power category links and payments.
     for model in (BirdCard, BonusCard, HummingbirdCard, RoundGoal):
         model.objects.all().delete()
 
@@ -42,6 +43,7 @@ def _verify_counts(dataset: CompendiumDataset) -> dict[str, int]:
     expected.update({
         BirdCard: len(birds),
         BirdCardHabitat: sum(len(bird["habitats"]) for bird in birds),
+        BirdCardGeographicRegion: sum(len(bird["geographic_regions"]) for bird in birds),
         BirdCardPowerCategory: sum(len(bird["power_categories"]) for bird in birds),
         PayableCost: sum(len(bird["payable_costs"]) for bird in birds),
         BonusCard: len(dataset.bonus_cards),

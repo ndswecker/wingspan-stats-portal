@@ -23,12 +23,18 @@
     <p>Browsing the catalog requires JavaScript. <a href="{% url 'portal:compendium-home' %}">Return to the Compendium</a>.</p>
 </noscript>
 <div id="bird-browser" class="accordion" hidden>
-    <div class="mb-2" role="search">
+    <div class="bird-search-box mb-2" role="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"></circle>
+            <path d="M15 15L21 21"></path>
+        </svg>
         <label class="visually-hidden" for="bird-browse-search">
             Search by common name, scientific name, bird code or power text
         </label>
-        <input type="search" id="bird-browse-search" class="form-control" autocomplete="off"
+        <input type="search" id="bird-browse-search" autocomplete="off"
                placeholder="Search names, bird codes or power text" aria-controls="bird-grid">
+        <button type="button" id="clear-bird-search" aria-label="Clear search" hidden>×</button>
     </div>
     <section class="accordion-item">
         <h2 class="accordion-header">
@@ -44,7 +50,11 @@
     <div class="bird-filter-summary">
         <div class="d-flex flex-wrap align-items-center gap-2">
             <strong id="bird-count" role="status" aria-live="polite" aria-atomic="true"></strong>
-            <div id="active-bird-filters" role="group" aria-label="Active filters"></div>
+            <div id="active-bird-filters" role="group" aria-label="Active filters">
+                <button type="button" id="bird-search-chip" hidden>
+                    <span class="text-truncate"></span> <span aria-hidden="true">×</span>
+                </button>
+            </div>
             <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" id="reset-bird-filters">
                 Reset All Filters
             </button>

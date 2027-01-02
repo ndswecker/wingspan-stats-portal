@@ -1,0 +1,37 @@
+[
+    {
+        "code": "north-america",
+        "name": "North America",
+        "description": null
+    },
+    {
+        "code": "central-america",
+        "name": "Central America",
+        "description": null
+    },
+    {
+        "code": "south-america",
+        "name": "South America",
+        "description": null
+    },
+    {
+        "code": "europe",
+        "name": "Europe",
+        "description": null
+    },
+    {
+        "code": "asia",
+        "name": "Asia",
+        "description": null
+    },
+    {
+        "code": "africa",
+        "name": "Africa",
+        "description": null
+    },
+    {
+        "code": "oceania",
+        "name": "Oceania",
+        "description": null
+    }
+]

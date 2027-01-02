@@ -24,6 +24,9 @@
             "forest",
             "grassland"
         ],
+        "geographic_regions": [
+            "asia"
+        ],
         "power_categories": [
             "drawing_bonus_cards"
         ],
@@ -57,6 +60,9 @@
         "food_cost": 3,
         "habitats": [
             "grassland"
+        ],
+        "geographic_regions": [
+            "asia"
         ],
         "power_categories": [
             "caching",
@@ -95,6 +101,9 @@
             "forest",
             "wetland"
         ],
+        "geographic_regions": [
+            "asia"
+        ],
         "power_categories": [
             "caching"
         ],
@@ -128,6 +137,9 @@
         "habitats": [
             "forest",
             "grassland"
+        ],
+        "geographic_regions": [
+            "asia"
         ],
         "power_categories": [
             "gaining_food"
@@ -165,6 +177,9 @@
             "grassland",
             "wetland"
         ],
+        "geographic_regions": [
+            "asia"
+        ],
         "power_categories": [
             "tucking",
             "gaining_food"
@@ -200,6 +215,9 @@
         "habitats": [
             "forest"
         ],
+        "geographic_regions": [
+            "asia"
+        ],
         "power_categories": [
             "laying_eggs"
         ],
@@ -233,6 +251,9 @@
         "food_cost": 2,
         "habitats": [
             "forest"
+        ],
+        "geographic_regions": [
+            "asia"
         ],
         "power_categories": [
             "laying_eggs"
@@ -270,6 +291,9 @@
             "grassland",
             "wetland"
         ],
+        "geographic_regions": [
+            "asia"
+        ],
         "power_categories": [
             "caching",
             "modifying_scoring"
@@ -304,6 +328,9 @@
         "habitats": [
             "grassland",
             "wetland"
+        ],
+        "geographic_regions": [
+            "asia"
         ],
         "power_categories": [
             "drawing_cards"
@@ -345,6 +372,9 @@
             "forest",
             "wetland"
         ],
+        "geographic_regions": [
+            "asia"
+        ],
         "power_categories": [
             "caching",
             "drawing_bonus_cards"
@@ -378,6 +408,9 @@
         "food_cost": 3,
         "habitats": [
             "forest"
+        ],
+        "geographic_regions": [
+            "asia"
         ],
         "power_categories": [
             "caching",
@@ -415,6 +448,9 @@
         "habitats": [
             "forest"
         ],
+        "geographic_regions": [
+            "asia"
+        ],
         "power_categories": [
             "caching"
         ],
@@ -447,6 +483,9 @@
         "food_cost": 2,
         "habitats": [
             "forest"
+        ],
+        "geographic_regions": [
+            "asia"
         ],
         "power_categories": [
             "tucking",
@@ -485,6 +524,11 @@
             "grassland",
             "wetland"
         ],
+        "geographic_regions": [
+            "europe",
+            "asia",
+            "africa"
+        ],
         "power_categories": [
             "tucking"
         ],
@@ -518,6 +562,9 @@
         "habitats": [
             "grassland"
         ],
+        "geographic_regions": [
+            "asia"
+        ],
         "power_categories": [
             "drawing_cards"
         ],
@@ -550,6 +597,9 @@
         "food_cost": 2,
         "habitats": [
             "forest"
+        ],
+        "geographic_regions": [
+            "asia"
         ],
         "power_categories": [
             "drawing_cards",
@@ -585,6 +635,9 @@
         "food_cost": 1,
         "habitats": [
             "forest"
+        ],
+        "geographic_regions": [
+            "asia"
         ],
         "power_categories": [
             "tucking"
@@ -627,6 +680,10 @@
             "grassland",
             "wetland"
         ],
+        "geographic_regions": [
+            "asia",
+            "oceania"
+        ],
         "power_categories": [
             "tucking"
         ],
@@ -663,6 +720,9 @@
             "forest",
             "wetland"
         ],
+        "geographic_regions": [
+            "asia"
+        ],
         "power_categories": [
             "tucking",
             "caching"
@@ -698,6 +758,9 @@
         "habitats": [
             "grassland"
         ],
+        "geographic_regions": [
+            "asia"
+        ],
         "power_categories": [
             "tucking"
         ],
@@ -730,6 +793,9 @@
         "food_cost": 1,
         "habitats": [
             "forest"
+        ],
+        "geographic_regions": [
+            "asia"
         ],
         "power_categories": [
             "gaining_food"
@@ -767,6 +833,11 @@
         "habitats": [
             "grassland"
         ],
+        "geographic_regions": [
+            "europe",
+            "asia",
+            "africa"
+        ],
         "power_categories": [
             "drawing_bonus_cards"
         ],
@@ -800,6 +871,9 @@
         "habitats": [
             "forest"
         ],
+        "geographic_regions": [
+            "asia"
+        ],
         "power_categories": [
             "drawing_bonus_cards"
         ],
@@ -832,6 +906,9 @@
         "food_cost": 2,
         "habitats": [
             "forest"
+        ],
+        "geographic_regions": [
+            "asia"
         ],
         "power_categories": [
             "caching",
@@ -867,6 +944,9 @@
         "habitats": [
             "forest",
             "wetland"
+        ],
+        "geographic_regions": [
+            "asia"
         ],
         "power_categories": [
             "caching",

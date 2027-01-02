@@ -1,134 +1,134 @@
 {% load static %}
 <div class="accordion-body bird-filter-panel">
     <div class="bird-filter-top">
-        <div class="bird-filter-categories">
-            <div role="group" aria-labelledby="edition-heading">
-                <h3 class="h5 mb-0" id="edition-heading">Editions</h3>
+        <details class="bird-filter-group">
+            <summary>Editions <span id="edition-selection"></span></summary>
+            <div class="bird-filter-options">
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <h4 class="h6 mb-0" id="expansions-heading">Base &amp; expansions</h4>
+                    <h3 class="h6 mb-0" id="expansions-heading">Base &amp; expansions</h3>
                     <button type="button" class="bird-filter-bulk" id="select-expansions">All expansions</button>
                 </div>
                 <div class="bird-options" id="edition-options" role="group" aria-labelledby="expansions-heading"></div>
                 <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
-                    <h4 class="h6 mb-0" id="promos-heading">Promo packs</h4>
+                    <h3 class="h6 mb-0" id="promos-heading">Promo packs</h3>
                     <button type="button" class="bird-filter-bulk" id="select-promos">All promo packs</button>
                 </div>
                 <div class="bird-options" id="promo-options" role="group" aria-labelledby="promos-heading"></div>
             </div>
-            <div class="mt-2" role="group" aria-labelledby="power-heading">
-                <h3 class="h5 mb-0" id="power-heading">Power color</h3>
-                <div class="bird-options" id="power-options"></div>
+        </details>
+        <details class="bird-filter-group" open>
+            <summary>Bird Attributes <span id="attribute-selection"></span></summary>
+            <div class="bird-options" id="power-options" role="group" aria-label="Power color"></div>
+            <div class="mt-2">
+                <div class="bird-icon-filters">
+                    <div class="bird-icon-group" role="group" aria-label="Habitat" aria-describedby="attribute-guide">
+                        <div id="habitat-options">
+                            <button type="button" data-habitat="forest" aria-pressed="false">
+                                <img src="{% static 'portal/images/compendium/icons/habitats/forest.webp' %}" alt="Forest">
+                            </button>
+                            <button type="button" data-habitat="grassland" aria-pressed="false">
+                                <img src="{% static 'portal/images/compendium/icons/habitats/grassland.webp' %}" alt="Grassland">
+                            </button>
+                            <button type="button" data-habitat="wetland" aria-pressed="false">
+                                <img src="{% static 'portal/images/compendium/icons/habitats/wetland.webp' %}" alt="Wetland">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="food-group" role="group" aria-label="Food types" aria-describedby="attribute-guide">
+                        <div id="food-options">
+                            <button type="button" class="food-die" data-food="invertebrate" aria-pressed="false">
+                                <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/invertebrate.webp' %}" alt="Invertebrate"></span>
+                            </button>
+                            <button type="button" class="food-die" data-food="seed" aria-pressed="false">
+                                <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/seed.webp' %}" alt="Seed"></span>
+                            </button>
+                            <button type="button" class="food-die" data-food="fruit" aria-pressed="false">
+                                <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/fruit.webp' %}" alt="Fruit"></span>
+                            </button>
+                            <button type="button" class="food-die" data-food="fish" aria-pressed="false">
+                                <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/fish.webp' %}" alt="Fish"></span>
+                            </button>
+                            <button type="button" class="food-die" data-food="rodent" aria-pressed="false">
+                                <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/rodent.webp' %}" alt="Rodent"></span>
+                            </button>
+                            <button type="button" class="food-die" data-food="nectar" aria-pressed="false">
+                                <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/nectar.webp' %}" alt="Nectar"></span>
+                            </button>
+                            <button type="button" class="food-die" data-food="wild" aria-pressed="false">
+                                <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/wild.webp' %}" alt="Wild"></span>
+                            </button>
+                            <button type="button" class="food-die" data-food="none" aria-pressed="false">
+                                <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/free.webp' %}" alt="No food"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bird-icon-group" role="group" aria-label="Beak direction" aria-describedby="attribute-guide">
+                        <div id="beak-options">
+                            <button type="button" data-beak="right" aria-pressed="false">
+                                <img src="{% static 'portal/images/compendium/icons/beaks/right.webp' %}" alt="Right-facing beak">
+                            </button>
+                            <button type="button" data-beak="left" aria-pressed="false">
+                                <img src="{% static 'portal/images/compendium/icons/beaks/left.webp' %}" alt="Left-facing beak">
+                            </button>
+                            <button type="button" data-beak="neither" aria-pressed="false">
+                                <img src="{% static 'portal/images/compendium/icons/beaks/neither.webp' %}" alt="Beak facing neither direction">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bird-icon-group" id="nest-options" role="group" aria-label="Nest type" aria-describedby="nest-guide">
+                        <button type="button" data-nest="bowl" aria-pressed="false">
+                            <img src="{% static 'portal/images/compendium/icons/nests/bowl.webp' %}" alt="Bowl nest">
+                        </button>
+                        <button type="button" data-nest="cavity" aria-pressed="false">
+                            <img src="{% static 'portal/images/compendium/icons/nests/cavity.webp' %}" alt="Cavity nest">
+                        </button>
+                        <button type="button" data-nest="ground" aria-pressed="false">
+                            <img src="{% static 'portal/images/compendium/icons/nests/ground.webp' %}" alt="Ground nest">
+                        </button>
+                        <button type="button" data-nest="platform" aria-pressed="false">
+                            <img src="{% static 'portal/images/compendium/icons/nests/platform.webp' %}" alt="Platform nest">
+                        </button>
+                        <button type="button" data-nest="star" aria-pressed="false">
+                            <img src="{% static 'portal/images/compendium/icons/nests/star.webp' %}" alt="Wild nest">
+                        </button>
+                        <button type="button" data-nest="none" aria-pressed="false">
+                            <img src="{% static 'portal/images/compendium/icons/food/free.webp' %}" alt="No nest">
+                        </button>
+                    </div>
+                    <div class="bird-icon-group" id="designation-options" role="group"
+                         aria-label="Power designations" aria-describedby="designation-guide">
+                        <button type="button" data-designation="is_predator" aria-pressed="false">
+                            <img src="{% static 'portal/images/compendium/icons/powers/predator.webp' %}" alt="Predator">
+                        </button>
+                        <button type="button" data-designation="is_flocking" aria-pressed="false">
+                            <img src="{% static 'portal/images/compendium/icons/powers/flocking.webp' %}" alt="Flocking">
+                        </button>
+                        <button type="button" data-designation="has_bonus_card_power" aria-pressed="false">
+                            <img src="{% static 'portal/images/compendium/icons/powers/bonus-cards.webp' %}" alt="Bonus Card">
+                        </button>
+                    </div>
+                </div>
+                <details class="bird-filter-help">
+                    <summary>Filter help</summary>
+                    <p id="attribute-guide" class="mt-2 mb-1">
+                        Select food or habitat icons to require every selected type. Select one again for ONLY that set,
+                        then once more to remove it. For beaks, select a direction twice for ONLY that direction,
+                        or select both directions to find birds facing both ways. Neither clears both directions.
+                    </p>
+                    <p id="nest-guide" class="mb-0">
+                        Nests match any selected type. Select the star to include wild nests or the slashed circle
+                        for birds without nests.
+                    </p>
+                    <p id="designation-guide" class="mt-1 mb-0">
+                        Select Predator, Flocking or Bonus Card once to require it, twice to exclude it,
+                        and a third time to clear it. Birds must meet every active designation rule.
+                    </p>
+                </details>
             </div>
-        </div>
-        <div class="bird-filter-attributes">
-            <div class="bird-icon-filters">
-                <div class="bird-icon-group" role="group" aria-label="Habitat" aria-describedby="attribute-guide">
-                    <div id="habitat-options">
-                        <button type="button" data-habitat="forest" aria-pressed="false">
-                            <img src="{% static 'portal/images/compendium/icons/habitats/forest.webp' %}" alt="Forest">
-                        </button>
-                        <button type="button" data-habitat="grassland" aria-pressed="false">
-                            <img src="{% static 'portal/images/compendium/icons/habitats/grassland.webp' %}" alt="Grassland">
-                        </button>
-                        <button type="button" data-habitat="wetland" aria-pressed="false">
-                            <img src="{% static 'portal/images/compendium/icons/habitats/wetland.webp' %}" alt="Wetland">
-                        </button>
-                    </div>
-                </div>
-                <div class="food-group" role="group" aria-label="Food types" aria-describedby="attribute-guide">
-                    <div id="food-options">
-                        <button type="button" class="food-die" data-food="invertebrate" aria-pressed="false">
-                            <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/invertebrate.webp' %}" alt="Invertebrate"></span>
-                        </button>
-                        <button type="button" class="food-die" data-food="seed" aria-pressed="false">
-                            <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/seed.webp' %}" alt="Seed"></span>
-                        </button>
-                        <button type="button" class="food-die" data-food="fruit" aria-pressed="false">
-                            <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/fruit.webp' %}" alt="Fruit"></span>
-                        </button>
-                        <button type="button" class="food-die" data-food="fish" aria-pressed="false">
-                            <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/fish.webp' %}" alt="Fish"></span>
-                        </button>
-                        <button type="button" class="food-die" data-food="rodent" aria-pressed="false">
-                            <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/rodent.webp' %}" alt="Rodent"></span>
-                        </button>
-                        <button type="button" class="food-die" data-food="nectar" aria-pressed="false">
-                            <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/nectar.webp' %}" alt="Nectar"></span>
-                        </button>
-                        <button type="button" class="food-die" data-food="wild" aria-pressed="false">
-                            <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/wild.webp' %}" alt="Wild"></span>
-                        </button>
-                        <button type="button" class="food-die" data-food="none" aria-pressed="false">
-                            <span class="food-die-face"><img src="{% static 'portal/images/compendium/icons/food/free.webp' %}" alt="No food"></span>
-                        </button>
-                    </div>
-                </div>
-                <div class="bird-icon-group" role="group" aria-label="Beak direction" aria-describedby="attribute-guide">
-                    <div id="beak-options">
-                        <button type="button" data-beak="right" aria-pressed="false">
-                            <img src="{% static 'portal/images/compendium/icons/beaks/right.webp' %}" alt="Right-facing beak">
-                        </button>
-                        <button type="button" data-beak="left" aria-pressed="false">
-                            <img src="{% static 'portal/images/compendium/icons/beaks/left.webp' %}" alt="Left-facing beak">
-                        </button>
-                        <button type="button" data-beak="neither" aria-pressed="false">
-                            <img src="{% static 'portal/images/compendium/icons/beaks/neither.webp' %}" alt="Beak facing neither direction">
-                        </button>
-                    </div>
-                </div>
-                <div class="bird-icon-group" id="nest-options" role="group" aria-label="Nest type" aria-describedby="nest-guide">
-                    <button type="button" data-nest="bowl" aria-pressed="false">
-                        <img src="{% static 'portal/images/compendium/icons/nests/bowl.webp' %}" alt="Bowl nest">
-                    </button>
-                    <button type="button" data-nest="cavity" aria-pressed="false">
-                        <img src="{% static 'portal/images/compendium/icons/nests/cavity.webp' %}" alt="Cavity nest">
-                    </button>
-                    <button type="button" data-nest="ground" aria-pressed="false">
-                        <img src="{% static 'portal/images/compendium/icons/nests/ground.webp' %}" alt="Ground nest">
-                    </button>
-                    <button type="button" data-nest="platform" aria-pressed="false">
-                        <img src="{% static 'portal/images/compendium/icons/nests/platform.webp' %}" alt="Platform nest">
-                    </button>
-                    <button type="button" data-nest="star" aria-pressed="false">
-                        <img src="{% static 'portal/images/compendium/icons/nests/star.webp' %}" alt="Wild nest">
-                    </button>
-                    <button type="button" data-nest="none" aria-pressed="false">
-                        <img src="{% static 'portal/images/compendium/icons/food/free.webp' %}" alt="No nest">
-                    </button>
-                </div>
-                <div class="bird-icon-group" id="designation-options" role="group"
-                     aria-label="Power designations" aria-describedby="designation-guide">
-                    <button type="button" data-designation="is_predator" aria-pressed="false">
-                        <img src="{% static 'portal/images/compendium/icons/powers/predator.webp' %}" alt="Predator">
-                    </button>
-                    <button type="button" data-designation="is_flocking" aria-pressed="false">
-                        <img src="{% static 'portal/images/compendium/icons/powers/flocking.webp' %}" alt="Flocking">
-                    </button>
-                    <button type="button" data-designation="has_bonus_card_power" aria-pressed="false">
-                        <img src="{% static 'portal/images/compendium/icons/powers/bonus-cards.webp' %}" alt="Bonus Card">
-                    </button>
-                </div>
-            </div>
-            <details class="bird-filter-help">
-                <summary>Filter help</summary>
-                <p id="attribute-guide" class="mt-2 mb-1">
-                    Select food or habitat icons to require every selected type. Select one again for ONLY that set,
-                    then once more to remove it. For beaks, select a direction twice for ONLY that direction,
-                    or select both directions to find birds facing both ways. Neither clears both directions.
-                </p>
-                <p id="nest-guide" class="mb-0">
-                    Nests match any selected type. Select the star to include wild nests or the slashed circle
-                    for birds without nests.
-                </p>
-                <p id="designation-guide" class="mt-1 mb-0">
-                    Select Predator, Flocking or Bonus Card once to require it, twice to exclude it,
-                    and a third time to clear it. Birds must meet every active designation rule.
-                </p>
-            </details>
-        </div>
+        </details>
     </div>
-    <details class="bird-power-categories mt-2">
-        <summary class="h6 mb-0">Power Categories <span id="category-selection"></span></summary>
+    <details class="bird-filter-group">
+        <summary>Power Categories <span id="category-selection"></span></summary>
         <div class="d-flex align-items-center gap-3 my-2 small" role="radiogroup" aria-label="Match power categories">
             <span>Match</span>
             <label><input type="radio" name="category-mode" value="any" checked> Any</label>
@@ -136,12 +136,15 @@
         </div>
         <div class="bird-options" id="category-options" role="group" aria-label="Power categories"></div>
     </details>
-    <div class="bird-ranges mt-2">
-        {% include "portal/compendium/_range_filter.html" with key="victory_points" label="Victory points" unit="VP" only %}
-        {% include "portal/compendium/_range_filter.html" with key="egg_capacity" label="Egg capacity" unit="eggs" only %}
-        {% include "portal/compendium/_range_filter.html" with key="resource_cost" label="Resource cost" unit="resources" only %}
-        {% include "portal/compendium/_range_filter.html" with key="wingspan_cm" label="Wingspan (cm)" unit="cm" only %}
-    </div>
+    <details class="bird-filter-group">
+        <summary>Numeric Ranges <span id="range-selection"></span></summary>
+        <div class="bird-ranges mt-2">
+            {% include "portal/compendium/_range_filter.html" with key="victory_points" label="Victory points" unit="VP" only %}
+            {% include "portal/compendium/_range_filter.html" with key="egg_capacity" label="Egg capacity" unit="eggs" only %}
+            {% include "portal/compendium/_range_filter.html" with key="resource_cost" label="Resource cost" unit="resources" only %}
+            {% include "portal/compendium/_range_filter.html" with key="wingspan_cm" label="Wingspan (cm)" unit="cm" only %}
+        </div>
+    </details>
 </div>
 <template id="bird-filter-option">
     <button type="button" class="bird-option" aria-pressed="false">

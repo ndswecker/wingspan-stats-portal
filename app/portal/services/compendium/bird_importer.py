@@ -2,7 +2,13 @@
 
 from django.db import DatabaseError
 
-from ...models import BirdCard, BirdCardHabitat, BirdCardPowerCategory, PayableCost
+from ...models import (
+    BirdCard,
+    BirdCardGeographicRegion,
+    BirdCardHabitat,
+    BirdCardPowerCategory,
+    PayableCost,
+)
 from .compendium_loader import EXTERNAL_REFERENCE_FIELDS
 
 
@@ -28,6 +34,7 @@ def import_birds(records, references):
 def _create_bird(record, references):
     fields = bird_import_fields(record)
     habitats = fields.pop("habitats")
+    regions = fields.pop("geographic_regions")
     categories = fields.pop("power_categories")
     payments = fields.pop("payable_costs")
 
@@ -40,6 +47,10 @@ def _create_bird(record, references):
     BirdCardHabitat.objects.bulk_create([
         BirdCardHabitat(bird_card=bird, habitat=references["habitats"][code])
         for code in habitats
+    ])
+    BirdCardGeographicRegion.objects.bulk_create([
+        BirdCardGeographicRegion(bird_card=bird, geographic_region=references["geographic_regions"][code])
+        for code in regions
     ])
     BirdCardPowerCategory.objects.bulk_create([
         BirdCardPowerCategory(bird_card=bird, power_category=references["power_categories"][code])

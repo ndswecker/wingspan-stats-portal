@@ -4,6 +4,7 @@ from django.db import DatabaseError
 
 from ...models import (
     CardSet,
+    GeographicRegion,
     Habitat,
     HummingbirdBenefit,
     HummingbirdGroup,
@@ -18,6 +19,7 @@ REFERENCE_MODELS = {
     "power_colors": PowerColor,
     "nest_types": NestType,
     "habitats": Habitat,
+    "geographic_regions": GeographicRegion,
     "power_categories": PowerCategory,
     "hummingbird_groups": HummingbirdGroup,
     "hummingbird_benefits": HummingbirdBenefit,
@@ -32,7 +34,7 @@ def import_references(references):
         for record in references[name]:
             fields = record.copy()
             code = fields["code"]
-            if model is not CardSet:
+            if model not in (CardSet, GeographicRegion):
                 del fields["code"]
 
             try:

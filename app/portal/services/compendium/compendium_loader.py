@@ -25,6 +25,7 @@ REFERENCE_SCHEMAS = {
     "power_colors": {**REFERENCE_FIELDS, "activation_timing": str},
     "nest_types": REFERENCE_FIELDS,
     "habitats": REFERENCE_FIELDS,
+    "geographic_regions": REFERENCE_FIELDS,
     "power_categories": REFERENCE_FIELDS,
     "hummingbird_groups": REFERENCE_FIELDS,
     "hummingbird_benefits": REFERENCE_FIELDS,
@@ -56,6 +57,7 @@ BIRD_FIELDS = {
     "flavor_text": str,
     "food_cost": int,
     "habitats": list,
+    "geographic_regions": list,
     "power_categories": list,
     "payable_costs": list,
 }
@@ -169,9 +171,11 @@ def _validate_bird(bird, set_code, references):
         raise ValueError(f"card_set must match filename {set_code!r}")
     if not bird["habitats"]:
         raise ValueError("habitats: expected at least one habitat")
+    if not bird["geographic_regions"]:
+        raise ValueError("geographic_regions: expected at least one geographic region")
     if not bird["power_text"] and (bird["power_color"] != "white" or bird["power_categories"]):
         raise ValueError("blank power_text requires white power_color and empty power_categories")
-    for field in ("habitats", "power_categories"):
+    for field in ("habitats", "geographic_regions", "power_categories"):
         seen = set()
         for code in bird[field]:
             if not isinstance(code, str) or code not in references[field]:
@@ -188,7 +192,11 @@ def _validate_reference(record, name, seen_names):
             raise ValueError("invalid card set code")
         return
 
-    if not re.fullmatch(r"[a-z0-9]+(_[a-z0-9]+)*", record["code"]):
+    if name == "geographic_regions":
+        code = record["code"]
+        if len(code) > 50 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", code):
+            raise ValueError("expected a lowercase kebab-case region code of at most 50 characters")
+    elif not re.fullmatch(r"[a-z0-9]+(_[a-z0-9]+)*", record["code"]):
         raise ValueError("expected a lowercase snake_case reference code")
     if record["name"] in seen_names:
         raise ValueError(f"duplicate reference name {record['name']!r}")

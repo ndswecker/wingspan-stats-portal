@@ -23,6 +23,11 @@
         "habitats": [
             "forest"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america",
+            "south-america"
+        ],
         "power_categories": [
             "caching",
             "gaining_food"
@@ -59,6 +64,11 @@
             "grassland",
             "wetland"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america",
+            "south-america"
+        ],
         "power_categories": [
             "laying_eggs"
         ],
@@ -94,6 +104,11 @@
             "grassland",
             "wetland"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america",
+            "south-america"
+        ],
         "power_categories": [
             "tucking"
         ],
@@ -126,6 +141,9 @@
         "food_cost": 3,
         "habitats": [
             "grassland"
+        ],
+        "geographic_regions": [
+            "north-america"
         ],
         "power_categories": [
             "laying_eggs",
@@ -164,6 +182,11 @@
             "forest",
             "wetland"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america",
+            "south-america"
+        ],
         "power_categories": [
             "gaining_food"
         ],
@@ -196,6 +219,11 @@
         "food_cost": 2,
         "habitats": [
             "wetland"
+        ],
+        "geographic_regions": [
+            "north-america",
+            "central-america",
+            "south-america"
         ],
         "power_categories": [
             "tucking",
@@ -233,6 +261,9 @@
             "grassland",
             "wetland"
         ],
+        "geographic_regions": [
+            "north-america"
+        ],
         "power_categories": [
             "caching",
             "gaining_food"
@@ -266,6 +297,10 @@
         "food_cost": 1,
         "habitats": [
             "forest"
+        ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
         ],
         "power_categories": [
             "playing_birds",
@@ -305,6 +340,9 @@
             "forest",
             "grassland"
         ],
+        "geographic_regions": [
+            "north-america"
+        ],
         "power_categories": [
             "repeating_powers"
         ],
@@ -337,6 +375,10 @@
         "food_cost": 2,
         "habitats": [
             "grassland"
+        ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
         ],
         "power_categories": [
             "laying_eggs"
@@ -373,6 +415,10 @@
             "forest",
             "grassland"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
+        ],
         "power_categories": [
             "tucking",
             "caching",
@@ -408,6 +454,11 @@
         "habitats": [
             "grassland"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america",
+            "south-america"
+        ],
         "power_categories": [
             "laying_eggs"
         ],
@@ -442,6 +493,10 @@
         "habitats": [
             "forest"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
+        ],
         "power_categories": [
             "drawing_bonus_cards"
         ],
@@ -474,6 +529,11 @@
         "food_cost": 3,
         "habitats": [
             "wetland"
+        ],
+        "geographic_regions": [
+            "north-america",
+            "central-america",
+            "south-america"
         ],
         "power_categories": [
             "gaining_food"
@@ -508,6 +568,9 @@
         "food_cost": 2,
         "habitats": [
             "grassland"
+        ],
+        "geographic_regions": [
+            "north-america"
         ],
         "power_categories": [
             "drawing_bonus_cards",
@@ -545,6 +608,10 @@
             "forest",
             "grassland"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
+        ],
         "power_categories": [
             "laying_eggs"
         ],
@@ -580,6 +647,10 @@
             "forest",
             "grassland"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
+        ],
         "power_categories": [
             "repeating_powers"
         ],
@@ -613,6 +684,10 @@
         "food_cost": 2,
         "habitats": [
             "grassland"
+        ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
         ],
         "power_categories": [
             "tucking",
@@ -650,6 +725,10 @@
             "grassland",
             "wetland"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
+        ],
         "power_categories": [
             "tucking",
             "drawing_cards"
@@ -685,6 +764,10 @@
         "food_cost": 1,
         "habitats": [
             "grassland"
+        ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
         ],
         "power_categories": [
             "tucking",
@@ -726,6 +809,10 @@
         "habitats": [
             "forest"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
+        ],
         "power_categories": [
             "gaining_food"
         ],
@@ -760,6 +847,11 @@
         "habitats": [
             "wetland"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america",
+            "south-america"
+        ],
         "power_categories": [
             "drawing_cards"
         ],
@@ -792,6 +884,10 @@
         "food_cost": 2,
         "habitats": [
             "wetland"
+        ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
         ],
         "power_categories": [
             "drawing_cards"
@@ -828,6 +924,10 @@
             "forest",
             "grassland"
         ],
+        "geographic_regions": [
+            "north-america",
+            "central-america"
+        ],
         "power_categories": [
             "caching"
         ],
@@ -861,6 +961,9 @@
         "food_cost": 2,
         "habitats": [
             "forest"
+        ],
+        "geographic_regions": [
+            "north-america"
         ],
         "power_categories": [
             "caching",

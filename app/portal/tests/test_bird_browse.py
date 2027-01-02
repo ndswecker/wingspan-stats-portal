@@ -68,7 +68,6 @@ class BirdBrowseTests(TestCase):
 
     def test_power_category_controls_and_full_labels(self):
         response = self.client.get(reverse("portal:bird-browse"))
-        self.assertContains(response, '<details class="bird-power-categories mt-2">', count=1)
         self.assertContains(response, 'id="category-selection"', count=1)
         self.assertContains(response, 'id="category-options"', count=1)
         self.assertContains(response, 'name="category-mode" value="any" checked', count=1)
@@ -129,6 +128,15 @@ class BirdBrowseTests(TestCase):
             for field in ("common_name", "scientific_name", "code", "power_text"):
                 self.assertIsInstance(bird[field], str)
 
+    def test_search_clear_button_and_summary_chip_start_hidden(self):
+        response = self.client.get(reverse("portal:bird-browse"))
+        self.assertContains(response, 'id="clear-bird-search" aria-label="Clear search" hidden', count=1)
+        self.assertContains(response, 'id="bird-search-chip" hidden', count=1)
+        self.assertLess(
+            response.content.index(b'id="active-bird-filters"'),
+            response.content.index(b'id="bird-search-chip"'),
+        )
+
     def test_filter_panel_and_summary(self):
         response = self.client.get(reverse("portal:bird-browse"))
         self.assertTemplateUsed(response, "portal/compendium/_bird_filters.html")
@@ -143,6 +151,20 @@ class BirdBrowseTests(TestCase):
         self.assertContains(response, 'aria-live="polite"')
         self.assertNotContains(response, 'data-clear="editions"')
         self.assertNotContains(response, 'data-clear="powerColors"')
+
+    def test_filter_groups_use_mobile_defaults_before_layout_initialization(self):
+        response = self.client.get(reverse("portal:bird-browse"))
+        self.assertContains(response, 'class="bird-filter-top"', count=1)
+        groups = re.findall(
+            r'<details class="bird-filter-group"( open)?>\s*<summary>([^<]+) <span id="([^"]+)"></span></summary>',
+            response.content.decode(),
+        )
+        self.assertEqual(groups, [
+            ("", "Editions", "edition-selection"),
+            (" open", "Bird Attributes", "attribute-selection"),
+            ("", "Power Categories", "category-selection"),
+            ("", "Numeric Ranges", "range-selection"),
+        ])
 
     def test_filter_help_starts_collapsed_and_describes_icon_groups(self):
         response = self.client.get(reverse("portal:bird-browse"))
